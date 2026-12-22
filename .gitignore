@@ -1,0 +1,14 @@
+# Partitions non redistribuables et PDF compagnons
+corpus/pdfs/
+corpus/raw/local/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example

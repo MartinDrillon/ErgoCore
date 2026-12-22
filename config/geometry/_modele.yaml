@@ -1,0 +1,110 @@
+# MODÈLE DE GÉOMÉTRIE - 8 colonnes x 4 lignes + 7 touches de pouce
+#
+# Copier ce fichier (ex. v2_8x4.yaml), puis remplir la copie.
+# - null = à remplir. Une estimation cohérente suffit.
+# - Décimales avec un POINT : 19.5 et non 19,5.
+# - Touche absente : supprimer sa ligne. Touche ajoutée : ajouter une ligne.
+
+nom: modele_8x4
+description: ""
+symetrique: true            # true = une seule main décrite, l'autre en miroir physique
+
+# --- Agilité des doigts -----------------------------------------------------
+# 1.0 = référence. Plus petit = moins agile, donc plus coûteux (ex. 0.5).
+# Ordre annoncé : index, pouce, majeur, annulaire, auriculaire.
+agilite:
+  index: 1.0
+  pouce: null
+  majeur: null
+  annulaire: null
+  auriculaire: null
+
+# --- Position automatique de la grille ---------------------------------------
+# x augmente avec le numéro de colonne (vers l'extérieur).
+# y augmente en s'éloignant du poignet.
+pas_mm: 19.5                # distance entre deux touches voisines
+ancre_generale:
+  touche: c3_l0
+  position_mm: [0, 0]
+
+# Décalage vertical de chaque colonne. Laisser 0 si elles sont alignées.
+decalage_colonnes_mm: {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0}
+
+# --- Doigt responsable de chaque colonne -------------------------------------
+# 1 = intérieure, 8 = extérieure. Une touche peut faire exception
+# en ajoutant "doigt: ..." sur sa ligne.
+doigts_colonnes:
+  index: [1, 2, 3]
+  majeur: [4]
+  annulaire: [5]
+  auriculaire: [6, 7, 8]
+
+# --- Touches de la grille -----------------------------------------------------
+# effort : accessibilité ABSOLUE depuis le repos, de 1 (idéale) à 10 (presque
+#          inaccessible). Le coût RELATIF d'un déplacement (ex. ligne -1 vers
+#          ligne 2) est calculé à partir des distances : ne pas l'inclure ici.
+# Facultatif sur chaque ligne :
+#   repos: true             touche de repos du doigt (une seule par doigt)
+#   statut: commande        note (par défaut) | commande | optionnelle
+#   anchor + position_mm    pour une touche hors grille
+# Sans "anchor", la position est déduite de l'ancre générale.
+# Les touches de repos ci-dessous sont des hypothèses à vérifier.
+touches:
+  # Ligne 2 (la plus haute)
+  - {id: c1_l2, colonne: 1, ligne: 2, effort: null}
+  - {id: c2_l2, colonne: 2, ligne: 2, effort: null}
+  - {id: c3_l2, colonne: 3, ligne: 2, effort: null}
+  - {id: c4_l2, colonne: 4, ligne: 2, effort: null}
+  - {id: c5_l2, colonne: 5, ligne: 2, effort: null}
+  - {id: c6_l2, colonne: 6, ligne: 2, effort: null}
+  - {id: c7_l2, colonne: 7, ligne: 2, effort: null}
+  - {id: c8_l2, colonne: 8, ligne: 2, effort: null}
+
+  # Ligne 1
+  - {id: c1_l1, colonne: 1, ligne: 1, effort: null}
+  - {id: c2_l1, colonne: 2, ligne: 1, effort: null}
+  - {id: c3_l1, colonne: 3, ligne: 1, effort: null}
+  - {id: c4_l1, colonne: 4, ligne: 1, effort: null}
+  - {id: c5_l1, colonne: 5, ligne: 1, effort: null}
+  - {id: c6_l1, colonne: 6, ligne: 1, effort: null}
+  - {id: c7_l1, colonne: 7, ligne: 1, effort: null}
+  - {id: c8_l1, colonne: 8, ligne: 1, effort: null}
+
+  # Ligne 0 (repos)
+  - {id: c1_l0, colonne: 1, ligne: 0, effort: null}
+  - {id: c2_l0, colonne: 2, ligne: 0, effort: null}
+  - {id: c3_l0, colonne: 3, ligne: 0, effort: null, repos: true}
+  - {id: c4_l0, colonne: 4, ligne: 0, effort: null, repos: true}
+  - {id: c5_l0, colonne: 5, ligne: 0, effort: null, repos: true}
+  - {id: c6_l0, colonne: 6, ligne: 0, effort: null, repos: true}
+  - {id: c7_l0, colonne: 7, ligne: 0, effort: null}
+  - {id: c8_l0, colonne: 8, ligne: 0, effort: null}
+
+  # Ligne -1 (vers le poignet)
+  - {id: c1_l-1, colonne: 1, ligne: -1, effort: null}
+  - {id: c2_l-1, colonne: 2, ligne: -1, effort: null}
+  - {id: c3_l-1, colonne: 3, ligne: -1, effort: null}
+  - {id: c4_l-1, colonne: 4, ligne: -1, effort: null}
+  - {id: c5_l-1, colonne: 5, ligne: -1, effort: null}
+  - {id: c6_l-1, colonne: 6, ligne: -1, effort: null}
+  - {id: c7_l-1, colonne: 7, ligne: -1, effort: null}
+  - {id: c8_l-1, colonne: 8, ligne: -1, effort: null}
+
+# --- Touches de pouce ---------------------------------------------------------
+# anchor = touche de référence ; position_mm = [x, y] par rapport à elle.
+# L'ancre peut être une autre touche de pouce (ex. anchor: p0).
+# p0 reprend l'exemple de l'utilisateur ; à vérifier.
+sens_pouce: null            # ex. "p+1 vers l'extérieur, p-1 vers l'intérieur"
+touches_pouce:
+  - {id: p-3, anchor: null, position_mm: null, effort: null}
+  - {id: p-2, anchor: null, position_mm: null, effort: null}
+  - {id: p-1, anchor: null, position_mm: null, effort: null}
+  - {id: p0, anchor: c3_l-1, position_mm: [0, -19.5], effort: null, repos: true}
+  - {id: p+1, anchor: null, position_mm: null, effort: null}
+  - {id: p+2, anchor: null, position_mm: null, effort: null}
+  - {id: p+3, anchor: null, position_mm: null, effort: null}
+
+# --- Deux touches pressées ensemble par un seul doigt --------------------------
+# Lister seulement les paires réellement confortables.
+# Exemple : - [c3_l0, c3_l1]
+deux_touches_un_doigt: []

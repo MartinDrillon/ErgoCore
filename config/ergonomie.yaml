@@ -1,0 +1,47 @@
+# RÈGLES ERGONOMIQUES - communes à toutes les géométries
+# null = à remplir ou à calibrer. Décimales avec un point.
+# L'agilité des doigts et l'effort des touches sont dans config/geometry/.
+
+# --- Principes fixes ----------------------------------------------------------
+principes:
+  main_fixe: true
+  chaque_main_sur_sa_moitie: true
+  redistribution_entre_mains: true     # si la note existe aussi de l'autre côté
+  doublons_autorises: true
+  maintien_electronique: false
+  arpeger_ou_omettre: false            # non tranché : simple signalement
+
+# --- Conflits : comptés à part, à réduire en priorité --------------------------
+# Poids relatifs : plus grand = plus grave.
+conflits:
+  accord_meme_doigt: null              # notes simultanées, paire non autorisée
+  note_pendant_tenue_meme_doigt: null  # le doigt tient déjà une autre note
+
+# Exception : une paire de "deux_touches_un_doigt" est jouable si les deux
+# notes commencent ET finissent ensemble.
+
+# --- Coût d'une note -----------------------------------------------------------
+# cout = (poids_effort * effort
+#         + poids_deplacement * (distance_mm / pas_mm) ^ exposant) / agilite
+# distance_mm = trajet depuis la touche précédente du même doigt.
+deplacement:
+  poids_effort: null
+  poids_deplacement: null
+  exposant: null                       # 1 = proportionnel ; plus de 1 = grands écarts plus pénalisés
+  retour_repos_s: null                 # pause après laquelle le doigt repart du repos
+
+# --- Enchaînements --------------------------------------------------------------
+enchainements:
+  meme_doigt_touches_differentes: null # pénalité ajoutée au déplacement
+  meme_touche_repetee: null
+  seuil_rapide_s: null                 # en dessous, l'enchaînement est jugé rapide
+  multiplicateur_rapide: null
+
+  # Paires de doigts peu indépendantes, joués à la suite ou ensemble.
+  paires_doigts:
+    - {doigts: [annulaire, auriculaire], penalite: null}
+    - {doigts: [majeur, annulaire], penalite: null}
+
+  # Combinaisons exceptionnelles. Exemple :
+  # - {geometrie: v2_8x4, de: c3_l1, vers: c3_l0, penalite: 0.5, note: "glissé facile"}
+  exceptions: []

@@ -1,0 +1,110 @@
+# PÉRIMÈTRE MUSICAL DU CORPUS
+# Référence unique pour l'agent `corpus` et les scripts de `src/`.
+# Une oeuvre entre dans le corpus si elle remplit les critères d'admission,
+# relève d'une priorité et n'est visée par aucune exclusion.
+
+# --- Critères d'admission (tous obligatoires) ----------------------------------
+admission:
+  - "Oeuvre pour clavier seul, jouable sans pédalier."
+  - "Compositeur listé ci-dessous, ou proche d'une école listée (voir compositeur_non_liste)."
+  - "Fichier numérique structuré : jamais un PDF seul."
+
+compositeur_non_liste: >-
+  Les listes ne sont pas fermées. Un compositeur absent, mais de même école et de
+  même époque, reçoit le statut a_trancher : ni refus, ni téléchargement avant décision.
+
+# --- Priorités --------------------------------------------------------------------
+# ecole = valeur à recopier dans le catalogue.
+priorites:
+  P1:
+    role: "Coeur : clavier italien, de la fin du XVIe au XVIIe siècle"
+    collecte: en_premier
+    compositeurs:
+      - {nom: "Girolamo Frescobaldi", ecole: italien}
+      - {nom: "Bernardo Pasquini", ecole: italien}
+      - {nom: "Antonio Valente", ecole: italien}
+      - {nom: "Giovanni Maria Trabaci", ecole: italien}
+      - {nom: "Ascanio Mayone", ecole: italien}
+      - {nom: "Michelangelo Rossi", ecole: italien}
+      - {nom: "Bernardo Storace", ecole: italien}
+      - {nom: "Tarquinio Merula", ecole: italien}
+      - {nom: "Johann Jakob Froberger", ecole: italien}
+
+  P2:
+    role: "Extension directe : France, Froberger, Scarlatti, virginalistes anglais"
+    collecte: apres_P1
+    compositeurs:
+      - {nom: "Jacques Champion de Chambonnières", ecole: francais}
+      - {nom: "Louis Couperin", ecole: francais}
+      - {nom: "Jean-Henri d'Anglebert", ecole: francais}
+      - {nom: "François Couperin", ecole: francais}
+      - {nom: "Jean-Philippe Rameau", ecole: francais}
+      - {nom: "Louis-Claude Daquin", ecole: francais}
+      - {nom: "Pancrace Royer", ecole: francais}
+      - {nom: "Domenico Scarlatti", ecole: italien}
+      - {nom: "William Byrd", ecole: anglais}
+      - {nom: "John Bull", ecole: anglais}
+      - {nom: "Orlando Gibbons", ecole: anglais}
+      - {nom: "Thomas Tomkins", ecole: anglais}
+      - {nom: "Giles Farnaby", ecole: anglais}
+
+  P3:
+    role: "Comparaison : Allemagne, Pays-Bas, Espagne, Italie tardive"
+    collecte: apres_P1_et_P2_ou_sur_demande
+    compositeurs:
+      - {nom: "Jan Pieterszoon Sweelinck", ecole: neerlandais}
+      - {nom: "Dietrich Buxtehude", ecole: allemand}
+      - {nom: "Georg Böhm", ecole: allemand}
+      - {nom: "Johann Pachelbel", ecole: allemand}
+      - {nom: "Johann Kuhnau", ecole: allemand}
+      - {nom: "Georg Friedrich Händel", ecole: allemand}
+      - {nom: "Johann Sebastian Bach", ecole: allemand}
+      - {nom: "Carl Philipp Emanuel Bach", ecole: empfindsam_galant}
+      - {nom: "Antonio de Cabezón", ecole: iberique}
+      - {nom: "Juan Cabanilles", ecole: iberique}
+      - {nom: "Antonio Soler", ecole: iberique}
+      - {nom: "Domenico Zipoli", ecole: italien}
+      - {nom: "Baldassare Galuppi", ecole: italien}
+      - {nom: "Pietro Domenico Paradisi", ecole: italien}
+
+# Une demande explicite de l'utilisateur passe avant l'ordre P1, P2, P3.
+
+# --- Exclusions strictes -----------------------------------------------------------
+exclusions:
+  - id: hors_style
+    regle: "Classique, romantique ou moderne pour piano ou pianoforte : Haydn, Mozart, Beethoven, Chopin, etc. Les compositeurs listés en P3 restent admis."
+  - id: pedalier
+    regle: "Orgue exigeant un pédalier. Une partie de pédale facultative ou un doute : a_trancher."
+  - id: pas_clavier_seul
+    regle: "Musique de chambre, continuo, concertos avec ensemble, musique vocale."
+  - id: transcription_moderne
+    regle: "Arrangement ou transcription moderne. Une transcription d'époque pour clavier seul reste admise (ex. d'Anglebert d'après Lully)."
+  - id: edition_pianistique
+    regle: "Édition aux notes modifiées pour le piano (octaves ajoutées, accords remplis). Chercher un autre encodage de l'oeuvre."
+  - id: exercice_moderne
+    regle: "Exercices et études pédagogiques modernes."
+
+# --- Ne pas rejeter à tort ------------------------------------------------------------
+anti_faux_negatif:
+  - "Ne jamais rejeter une oeuvre parce qu'un site la classe dans Piano, Orgue ou Ensemble. Vérifier : compositeur, oeuvre ou numéro de catalogue, clavier seul."
+  - "Une partition sur quatre portées peut être une oeuvre pour clavier (partitura) : c'est l'usage ancien pour des pièces contrapuntiques, comme les Capricci de Frescobaldi."
+  - "Des doigtés ajoutés seuls ne modifient pas les notes : les signaler dans notes, sans rejeter."
+  - "En cas de doute : statut a_trancher, jamais un refus."
+
+# --- Étiquettes du catalogue -------------------------------------------------------------
+etiquettes:
+  priorite: [P1, P2, P3]
+  ecole: [italien, francais, anglais, allemand, neerlandais, iberique, empfindsam_galant, inconnu]
+  clavier_source:
+    clavecin: "clavecin indiqué par la source, ou établi pour ce recueil"
+    epinette_virginal: "épinette ou virginal"
+    orgue_manualiter: "orgue sans pédalier"
+    clavier_indetermine: "plusieurs claviers possibles, ou information absente ; préciser dans notes"
+  edition_type:
+    fidele: "notes conformes à la source ancienne ; clefs modernisées acceptées"
+    pianistique: "notes modifiées pour le piano ; exclue des analyses"
+    inconnu: "non vérifié"
+  groupe:
+    non_classe: "valeur par défaut à la collecte"
+    train: "sert à régler le modèle ; attribué par analyste seulement"
+    validation: "jamais utilisé pour régler le modèle ; attribué par analyste seulement"
