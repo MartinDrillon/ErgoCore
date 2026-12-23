@@ -3,10 +3,10 @@
 Objectif : proposer la disposition de notes la plus ergonomique, harmonieuse et facile à apprendre pour jouer du clavecin sur un clavier split, main fixe.
 
 ## 1. Harnais et structure
-- [x] Agents, skills, règles permanentes et ADR créés
-- [x] `config/geometry/_modele.yaml` et `config/ergonomie.yaml` créés
+- [x] Agents, skills, règles permanentes et ADR créés (`0001`, `0002`, `0003`)
+- [x] `config/geometry/_modele.yaml`, `config/ergonomie.yaml` et `config/perimetre_corpus.yaml` créés
 - [x] `.gitignore` créé (`corpus/pdfs/`, `corpus/raw/local/`, `.venv/`), avant toute collecte
-- [ ] `corpus/catalogue.csv` et `corpus/sources_ecartees.csv` créés avec leurs en-têtes
+- [x] `corpus/catalogue.csv` et `corpus/sources_ecartees.csv` créés avec leurs en-têtes
 - [ ] `kilo config check` et `kilo agent list` validés par l'utilisateur
 
 ## 2. Géométrie et ergonomie
@@ -16,11 +16,18 @@ Objectif : proposer la disposition de notes la plus ergonomique, harmonieuse et 
 
 Fini quand : aucun `null` requis ne reste et l'utilisateur reconnaît son clavier sur le schéma.
 
-## 3. Mini-chaîne sur 20 à 30 pièces
+## 3. Mini-chaîne, veille et convertisseurs de formats
 Peut commencer sans attendre le jalon 2.
-- [ ] Environnement Python figé, commandes d'installation et de test documentées
-- [ ] Scripts d'empreinte, de conversion et de contrôle, testés
-- [ ] 20 à 30 pièces converties, variées en école, époque et forme
+- [x] Commandes Python et tests documentées dans `AGENTS.md` (bibliothèque standard par défaut ; `.venv/` à initialiser)
+- [x] Scripts d'empreinte, de contrôle et premiers convertisseurs testés (`dcmlab_tsv+mscx`, `kern`, `musicxml_mxl`)
+- [x] Premier lot converti sans erreur (121 pièces : Frescobaldi, Scarlatti, Couperin)
+- [ ] Étiqueter les notes de grâce en `ornement = note_de_grace` (ADR 0003) et documenter/corriger les limites restantes (reprises, opérations de portées `* ^ / * v`, développement des ornements)
+- [ ] Veille des formats manquants par `corpus_formats` dans `corpus/veille_formats.csv` (priorité P1 puis P2)
+- [ ] Nouveaux convertisseurs déterministes et testés dans `src/`, dans l'ordre d'intérêt du corpus :
+  1. `lilypond` (priorité forte : Mutopia, Partitura Organum, recueils baroques français)
+  2. `mscx` (MuseScore `.mscx`/`.mscz`) et `mei`
+  3. `abc` (si la veille montre des pièces cibles réelles)
+  4. `midi` (uniquement après décision explicite)
 - [ ] Premières statistiques : fréquences, simultanéités, notes tenues, enchaînements
 - [ ] Après le jalon 2 : premier score d'une baseline
 
@@ -31,6 +38,7 @@ Fini quand : une seule commande reproduit les résultats depuis les originaux.
 - [ ] Pénalités ajustées sur les mesures
 
 ## 5. Corpus étendu et analyse
+- [ ] Extension du corpus par école et par format (P1 italiens manquants, puis P2 français et virginalistes anglais), avec suivi du risque de biais d'édition (`edition_type = inconnu` par défaut)
 - [ ] Corpus équilibré, avec pondération par compositeur et groupe de validation isolé
 - [ ] Intérêt de la permutation à l'armure tranché
 - [ ] Répartition des mains et intérêt des doublons mesurés
@@ -56,4 +64,3 @@ Sur le 8×4, 13 doublons en 4 octaves occupent les 62 touches hors c1/c8. Cela *
 | Un gros recueil domine les statistiques | Pondération par compositeur et par école |
 | Rythme écrit trompeur (préludes non mesurés, jeu libre) | Étiquette `rythme`, exclusion des statistiques de vitesse |
 | Pénalités arbitraires | Calibration et analyse de sensibilité |
-| Licence de l'édition numérique incertaine | Fichier gardé en local, non commité |

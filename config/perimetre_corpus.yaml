@@ -91,10 +91,60 @@ anti_faux_negatif:
   - "Des doigtés ajoutés seuls ne modifient pas les notes : les signaler dans notes, sans rejeter."
   - "En cas de doute : statut a_trancher, jamais un refus."
 
+# --- Formats numériques ------------------------------------------------------------
+# Règle générale : aucun téléchargement massif ni ingestion dans le catalogue tant
+# qu'un convertisseur déterministe et testé n'existe pas dans src/.
+formats:
+  prioritaires:
+    statut: collectable_maintenant
+    regle: "Convertisseurs disponibles et testés dans src/."
+    valeurs:
+      - {code: musicxml_mxl, description: "MusicXML (.xml, .musicxml, .mxl)"}
+      - {code: kern, description: "Humdrum **kern (.krn)"}
+      - {code: "dcmlab_tsv+mscx", description: "Tables DCMLab (*.notes.tsv) accompagnées des sources .mscx"}
+  apres_convertisseur:
+    statut: veille_seulement_avant_convertisseur
+    regle: "Veille autorisée (corpus/veille_formats.csv) ; collecte bloquée tant que le convertisseur src/ n'est pas validé."
+    valeurs:
+      - {code: lilypond, priorite_dev: 1, description: "LilyPond (.ly) — priorité forte : Mutopia, Partitura Organum, recueils baroques français"}
+      - {code: mscx, priorite_dev: 2, description: "MuseScore (.mscx, .mscz)"}
+      - {code: mei, priorite_dev: 2, description: "MEI (.mei)"}
+  sous_condition:
+    statut: veille_seulement_avant_convertisseur
+    regle: "Uniquement après convertisseur src/ si la veille confirme des pièces cibles réelles avec orthographe et voix exploitables."
+    valeurs:
+      - {code: abc, priorite_dev: 3, description: "ABC (.abc)"}
+  dernier_recours:
+    statut: decision_explicite_requise
+    regle: "Perd l'orthographe (ré# ≠ mib), l'armure et souvent les voix ; jamais collecté sans décision explicite par pièce ou recueil."
+    valeurs:
+      - {code: midi, priorite_dev: 4, description: "MIDI (.mid, .midi)"}
+  exclus:
+    - "PDF seul (aucun PDF comme source d'analyse)"
+    - "OCR / OMR (reconnaissance optique de partitions)"
+    - "Formats propriétaires (Finale .mus/.musx, Sibelius .sib, Capella .cap/.capx)"
+    - "Tout format dépourvu de convertisseur validé dans src/ lors de la phase de collecte"
+
+# --- Source canonique et doublons --------------------------------------------------
+source_canonique:
+  regle: "Une pièce = une seule source canonique retenue pour l'analyse."
+  cle_dedoublonnage: [compositeur, reference, titre, recueil]
+  ordre_preference_formats:
+    - musicxml_mxl
+    - "dcmlab_tsv+mscx"
+    - kern
+    - mei
+    - mscx
+    - lilypond
+    - abc
+    - midi
+  note: "À qualité de format équivalente, privilégier l'encodage le plus fidèle à une source ancienne ; conserver la trace des encodages écartés dans notes."
+
 # --- Étiquettes du catalogue -------------------------------------------------------------
 etiquettes:
   priorite: [P1, P2, P3]
   ecole: [italien, francais, anglais, allemand, neerlandais, iberique, empfindsam_galant, inconnu]
+  format: ["dcmlab_tsv+mscx", kern, musicxml_mxl, mscx, mei, lilypond, abc, midi]
   clavier_source:
     clavecin: "clavecin indiqué par la source, ou établi pour ce recueil"
     epinette_virginal: "épinette ou virginal"

@@ -6,7 +6,7 @@ ErgoCore cherche une disposition de notes ergonomique, logique et facile à appr
 
 ## Démarche
 1. Décrire le clavier et les règles d'ergonomie.
-2. Réunir des partitions numériques structurées, avec leur source et leur licence.
+2. Réunir des partitions numériques structurées, avec leur source.
 3. Les convertir par des scripts reproductibles.
 4. Mesurer les notes simultanées, tenues et enchaînées.
 5. Proposer des dispositions et les comparer au clavier standard, à Janko et à Wicki-Hayden.
@@ -25,5 +25,6 @@ Certains dossiers n'apparaissent qu'au fil des étapes.
 
 ## Agents Kilo
 - `harness_master` : organisation du projet et règles des agents
-- `analyste` : scripts, analyses et dispositions
-- `corpus` : recherche de partitions, licences et catalogue
+- `analyste` : scripts, analyses et dispositions (vérifications ponctuelles seulement)
+- `corpus` : recherche internet, collecte des partitions et responsable unique du catalogue
+- `corpus_formats` : veille internet des formats et sources disponibles (sans téléchargement de lots)

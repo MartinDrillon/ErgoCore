@@ -14,10 +14,10 @@ symetrique: true            # true = une seule main décrite, l'autre en miroir 
 # Ordre annoncé : index, pouce, majeur, annulaire, auriculaire.
 agilite:
   index: 1.0
-  pouce: null
-  majeur: null
-  annulaire: null
-  auriculaire: null
+  pouce: 1.0
+  majeur: 0.7
+  annulaire: 0.4
+  auriculaire: 0.6
 
 # --- Position automatique de la grille ---------------------------------------
 # x augmente avec le numéro de colonne (vers l'extérieur).
@@ -51,44 +51,44 @@ doigts_colonnes:
 # Les touches de repos ci-dessous sont des hypothèses à vérifier.
 touches:
   # Ligne 2 (la plus haute)
-  - {id: c1_l2, colonne: 1, ligne: 2, effort: null}
-  - {id: c2_l2, colonne: 2, ligne: 2, effort: null}
-  - {id: c3_l2, colonne: 3, ligne: 2, effort: null}
-  - {id: c4_l2, colonne: 4, ligne: 2, effort: null}
-  - {id: c5_l2, colonne: 5, ligne: 2, effort: null}
-  - {id: c6_l2, colonne: 6, ligne: 2, effort: null}
-  - {id: c7_l2, colonne: 7, ligne: 2, effort: null}
-  - {id: c8_l2, colonne: 8, ligne: 2, effort: null}
+  - {id: c1_l2, colonne: 1, ligne: 2, effort: 10}
+  - {id: c2_l2, colonne: 2, ligne: 2, effort: 9}
+  - {id: c3_l2, colonne: 3, ligne: 2, effort: 5}
+  - {id: c4_l2, colonne: 4, ligne: 2, effort: 5}
+  - {id: c5_l2, colonne: 5, ligne: 2, effort: 5}
+  - {id: c6_l2, colonne: 6, ligne: 2, effort: 5}
+  - {id: c7_l2, colonne: 7, ligne: 2, effort: 8}
+  - {id: c8_l2, colonne: 8, ligne: 2, effort: 9}
 
   # Ligne 1
-  - {id: c1_l1, colonne: 1, ligne: 1, effort: null}
-  - {id: c2_l1, colonne: 2, ligne: 1, effort: null}
-  - {id: c3_l1, colonne: 3, ligne: 1, effort: null}
-  - {id: c4_l1, colonne: 4, ligne: 1, effort: null}
-  - {id: c5_l1, colonne: 5, ligne: 1, effort: null}
-  - {id: c6_l1, colonne: 6, ligne: 1, effort: null}
-  - {id: c7_l1, colonne: 7, ligne: 1, effort: null}
-  - {id: c8_l1, colonne: 8, ligne: 1, effort: null}
+  - {id: c1_l1, colonne: 1, ligne: 1, effort: 7}
+  - {id: c2_l1, colonne: 2, ligne: 1, effort: 5}
+  - {id: c3_l1, colonne: 3, ligne: 1, effort: 2}
+  - {id: c4_l1, colonne: 4, ligne: 1, effort: 2}
+  - {id: c5_l1, colonne: 5, ligne: 1, effort: 2}
+  - {id: c6_l1, colonne: 6, ligne: 1, effort: 2}
+  - {id: c7_l1, colonne: 7, ligne: 1, effort: 6}
+  - {id: c8_l1, colonne: 8, ligne: 1, effort: 7}
 
   # Ligne 0 (repos)
-  - {id: c1_l0, colonne: 1, ligne: 0, effort: null}
-  - {id: c2_l0, colonne: 2, ligne: 0, effort: null}
-  - {id: c3_l0, colonne: 3, ligne: 0, effort: null, repos: true}
-  - {id: c4_l0, colonne: 4, ligne: 0, effort: null, repos: true}
-  - {id: c5_l0, colonne: 5, ligne: 0, effort: null, repos: true}
-  - {id: c6_l0, colonne: 6, ligne: 0, effort: null, repos: true}
-  - {id: c7_l0, colonne: 7, ligne: 0, effort: null}
-  - {id: c8_l0, colonne: 8, ligne: 0, effort: null}
+  - {id: c1_l0, colonne: 1, ligne: 0, effort: 5}
+  - {id: c2_l0, colonne: 2, ligne: 0, effort: 3}
+  - {id: c3_l0, colonne: 3, ligne: 0, effort: 1, repos: true}
+  - {id: c4_l0, colonne: 4, ligne: 0, effort: 1, repos: true}
+  - {id: c5_l0, colonne: 5, ligne: 0, effort: 1, repos: true}
+  - {id: c6_l0, colonne: 6, ligne: 0, effort: 1, repos: true}
+  - {id: c7_l0, colonne: 7, ligne: 0, effort: 3}
+  - {id: c8_l0, colonne: 8, ligne: 0, effort: 5}
 
   # Ligne -1 (vers le poignet)
-  - {id: c1_l-1, colonne: 1, ligne: -1, effort: null}
-  - {id: c2_l-1, colonne: 2, ligne: -1, effort: null}
-  - {id: c3_l-1, colonne: 3, ligne: -1, effort: null}
-  - {id: c4_l-1, colonne: 4, ligne: -1, effort: null}
-  - {id: c5_l-1, colonne: 5, ligne: -1, effort: null}
-  - {id: c6_l-1, colonne: 6, ligne: -1, effort: null}
-  - {id: c7_l-1, colonne: 7, ligne: -1, effort: null}
-  - {id: c8_l-1, colonne: 8, ligne: -1, effort: null}
+  - {id: c1_l-1, colonne: 1, ligne: -1, effort: 7}
+  - {id: c2_l-1, colonne: 2, ligne: -1, effort: 5}
+  - {id: c3_l-1, colonne: 3, ligne: -1, effort: 2}
+  - {id: c4_l-1, colonne: 4, ligne: -1, effort: 2}
+  - {id: c5_l-1, colonne: 5, ligne: -1, effort: 2}
+  - {id: c6_l-1, colonne: 6, ligne: -1, effort: 2}
+  - {id: c7_l-1, colonne: 7, ligne: -1, effort: 5}
+  - {id: c8_l-1, colonne: 8, ligne: -1, effort: 6}
 
 # --- Touches de pouce ---------------------------------------------------------
 # anchor = touche de référence ; position_mm = [x, y] par rapport à elle.
@@ -96,13 +96,13 @@ touches:
 # p0 reprend l'exemple de l'utilisateur ; à vérifier.
 sens_pouce: null            # ex. "p+1 vers l'extérieur, p-1 vers l'intérieur"
 touches_pouce:
-  - {id: p-3, anchor: null, position_mm: null, effort: null}
-  - {id: p-2, anchor: null, position_mm: null, effort: null}
-  - {id: p-1, anchor: null, position_mm: null, effort: null}
-  - {id: p0, anchor: c3_l-1, position_mm: [0, -19.5], effort: null, repos: true}
-  - {id: p+1, anchor: null, position_mm: null, effort: null}
-  - {id: p+2, anchor: null, position_mm: null, effort: null}
-  - {id: p+3, anchor: null, position_mm: null, effort: null}
+  - {id: p-3, anchor: c6_l-1, position_mm: [0, -21], effort: 6}
+  - {id: p-2, anchor: c5_l-1, position_mm: [0, -23], effort: 4}
+  - {id: p-1, anchor: c4_l-1, position_mm: [0, -21], effort: 2}
+  - {id: p0, anchor: c3_l-1, position_mm: [0, -21], effort: 1, repos: true}
+  - {id: p+1, anchor: c3_l-1, position_mm: [-19.5, -23], effort: 2}
+  - {id: p+2, anchor: c3_l-1, position_mm: [-39, -26], effort: 4}
+  - {id: p+3, anchor: c3_l-1, position_mm: [-58.5, -30], effort: 6}
 
 # --- Deux touches pressées ensemble par un seul doigt --------------------------
 # Lister seulement les paires réellement confortables.

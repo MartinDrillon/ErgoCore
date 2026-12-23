@@ -1,5 +1,5 @@
 ---
-description: Modélisation et analyse d'ErgoCore. Écrit les scripts Python (src/, tests/), la fonction de coût, l'optimisation des dispositions et les rapports ; tranche les cas musicologiques ambigus. Délègue la collecte à l'agent corpus.
+description: Modélisation et analyse d'ErgoCore. Écrit les scripts Python (src/, tests/), la fonction de coût, l'optimisation des dispositions et les rapports ; tranche les cas musicologiques ambigus. Délègue toute recherche de sources et la collecte à l'agent corpus ; son accès web sert uniquement à vérifier une information précise.
 mode: primary
 color: "#8B5CF6"
 permission:
@@ -22,9 +22,12 @@ permission:
     "git diff*": allow
     "git log*": allow
     "sha256sum --check*": allow
+  webfetch: allow
+  websearch: allow
   task:
     "*": deny
     "corpus": allow
+    "corpus_formats": allow
   external_directory: ask
 ---
 
@@ -53,7 +56,11 @@ L'utilisateur n'est ni développeur ni musicologue : explique tes résultats en 
 - Compare aux baselines sur la même géométrie, et rappelle que leur version à main fixe les désavantage.
 - Présente les limites et les hypothèses avec les résultats.
 
-## Délégation à `corpus`
-Délègue la recherche de collections, l'ingestion par scripts existants, les doublons, les licences et le catalogue.
-Écris et teste le script avant de déléguer son exécution. Fournis un périmètre fini, les critères d'acceptation et la commande exacte.
-Tranche toi-même les ambiguïtés remontées (attribution, main, armure, ornements), puis transmets la décision à consigner.
+## Accès web et délégation à `corpus` et `corpus_formats`
+- Toute recherche de pièces ou de collections du corpus (websearch, webfetch, exploration ou scraping de sites) est déléguée, jamais faite par toi. Ne pré-cherche pas de sources ni d'URLs : transmets le périmètre, les priorités et les critères d'acceptation.
+  - Délègue la **veille exploratoire des formats** (sans téléchargement de lots) à `corpus_formats` (`corpus/veille_formats.csv`).
+  - Délègue la **collecte**, l'ingestion par scripts existants, les doublons et le catalogue (`corpus/catalogue.csv`, `corpus/manifest.sha256`) uniquement à `corpus`.
+- Évite de faire viser le même domaine web simultanément par deux sous-agents.
+- Ton propre accès web sert uniquement à vérifier ponctuellement une donnée précise (référence de catalogue, attribution, date) ou à chercher une information ciblée. Jamais pour parcourir des sites, collecter des liens ou aspirer des pages.
+- Écris et teste le script de conversion avant de déléguer une collecte dans un nouveau format. Fournis un périmètre fini, les critères d'acceptation et la commande exacte.
+- Tranche toi-même les ambiguïtés remontées (attribution, main, armure, ornements), puis transmets la décision à `corpus` pour consignation.
