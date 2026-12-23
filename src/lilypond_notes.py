@@ -604,14 +604,22 @@ class _Interpreter:
                 duration = parsed_duration
             tie_flag = tie_from_suffix
         pitches = []
+        first_diatonic = None
         for token in parts:
             if not isinstance(token, str) or token.startswith(("\\", '"')):
                 continue
             descriptor = parse_note_token(token, self.language)
             if descriptor is not None:
                 pitches.append(self.resolve_pitch(descriptor, state))
+                if first_diatonic is None:
+                    first_diatonic = state.prev_diatonic
         if not pitches:
             return
+        # En mode relatif, les notes d'un accord sont calculées l'une après
+        # l'autre, mais la musique suivante repart de la première note de
+        # l'accord (comportement vérifié avec LilyPond 2.26).
+        if first_diatonic is not None:
+            state.prev_diatonic = first_diatonic
         onset = state.time
         self.emit_notes(state, pitches, duration, onset, grace=grace, tie_flag=tie_flag)
         if not grace:
@@ -660,12 +668,28 @@ class _Interpreter:
         if not branches:
             return
         end = state.time
+        relative = state.relative
+        previous_diatonic = state.prev_diatonic
+        last_child = None
         for branch_nodes in branches:
             child = state.copy_for_branch(self.new_voice())
+            # En mode relatif, LilyPond enchaîne les voix simultanées dans
+            # l'ordre du texte : chaque voix part de la dernière hauteur de
+            # la voix précédente, et la musique suivante part de la dernière
+            # voix.
+            child.relative = relative
+            child.prev_diatonic = previous_diatonic
             self.interpret_nodes(branch_nodes, child, grace)
+            relative = child.relative
+            previous_diatonic = child.prev_diatonic
+            last_child = child
             if child.time > end:
                 end = child.time
         state.time = end
+        state.relative = relative
+        state.prev_diatonic = previous_diatonic
+        if last_child is not None:
+            state.duration = last_child.duration
 
     def interpret_sim(self, children, state, grace=False):
         if any(isinstance(child, str) and child == "\\\\" for child in children):

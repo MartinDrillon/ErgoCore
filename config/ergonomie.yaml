@@ -20,10 +20,15 @@ conflits:
 # Exception : une paire de "deux_touches_un_doigt" est jouable si les deux
 # notes commencent ET finissent ensemble.
 
-# --- Coût d'une note -----------------------------------------------------------
-# cout = (poids_effort * effort
+# --- Coût d'un geste d'un doigt ------------------------------------------------
+# Pour un doigt qui passe de A à B (A != B) :
+# cout = (poids_effort * (effort(A) + effort(B))
 #         + poids_deplacement * (distance_mm / pas_mm) ^ exposant) / agilite
-# distance_mm = trajet depuis la touche précédente du même doigt.
+# distance_mm = distance entre A et B.
+# - Deux touches ensemble par un doigt : même somme, distance_mm = 0.
+# - Même touche répétée : pas de somme ; cout = poids_effort * effort(A) / agilite,
+#   puis ajout de enchainements.meme_touche_repetee.
+# - Après une pause >= retour_repos_s, A est la touche de repos du doigt.
 deplacement:
   poids_effort: null
   poids_deplacement: null

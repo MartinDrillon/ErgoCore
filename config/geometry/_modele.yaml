@@ -105,6 +105,16 @@ touches_pouce:
   - {id: p+3, anchor: c3_l-1, position_mm: [-58.5, -30], effort: 6}
 
 # --- Deux touches pressées ensemble par un seul doigt --------------------------
-# Lister seulement les paires réellement confortables.
-# Exemple : - [c3_l0, c3_l1]
-deux_touches_un_doigt: []
+# Les paires sont déduites des règles ci-dessous, sans liste manuelle.
+# Chaque règle ne produit que des paires de touches du même doigt.
+# Dans "lignes", seules les paires de lignes voisines sont retenues.
+deux_touches_un_doigt:
+  regles:
+    # Touche de repos + une touche à ±1 ligne ou ±1 colonne.
+    - {type: repos_et_voisins, ecart_ligne: 1, ecart_colonne: 1, meme_doigt: true}
+    # Touches des lignes 1 et 2 sur la colonne de repos de chaque doigt.
+    - {type: paires_verticales, colonnes: repos, lignes: [1, 2]}
+    # Paires verticales voisines sur les lignes -1, 0 et 1 des colonnes 2 et 7.
+    - {type: paires_verticales, colonnes: [2, 7], lignes: [-1, 0, 1]}
+    # Touches de pouce juxtaposées (suites consécutives dans l'ordre des positions).
+    - {type: pouces_juxtaposes}
