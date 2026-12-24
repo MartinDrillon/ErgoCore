@@ -22,16 +22,25 @@ FIELDS = [
 
 
 def as_fraction(value) -> str:
-    """Écrit une durée en fraction exacte de noire (ex. 0.25 -> 1/4)."""
+    """Écrit une durée en fraction exacte de noire (ex. 0.25 -> 1/4).
+
+    Les nombres décimaux produits par certains encodages (ex.
+    ``0.3333333333333333`` pour un triolet) sont ramenés à la fraction
+    musicale simple la plus proche (``1/3``) pour que deux sources d'une même
+    pièce se comparent exactement.
+    """
     if value is None:
         return ""
     text = str(value).strip()
     if text == "" or text.lower() in {"nan", "none"}:
         return ""
     try:
-        return str(Fraction(text))
+        fraction = Fraction(text)
     except (ValueError, ZeroDivisionError):
         return text
+    if ("." in text or "e" in text.lower()) and fraction.denominator > 1:
+        fraction = fraction.limit_denominator(100000)
+    return str(fraction)
 
 
 def parse_fraction(value):

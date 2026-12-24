@@ -94,7 +94,11 @@ touches:
 # anchor = touche de référence ; position_mm = [x, y] par rapport à elle.
 # L'ancre peut être une autre touche de pouce (ex. anchor: p0).
 # p0 reprend l'exemple de l'utilisateur ; à vérifier.
-sens_pouce: null            # ex. "p+1 vers l'extérieur, p-1 vers l'intérieur"
+# Convention du clavier : "intérieur" = côté index (x décroissant),
+# "extérieur" = côté auriculaire (x croissant).
+# Nuance pour le pouce : ce n'est pas le mouvement "sous la main vers
+# l'auriculaire" ; ici p+ va vers l'index et p- vers l'auriculaire.
+sens_pouce: "p+1 vers l'intérieur (côté index), p-1 vers l'extérieur (côté auriculaire)"
 touches_pouce:
   - {id: p-3, anchor: c6_l-1, position_mm: [0, -21], effort: 6}
   - {id: p-2, anchor: c5_l-1, position_mm: [0, -23], effort: 4}

@@ -1,20 +1,41 @@
 """Convertisseur LilyPond (.ly) vers le schéma ErgoCore (stdlib uniquement).
 
-Sous-ensemble pris en charge : ``\\relative``, accords ``<...>``, silences
-``r``, espacements ``s``, durées héritées, portées multiples ``PianoStaff``,
-voix ``<< ... >>`` et ``\\simultaneous``, variables ``nom = { ... }``,
-``\\key``, ``\\time``, ``\\partial``, ``\\change Staff``, liaisons ``~``,
-notes de grâce (ADR 0003) et langues de notes ``italiano``, ``catalan`` et
-``english``.
+Sous-ensemble pris en charge : ``\\relative`` et mode absolu ``\\notemode``,
+accords ``<...>``, silences ``r``, espacements ``s``, durées héritées,
+portées multiples ``PianoStaff``, voix ``<< ... >>`` et ``\\simultaneous``,
+variables et contextes, tags, ``\\times``, ``\\repeat unfold`` (état relatif
+restauré à chaque répétition comme LilyPond) et ``\\repeat volta`` avec
+``\\alternative`` (état relatif des alternatives dans l'ordre du texte, comme
+LilyPond), ``\\key``, ``\\time`` et
+changements de mètre (numérotation conservée), durées ``\\breve``/``\\longa``
+avec multiplicateur, ``\\partial``, ``\\change Staff``, liaisons ``~``, notes
+de grâce (``ornement = note_de_grace``, ADR 0003), syntaxe ancienne avec
+doigtés et marqueurs de trémolo accolés, chaînes Scheme ``#"..."`` dans les
+blocs ``#(...)``, langues de notes ``italiano``, ``catalan``, ``english``,
+``nederlands`` (défaut LilyPond) et ``deutsch``, articulations et liaisons
+collées aux notes (``-.``, ``--``, doigtés), commandes de nuance ``\\<``,
+``\\>``, ``\\!``, ``\\score`` affecté à une variable puis invoqué (ou collecté
+comme mouvement isolé), notes de bas de page ``\\footnote`` et ``\\markup``
+ignorées dans la musique, fichiers ``score.ily`` + ``global.ily`` voisins,
+portées encodées par ``PianoStaff``/``ChoirStaff`` avec contextes ``Voice``
+imbriqués, portées ``ossia`` ignorées, ``\\relative`` sans hauteur de
+référence (première note en absolu, puis relatif), incipits ignorés, et
+résolution récursive des ``\\include`` locaux
+portant des variables ou de la musique (y compris dans les dossiers ancêtres ;
+les includes de langue ou de mise en page absents restent ignorés).
 
-Ne sont pas encore pris en charge : macros Scheme personnalisées, syntaxe
-LilyPond 2.10 ancienne (Parthenia), reprises et triolets. Les blocs
-``\\header``, ``\\layout``, ``\\midi`` et ``\\markup`` sont ignorés.
+Ne sont pas encore pris en charge : macros Scheme personnalisées (ex.
+ornements ``\\shake``/``\\slash``, ``\\prall``, ``\\turn``, ignorés sans
+inventer de notes), reprises non dépliées portées par un ``global.ily``
+externe, numérotation exacte des mesures après commandes ``\\meas``
+(Parthenia). Les blocs ``\\header``, ``\\layout``, ``\\midi`` et ``\\markup``
+sont ignorés.
 """
 from __future__ import annotations
 
 import re
 from fractions import Fraction
+from pathlib import Path
 
 from notes_schema import as_fraction, main_for_staff, merge_tied_rows, midi_pitch, note_name
 
@@ -37,6 +58,60 @@ NOTE_LANGUAGES = {
         "accidentals": (("ss", 2), ("ff", -2), ("s", 1), ("f", -1)),
     },
 }
+
+
+def _dutch_note_names() -> dict[str, tuple[str, int]]:
+    names: dict[str, tuple[str, int]] = {}
+    for letter in "cdefgab":
+        base = letter.upper()
+        names[letter] = (base, 0)
+        names[f"{letter}is"] = (base, 1)
+        names[f"{letter}isis"] = (base, 2)
+        names[f"{letter}es"] = (base, -1)
+        names[f"{letter}eses"] = (base, -2)
+    # Graphies néerlandaises usuelles : es, as, bes et leurs variantes.
+    names.update({
+        "es": ("E", -1), "ees": ("E", -1),
+        "eses": ("E", -2), "eeses": ("E", -2),
+        "as": ("A", -1), "aes": ("A", -1),
+        "ases": ("A", -2), "aeses": ("A", -2),
+        "bes": ("B", -1), "beses": ("B", -2),
+    })
+    return names
+
+
+def _german_note_names() -> dict[str, tuple[str, int]]:
+    names: dict[str, tuple[str, int]] = {}
+    for letter in "cdefg":
+        base = letter.upper()
+        names[letter] = (base, 0)
+        names[f"{letter}is"] = (base, 1)
+        names[f"{letter}isis"] = (base, 2)
+        names[f"{letter}es"] = (base, -1)
+        names[f"{letter}eses"] = (base, -2)
+    names.update({
+        "e": ("E", 0), "eis": ("E", 1), "eisis": ("E", 2),
+        "es": ("E", -1), "eses": ("E", -2),
+        "a": ("A", 0), "ais": ("A", 1), "aisis": ("A", 2),
+        "as": ("A", -1), "asas": ("A", -2), "ases": ("A", -2),
+        "b": ("B", -1), "heses": ("B", -2),
+        "h": ("B", 0), "his": ("B", 1), "hisis": ("B", 2),
+    })
+    return names
+
+
+def _names_language(names: dict[str, tuple[str, int]]) -> dict:
+    pattern = "|".join(
+        re.escape(name) for name in sorted(names, key=len, reverse=True)
+    )
+    return {
+        "names": names,
+        "pattern": re.compile(rf"^({pattern})", flags=re.IGNORECASE),
+    }
+
+
+NOTE_LANGUAGES["nederlands"] = _names_language(_dutch_note_names())
+NOTE_LANGUAGES["deutsch"] = _names_language(_german_note_names())
 
 
 # ---------------------------------------------------------------------------
@@ -79,24 +154,51 @@ def _strip_comments(text: str) -> str:
 
 
 def _skip_scheme(text: str, index: int) -> int:
+    """Saute un jeton Scheme : #(...), #'(...), #'symbole, #4, ##t, #"..."."""
     length = len(text)
     if index < length and text[index] == "#":
         index += 1
     if index < length and text[index] == "'":
         index += 1
+        if index >= length or text[index] != "(":
+            while (
+                index < length
+                and not text[index].isspace()
+                and text[index] not in '{}<>|()"'
+            ):
+                index += 1
+            return index
+    if index < length and text[index] == '"':
+        index += 1
+        while index < length:
+            if text[index] == "\\" and index + 1 < length:
+                index += 2
+                continue
+            if text[index] == '"':
+                return index + 1
+            index += 1
+        return index
     if index >= length or text[index] != "(":
+        while (
+            index < length
+            and not text[index].isspace()
+            and text[index] not in '{}<>|()"'
+        ):
+            index += 1
         return index
     depth = 0
     while index < length:
         char = text[index]
         if char == '"':
             index += 1
-            while index < length and text[index] != '"':
+            while index < length:
                 if text[index] == "\\" and index + 1 < length:
                     index += 2
                     continue
+                if text[index] == '"':
+                    index += 1
+                    break
                 index += 1
-            index += 1
             continue
         if char == "(":
             depth += 1
@@ -133,8 +235,9 @@ def tokenize(text: str) -> list[str]:
             tokens.append(text[index:end])
             index = end
             continue
-        if char == "#" and index + 1 < length and text[index + 1] in "'(":
+        if char == "#":
             index = _skip_scheme(text, index)
+            tokens.append("#()")
             continue
         if char == "\\":
             if index + 1 < length and text[index + 1] == "\\":
@@ -144,10 +247,12 @@ def tokenize(text: str) -> list[str]:
             end = index + 1
             while end < length and (text[end].isalpha() or text[end] in "@-"):
                 end += 1
+            if end == index + 1 and end < length and text[end] in "<>!()[]":
+                end += 1
             tokens.append(text[index:end])
             index = end
             continue
-        if char in "{}<>|=":
+        if char in "{}<>|=[]()~":
             if char == "<" and index + 1 < length and text[index + 1] == "<":
                 tokens.append("<<")
                 index += 2
@@ -162,7 +267,7 @@ def tokenize(text: str) -> list[str]:
         end = index
         while end < length:
             current = text[end]
-            if current.isspace() or current in delimiters or current == "#":
+            if current.isspace() or current in delimiters or current in "[]()~" or current == "#":
                 break
             end += 1
         if end == index:
@@ -180,19 +285,20 @@ def _strip_quotes(token: str) -> str:
 
 
 def detect_language(text: str, hint: str | None = None) -> str:
-    candidates = ("italiano", "catalan", "english")
+    candidates = ("italiano", "catalan", "english", "nederlands", "deutsch")
     if hint:
         for candidate in candidates:
             if candidate in hint.lower():
                 return candidate
-    match = re.search(r'\\language\s+"([^"]+)"', text)
-    if match:
-        for candidate in candidates:
-            if candidate in match.group(1).lower():
-                return candidate
+    for pattern in (r'\\language\s+"([^"]+)"', r'\\include\s+"([^"]+)"'):
+        for match in re.finditer(pattern, text):
+            for candidate in candidates:
+                if candidate in match.group(1).lower():
+                    return candidate
     if re.search(r"(?:^|\s)(?:do|re|mi|fa|sol|la|si)[#?!',0-9]", text):
         return "italiano"
-    return "english"
+    # LilyPond utilise les noms néerlandais par défaut en l'absence de déclaration.
+    return "nederlands"
 # ---------------------------------------------------------------------------
 # Analyse syntaxique : arbre des blocs, accords et expressions
 # ---------------------------------------------------------------------------
@@ -223,6 +329,11 @@ def _parse_until(tokens, pos, end_token):
             if pos < length and (re.match(r"^\d", tokens[pos]) or tokens[pos] in ("\\breve", "\\longa")):
                 suffix = tokens[pos]
                 pos += 1
+                if suffix in ("\\breve", "\\longa") and pos < length and re.match(
+                    r"^\*\d+(?:/\d+)?$", str(tokens[pos])
+                ):
+                    suffix += tokens[pos]
+                    pos += 1
             nodes.append(("chord", parts, suffix))
             continue
         if token in ("}", ">>", ">"):
@@ -254,6 +365,11 @@ def _parse_single_node(tokens, pos):
         if cursor < len(tokens) and (re.match(r"^\d", tokens[cursor]) or tokens[cursor] in ("\\breve", "\\longa")):
             suffix = tokens[cursor]
             cursor += 1
+            if suffix in ("\\breve", "\\longa") and cursor < len(tokens) and re.match(
+                r"^\*\d+(?:/\d+)?$", str(tokens[cursor])
+            ):
+                suffix += tokens[cursor]
+                cursor += 1
         return ("chord", parts, suffix), cursor
     return token, pos + 1
 
@@ -262,12 +378,31 @@ def _parse_music_expression(tokens, pos):
     if pos >= len(tokens):
         return None, pos
     token = tokens[pos]
+    if token == "\\score" and pos + 1 < len(tokens):
+        expr, next_pos = _parse_single_node(tokens, pos + 1)
+        return ("score", expr), next_pos
     if token in ("\\relative", "\\fixed") and pos + 1 < len(tokens):
-        start_token = tokens[pos + 1]
-        if _parse_any_language_note(start_token) is not None:
-            expr, next_pos = _parse_single_node(tokens, pos + 2)
-            kind = "relative" if token == "\\relative" else "fixed"
-            return (kind, start_token, expr), next_pos
+        kind = "relative" if token == "\\relative" else "fixed"
+        start_token = None
+        expr_pos = pos + 1
+        candidate = tokens[pos + 1]
+        if isinstance(candidate, str) and _parse_any_language_note(candidate) is not None:
+            start_token = candidate
+            expr_pos = pos + 2
+        # Sans hauteur de référence, LilyPond octalise la première note en
+        # absolu puis fait suivre le reste en relatif : on représente cela
+        # avec une référence None (voir resolve_pitch).
+        expr, next_pos = _parse_single_node(tokens, expr_pos)
+        return (kind, start_token, expr), next_pos
+    if token in ("\\context", "\\new") and pos + 1 < len(tokens):
+        cursor = pos + 2
+        if cursor + 1 < len(tokens) and tokens[cursor] == "=":
+            cursor += 2
+        if cursor < len(tokens) and tokens[cursor] == "\\with":
+            _, cursor = _parse_single_node(tokens, cursor + 1)
+        return _parse_music_expression(tokens, cursor)
+    if token in ("\\tag", "\\removeWithTag", "\\keepWithTag", "\\unfoldRepeats"):
+        return _parse_music_expression(tokens, pos + 1)
     return _parse_single_node(tokens, pos)
 
 
@@ -275,13 +410,19 @@ def parse_top_level(tokens):
     """Retourne (scores, indice de langue) ; l'environnement est capturé par score."""
     env = {}
     scores = []
+    score_variables = []
     language_hint = None
     pos = 0
     length = len(tokens)
     while pos < length:
         token = tokens[pos]
         if token == "\\include" and pos + 1 < length:
-            language_hint = _strip_quotes(tokens[pos + 1])
+            include_name = _strip_quotes(tokens[pos + 1])
+            if any(
+                candidate in include_name.lower()
+                for candidate in ("italiano", "catalan", "english", "nederlands", "deutsch")
+            ):
+                language_hint = include_name
             pos += 2
             continue
         if token == "\\version" and pos + 1 < length:
@@ -301,18 +442,74 @@ def parse_top_level(tokens):
             and tokens[pos + 1] == "="
         ):
             name = token
+            if pos + 3 < length and tokens[pos + 3] == "=":
+                env[name] = None
+                pos += 2
+                continue
             expr, pos = _parse_music_expression(tokens, pos + 2)
-            env[name] = expr
+            if isinstance(expr, tuple) and expr and expr[0] == "score":
+                # Un \score affecté à une variable capture l'environnement de
+                # sa définition (plusieurs fichiers inclus peuvent réutiliser
+                # les mêmes noms de variables, ex. upper/lower).
+                env[name] = ("score", expr[1], dict(env))
+                score_variables.append(name)
+            else:
+                env[name] = expr
             continue
+        if token.startswith("\\"):
+            name = token[1:]
+            value = env.get(name)
+            if isinstance(value, tuple) and value and value[0] == "score":
+                scores.append((value[1], value[2], language_hint))
+                pos += 1
+                continue
         pos += 1
+    if not scores:
+        for name in score_variables:
+            value = env.get(name)
+            if isinstance(value, tuple) and value and value[0] == "score":
+                scores.append((value[1], value[2], language_hint))
     return scores, language_hint
 
 
-def _scan_staff_contexts(nodes):
+WRAPPER_CONTEXTS = {
+    "PianoStaff", "ChoirStaff", "GrandStaff", "StaffGroup", "Score",
+    "Book", "BookPart",
+}
+
+
+def _context_name_and_content(nodes, start):
+    """Après ``\\new Type`` ou ``\\context Type``, sépare nom et contenu."""
+    cursor = start
+    name = None
+    if cursor + 1 < len(nodes) and nodes[cursor] == "=":
+        if isinstance(nodes[cursor + 1], str):
+            name = _strip_quotes(nodes[cursor + 1])
+        cursor += 2
+    if cursor < len(nodes) and nodes[cursor] == "\\with":
+        cursor += 1
+        if cursor < len(nodes):
+            cursor += 1
+    content = nodes[cursor] if cursor < len(nodes) else None
+    return name, content, cursor + 1
+
+
+def _scan_staff_contexts(nodes, env=None, seen=None, allow_voices=False):
+    env = env or {}
+    seen = set(seen or ())
     found = []
     index = 0
     while index < len(nodes):
         node = nodes[index]
+        if isinstance(node, str) and node.startswith("\\") and node[1:] in env and node[1:] not in seen:
+            variable = node[1:]
+            found.extend(
+                _scan_value_for_staff_contexts(
+                    env[variable], env, seen | {variable}, allow_voices
+                )
+            )
+            index += 1
+            continue
         if (
             isinstance(node, str)
             and node in ("\\context", "\\new")
@@ -320,30 +517,76 @@ def _scan_staff_contexts(nodes):
             and isinstance(nodes[index + 1], str)
         ):
             context_type = nodes[index + 1]
+            name, content, next_index = _context_name_and_content(nodes, index + 2)
             if context_type == "Staff":
-                cursor = index + 2
-                name = None
-                if cursor + 1 < len(nodes) and nodes[cursor] == "=":
-                    name = _strip_quotes(str(nodes[cursor + 1]))
-                    cursor += 2
-                content = nodes[cursor] if cursor < len(nodes) else None
                 found.append((name, content))
-                index = cursor + 1
+                index = next_index
+                continue
+            if context_type in WRAPPER_CONTEXTS:
+                if content is not None:
+                    found.extend(
+                        _scan_value_for_staff_contexts(content, env, seen, allow_voices)
+                    )
+                index = next_index
+                continue
+            if allow_voices and context_type in ("Voice", "MensuralVoice"):
+                found.append((name, content))
+                index = next_index
                 continue
             index += 2
             continue
         if isinstance(node, tuple) and node[0] in ("seq", "sim"):
-            found.extend(_scan_staff_contexts(node[1]))
+            found.extend(_scan_staff_contexts(node[1], env, seen, allow_voices))
         index += 1
     return found
 
 
-def _extract_staff_contexts(score_node):
-    if isinstance(score_node, tuple) and score_node[0] == "seq":
-        return _scan_staff_contexts(score_node[1])
-    if isinstance(score_node, tuple) and score_node[0] == "sim":
-        return _scan_staff_contexts(score_node[1])
+def _scan_value_for_staff_contexts(value, env, seen, allow_voices=False):
+    if isinstance(value, tuple) and value[0] in ("seq", "sim"):
+        return _scan_staff_contexts(value[1], env, seen, allow_voices)
+    if isinstance(value, str) and value.startswith("\\") and value[1:] in env and value[1:] not in seen:
+        variable = value[1:]
+        return _scan_value_for_staff_contexts(
+            env[variable], env, seen | {variable}, allow_voices
+        )
+    if isinstance(value, str):
+        return _scan_staff_contexts([value], env, seen, allow_voices)
     return []
+
+
+def _extract_staff_contexts(score_node, env=None):
+    if isinstance(score_node, tuple) and score_node[0] in ("seq", "sim"):
+        nodes = score_node[1]
+    elif isinstance(score_node, str):
+        nodes = [score_node]
+    else:
+        return []
+    staves = _scan_staff_contexts(nodes, env)
+    if not staves:
+        # Certaines partitions encodent chaque portée par un contexte Voice
+        # directement dans PianoStaff/ChoirStaff (sans \new Staff).
+        staves = _scan_staff_contexts(nodes, env, allow_voices=True)
+    if staves:
+        main_staves = [
+            entry for entry in staves
+            if "ossia" not in (entry[0] or "").lower()
+        ]
+        if main_staves:
+            return main_staves
+    return staves
+
+
+def _contains_command(node, command: str) -> bool:
+    if isinstance(node, str):
+        return node == command
+    if isinstance(node, tuple):
+        for part in node:
+            if isinstance(part, list):
+                if any(_contains_command(item, command) for item in part):
+                    return True
+            elif _contains_command(part, command):
+                return True
+    return False
 # ---------------------------------------------------------------------------
 # Hauteurs, durées, silences et tonalités
 # ---------------------------------------------------------------------------
@@ -363,11 +606,46 @@ def _duration_value(reciprocal: str, dots: str = "", factor_num=None, factor_den
     return base
 
 
+def _lookahead_duration_command(nodes, index):
+    """Lit une durée accolée séparée par le tokenizer : ``\\breve*4``, ``\\longa*1/2``."""
+    if (
+        index < len(nodes)
+        and isinstance(nodes[index], str)
+        and nodes[index] in ("\\breve", "\\longa")
+    ):
+        written, _ = _parse_duration_text(nodes[index])
+        cursor = index + 1
+        if (
+            cursor < len(nodes)
+            and isinstance(nodes[cursor], str)
+            and re.match(r"^\*\d+(?:/\d+)?$", nodes[cursor])
+        ):
+            written *= _parse_factor_text(nodes[cursor])
+            cursor += 1
+        return written, cursor
+    return None, index
+
+
+def _parse_factor_text(text: str) -> Fraction:
+    match = re.match(r"^\*(\d+)(?:/(\d+))?$", text)
+    if not match:
+        return Fraction(1)
+    numerator, denominator = match.groups()
+    return Fraction(int(numerator), int(denominator) if denominator else 1)
+
+
 def _parse_duration_text(text: str):
-    if text == "\\breve":
-        return Fraction(8, 1), False
-    if text == "\\longa":
-        return Fraction(16, 1), False
+    command_match = re.match(
+        r"^\\(breve|longa)(\.*)(?:\*(\d+)(?:/(\d+))?)?", text
+    )
+    if command_match:
+        name, dots, factor_num, factor_den = command_match.groups()
+        base = Fraction(8, 1) if name == "breve" else Fraction(16, 1)
+        if dots:
+            base *= Fraction(2 ** (len(dots) + 1) - 1, 2 ** len(dots))
+        if factor_num:
+            base *= Fraction(int(factor_num), int(factor_den) if factor_den else 1)
+        return base, "~" in text[command_match.end():]
     match = re.match(r"^(\d+)(\.*)(?:\*(\d+)(?:/(\d+))?)?", text)
     if not match:
         return None, False
@@ -379,22 +657,30 @@ def parse_note_token(token: str, language):
     """Analyse un jeton de note simple ; retourne None si ce n'est pas une note."""
     if not isinstance(token, str) or not token or token.startswith(("\\", '"')):
         return None
-    roots = language["roots"]
-    pattern = "|".join(re.escape(root) for root in sorted(roots, key=len, reverse=True))
-    match = re.match(rf"^({pattern})", token, flags=re.IGNORECASE)
-    if not match:
-        return None
-    root = match.group(1).lower()
-    if root not in roots:
-        return None
-    letter = roots[root]
-    rest = token[match.end():]
-    alter = 0
-    for suffix, value in language["accidentals"]:
-        if rest.startswith(suffix):
-            alter = value
-            rest = rest[len(suffix):]
-            break
+    names = language.get("names")
+    if names is not None:
+        match = language["pattern"].match(token)
+        if not match:
+            return None
+        letter, alter = names[match.group(1).lower()]
+        rest = token[match.end():]
+    else:
+        roots = language["roots"]
+        pattern = "|".join(re.escape(root) for root in sorted(roots, key=len, reverse=True))
+        match = re.match(rf"^({pattern})", token, flags=re.IGNORECASE)
+        if not match:
+            return None
+        root = match.group(1).lower()
+        if root not in roots:
+            return None
+        letter = roots[root]
+        rest = token[match.end():]
+        alter = 0
+        for suffix, value in language["accidentals"]:
+            if rest.startswith(suffix):
+                alter = value
+                rest = rest[len(suffix):]
+                break
     apostrophes = 0
     commas = 0
     while rest and rest[0] in "',!?":
@@ -411,7 +697,9 @@ def parse_note_token(token: str, language):
         reciprocal, dots, factor_num, factor_den = duration_match.groups()
         duration = _duration_value(reciprocal, dots, factor_num, factor_den)
         rest = rest[duration_match.end():]
-    if rest and not re.fullmatch(r"[~()\[\]^_!?\-:<>]*", rest):
+    # Après la durée peuvent suivre des marques de liaison, de doigté, de
+    # trémolo ou des articulations collées à la note (ex. ``g4-.``, ``fis8-1``).
+    if rest and not re.fullmatch(r"[~()\[\]^_!?<>\-:.\d]*", rest):
         return None
     return {
         "letter": letter,
@@ -439,7 +727,7 @@ def _parse_rest_token(token: str):
         return None
     symbol, reciprocal, dots, factor_num, factor_den = match.groups()
     rest = token[match.end():]
-    if rest and not re.fullmatch(r"[~()\[\]^_!?\-:<>]*", rest):
+    if rest and not re.fullmatch(r"[~()\[\]^_!?\-:<>.\d]*", rest):
         return None
     duration = None
     if reciprocal:
@@ -452,11 +740,27 @@ def _absolute_diatonic(descriptor) -> int:
     return octave * 7 + LETTER_INDEX[descriptor["letter"]]
 
 
+MODE_OFFSETS = {
+    "major": 0,
+    "ionian": 0,
+    "minor": -3,
+    "aeolian": -3,
+    "dorian": -2,
+    "phrygian": -4,
+    "lydian": 1,
+    "mixolydian": -1,
+    "locrian": -5,
+}
+
+
 def _key_fifths(root_descriptor, mode: str) -> int:
     major = MAJOR_BASE_FIFTHS[root_descriptor["letter"]] + 7 * root_descriptor["alter"]
-    if mode.lower() in ("minor", "mineur", "mol"):
-        return major - 3
-    return major
+    name = mode.lower()
+    if len(name) >= 3 and name[:3] in ("min", "mol"):
+        name = "minor"
+    elif len(name) >= 3 and name[:3] in ("maj", "maj"):
+        name = "major"
+    return major + MODE_OFFSETS.get(name, 0)
 # ---------------------------------------------------------------------------
 # Interprétation en événements datés
 # ---------------------------------------------------------------------------
@@ -464,12 +768,14 @@ def _key_fifths(root_descriptor, mode: str) -> int:
 class _State:
     __slots__ = (
         "staff", "voice", "time", "duration", "relative", "prev_diatonic",
-        "keysig", "bar_len", "pickup", "last_rows", "tie_pending",
+        "keysig", "bar_len", "bar_origin", "bar_offset", "pickup",
+        "last_rows", "tie_pending", "scale",
     )
 
     def __init__(self, staff, voice, time=Fraction(0), duration=Fraction(1),
                  relative=False, prev_diatonic=None, keysig=0,
-                 bar_len=Fraction(4), pickup=Fraction(0)):
+                 bar_len=Fraction(4), pickup=Fraction(0), scale=Fraction(1),
+                 bar_origin=Fraction(0), bar_offset=0):
         self.staff = staff
         self.voice = voice
         self.time = time
@@ -478,15 +784,20 @@ class _State:
         self.prev_diatonic = prev_diatonic
         self.keysig = keysig
         self.bar_len = bar_len
+        self.bar_origin = bar_origin
+        self.bar_offset = bar_offset
         self.pickup = pickup
         self.last_rows = []
         self.tie_pending = {}
+        self.scale = scale
 
     def copy_for_branch(self, voice):
         return _State(
             self.staff, voice, time=self.time, duration=self.duration,
             relative=self.relative, prev_diatonic=self.prev_diatonic,
             keysig=self.keysig, bar_len=self.bar_len, pickup=self.pickup,
+            scale=self.scale, bar_origin=self.bar_origin,
+            bar_offset=self.bar_offset,
         )
 
 
@@ -509,7 +820,21 @@ class _Interpreter:
         if state.pickup and onset < state.pickup:
             return "0"
         base = onset - state.pickup if state.pickup else onset
-        return str(1 + int(base // state.bar_len))
+        relative = base - state.bar_origin
+        if relative < 0:
+            relative = base
+        return str(state.bar_offset + 1 + int(relative // state.bar_len))
+
+    def set_time_signature(self, state, new_bar_len: Fraction) -> None:
+        """Change de mètre en conservant la numérotation des mesures déjà écrites."""
+        old_bar_len = state.bar_len
+        if old_bar_len > 0:
+            base_now = state.time - state.pickup if state.pickup else state.time
+            elapsed = (base_now - state.bar_origin) / old_bar_len
+            if elapsed > 0:
+                state.bar_offset += int(elapsed)
+            state.bar_origin = base_now
+        state.bar_len = new_bar_len
 
     def resolve_pitch(self, descriptor, state):
         letter = descriptor["letter"]
@@ -577,32 +902,35 @@ class _Interpreter:
             state.tie_pending[midi] = Fraction(row["debut"]) + Fraction(row["duree"])
 
     def emit_note_descriptor(self, descriptor, state, grace):
-        duration = descriptor["duration"] if descriptor["duration"] is not None else state.duration
+        written = descriptor["duration"] if descriptor["duration"] is not None else state.duration
+        duration = written * state.scale
         onset = state.time
         spelling, midi = self.resolve_pitch(descriptor, state)
         self.emit_notes(state, [(spelling, midi)], duration, onset, grace=grace,
                         tie_flag=descriptor.get("tie", False))
         if not grace:
             state.time += duration
-            state.duration = duration
+            state.duration = written
 
     def emit_rest(self, rest, state, grace=False):
-        duration = rest["duration"] if rest["duration"] is not None else state.duration
+        written = rest["duration"] if rest["duration"] is not None else state.duration
+        duration = written * state.scale
         if not grace:
             state.time += duration
-            state.duration = duration
+            state.duration = written
         state.last_rows = []
         state.tie_pending.clear()
 
     def interpret_chord(self, node, state, grace=False):
         parts, suffix = node[1], node[2]
-        duration = state.duration
+        written = state.duration
         tie_flag = False
         if suffix:
             parsed_duration, tie_from_suffix = _parse_duration_text(suffix)
             if parsed_duration is not None:
-                duration = parsed_duration
+                written = parsed_duration
             tie_flag = tie_from_suffix
+        duration = written * state.scale
         pitches = []
         first_diatonic = None
         for token in parts:
@@ -624,7 +952,7 @@ class _Interpreter:
         self.emit_notes(state, pitches, duration, onset, grace=grace, tie_flag=tie_flag)
         if not grace:
             state.time += duration
-            state.duration = duration
+            state.duration = written
     def interpret_item(self, node, state, grace=False):
         if node is None:
             return
@@ -637,10 +965,12 @@ class _Interpreter:
             elif kind == "chord":
                 self.interpret_chord(node, state, grace)
             elif kind in ("relative", "fixed"):
-                start_descriptor = parse_note_token(node[1], self.language)
-                if start_descriptor is not None:
-                    state.relative = kind == "relative"
-                    if state.relative:
+                state.relative = kind == "relative"
+                if node[1] is None:
+                    state.prev_diatonic = None
+                else:
+                    start_descriptor = parse_note_token(node[1], self.language)
+                    if start_descriptor is not None and state.relative:
                         state.prev_diatonic = _absolute_diatonic(start_descriptor)
                 self.interpret_item(node[2], state, grace)
             return
@@ -667,31 +997,72 @@ class _Interpreter:
     def _interpret_branches(self, branches, state, grace=False):
         if not branches:
             return
+        start_time = state.time
         end = state.time
         relative = state.relative
         previous_diatonic = state.prev_diatonic
+        keysig = state.keysig
+        shared_bar = (state.bar_len, state.bar_origin, state.bar_offset)
+        end_bar = shared_bar
+        pickup = state.pickup
+        scale = state.scale
         last_child = None
         for branch_nodes in branches:
             child = state.copy_for_branch(self.new_voice())
             # En mode relatif, LilyPond enchaîne les voix simultanées dans
             # l'ordre du texte : chaque voix part de la dernière hauteur de
             # la voix précédente, et la musique suivante part de la dernière
-            # voix.
+            # voix. Les commandes de contexte (\global : armure, mesure,
+            # levée) se propagent de la même façon aux voix suivantes.
             child.relative = relative
             child.prev_diatonic = previous_diatonic
+            child.keysig = keysig
+            # Chaque voix simultanée part du mètre en vigueur au début du
+            # bloc, et non de celui où une voix précédente s'est arrêtée : une
+            # voix plus longue peut avoir changé de mètre entre-temps.
+            child.bar_len, child.bar_origin, child.bar_offset = shared_bar
+            child.pickup = pickup
+            child.scale = scale
             self.interpret_nodes(branch_nodes, child, grace)
             relative = child.relative
             previous_diatonic = child.prev_diatonic
-            last_child = child
-            if child.time > end:
+            keysig = child.keysig
+            pickup = child.pickup
+            scale = child.scale
+            if child.time == start_time:
+                # Seules les branches sans avancée de temps (ex. \global) font
+                # partager leur mètre aux voix suivantes du même bloc.
+                shared_bar = (child.bar_len, child.bar_origin, child.bar_offset)
+            if child.time >= end:
                 end = child.time
+                end_bar = (child.bar_len, child.bar_origin, child.bar_offset)
+            last_child = child
         state.time = end
         state.relative = relative
         state.prev_diatonic = previous_diatonic
+        state.keysig = keysig
+        state.bar_len, state.bar_origin, state.bar_offset = end_bar
+        state.pickup = pickup
+        state.scale = scale
         if last_child is not None:
             state.duration = last_child.duration
 
+    @staticmethod
+    def _without_incipits(children):
+        filtered = []
+        skip_next = False
+        for child in children:
+            if skip_next:
+                skip_next = False
+                continue
+            if isinstance(child, str) and child == "\\incipit":
+                skip_next = True
+                continue
+            filtered.append(child)
+        return filtered
+
     def interpret_sim(self, children, state, grace=False):
+        children = self._without_incipits(children)
         if any(isinstance(child, str) and child == "\\\\" for child in children):
             branches = []
             current = []
@@ -711,7 +1082,7 @@ class _Interpreter:
     def interpret_simultaneous(self, node, state, grace=False):
         if isinstance(node, tuple) and node[0] == "seq":
             branches = [
-                [item] for item in node[1]
+                [item] for item in self._without_incipits(node[1])
                 if not (isinstance(item, str) and item in ("|", "\\\\"))
             ]
         else:
@@ -749,17 +1120,19 @@ class _Interpreter:
                         start_descriptor = parse_note_token(nodes[index + 1], self.language)
                         if start_descriptor is not None:
                             expr_index = index + 2
-                    if start_descriptor is not None:
-                        state.relative = name == "relative"
-                        if state.relative:
-                            state.prev_diatonic = _absolute_diatonic(start_descriptor)
+                    state.relative = name == "relative"
+                    if state.relative:
+                        state.prev_diatonic = (
+                            _absolute_diatonic(start_descriptor)
+                            if start_descriptor is not None else None
+                        )
                     if expr_index < len(nodes):
                         self.interpret_item(nodes[expr_index], state, grace)
                         index = expr_index + 1
                     else:
                         index = expr_index
                     continue
-                if name == "key" and index + 2 < len(nodes):
+                if name in ("key", "oldKey", "newKey") and index + 2 < len(nodes):
                     root_descriptor = parse_note_token(nodes[index + 1], self.language)
                     mode = nodes[index + 2]
                     if root_descriptor is not None:
@@ -771,7 +1144,9 @@ class _Interpreter:
                     match = re.match(r"^(\d+)/(\d+)$", str(nodes[index + 1]))
                     if match:
                         numerator, denominator = map(int, match.groups())
-                        state.bar_len = Fraction(numerator * 4, denominator)
+                        self.set_time_signature(
+                            state, Fraction(numerator * 4, denominator)
+                        )
                     index += 2
                     continue
                 if name == "partial" and index + 1 < len(nodes):
@@ -779,6 +1154,127 @@ class _Interpreter:
                     if duration is not None:
                         state.pickup = duration
                     index += 2
+                    continue
+                if name == "skip" and index + 1 < len(nodes):
+                    written, _ = _parse_duration_text(str(nodes[index + 1]))
+                    if written is not None:
+                        if not grace:
+                            state.time += written * state.scale
+                            state.duration = written
+                        state.last_rows = []
+                        state.tie_pending.clear()
+                    index += 2
+                    continue
+                if name == "times" and index + 2 < len(nodes):
+                    fraction_match = re.match(r"^(\d+)/(\d+)$", str(nodes[index + 1]))
+                    if fraction_match:
+                        factor = Fraction(int(fraction_match.group(1)), int(fraction_match.group(2)))
+                        previous_scale = state.scale
+                        state.scale = previous_scale * factor
+                        self.interpret_item(nodes[index + 2], state, grace)
+                        state.scale = previous_scale
+                        index += 3
+                    else:
+                        index += 2
+                    continue
+                if name == "repeat" and index + 3 < len(nodes) and nodes[index + 1] == "unfold":
+                    count_text = str(nodes[index + 2])
+                    try:
+                        count = int(count_text)
+                    except ValueError:
+                        count = 0
+                    if count > 0:
+                        start_context = (
+                            state.staff, state.duration, state.relative,
+                            state.prev_diatonic, state.keysig, state.bar_len,
+                            state.bar_origin, state.bar_offset,
+                            state.pickup, state.scale,
+                        )
+                        for pass_index in range(count):
+                            if pass_index > 0:
+                                (
+                                    state.staff, state.duration, state.relative,
+                                    state.prev_diatonic, state.keysig,
+                                    state.bar_len, state.bar_origin,
+                                    state.bar_offset, state.pickup,
+                                    state.scale,
+                                ) = start_context
+                            self.interpret_item(nodes[index + 3], state, grace)
+                    index += 4
+                    continue
+                if name == "repeat" and index + 3 < len(nodes) and nodes[index + 1] == "volta":
+                    count_text = str(nodes[index + 2])
+                    try:
+                        count = int(count_text)
+                    except ValueError:
+                        count = 0
+                    body = nodes[index + 3]
+                    cursor = index + 4
+                    alternatives = []
+                    if (
+                        cursor + 1 < len(nodes)
+                        and nodes[cursor] == "\\alternative"
+                    ):
+                        alt_node = nodes[cursor + 1]
+                        if isinstance(alt_node, tuple) and alt_node[0] == "seq":
+                            alternatives = [
+                                child for child in alt_node[1]
+                                if isinstance(child, tuple)
+                                or (isinstance(child, str) and child not in ("|", "\\"))
+                            ]
+                        else:
+                            alternatives = [alt_node]
+                        cursor += 2
+                    if count > 0:
+                        start_context = (
+                            state.staff, state.duration, state.relative,
+                            state.prev_diatonic, state.keysig, state.bar_len,
+                            state.bar_origin, state.bar_offset,
+                            state.pickup, state.scale,
+                        )
+
+                        def pitch_state():
+                            return (
+                                state.relative, state.prev_diatonic,
+                                state.duration, state.scale,
+                            )
+
+                        def restore_pitch(saved):
+                            (
+                                state.relative, state.prev_diatonic,
+                                state.duration, state.scale,
+                            ) = saved
+
+                        # LilyPond parse les alternatives dans l'ordre du texte :
+                        # la branche alternative 2 part de l'état relatif laissé
+                        # par la branche 1, même si elle est jouée au 2e passage
+                        # après une nouvelle exécution du corps.
+                        alt_entry_states = []
+                        for pass_index in range(count):
+                            if pass_index > 0:
+                                (
+                                    state.staff, state.duration, state.relative,
+                                    state.prev_diatonic, state.keysig,
+                                    state.bar_len, state.bar_origin,
+                                    state.bar_offset, state.pickup,
+                                    state.scale,
+                                ) = start_context
+                            self.interpret_item(body, state, grace)
+                            if alternatives:
+                                branch_index = min(pass_index, len(alternatives) - 1)
+                                if branch_index < len(alt_entry_states):
+                                    restore_pitch(alt_entry_states[branch_index])
+                                else:
+                                    alt_entry_states.append(pitch_state())
+                                self.interpret_item(
+                                    alternatives[branch_index], state, grace
+                                )
+                                if (
+                                    len(alt_entry_states) == branch_index + 1
+                                    and branch_index + 1 < len(alternatives)
+                                ):
+                                    alt_entry_states.append(pitch_state())
+                    index = cursor
                     continue
                 if name == "change":
                     cursor = index + 1
@@ -796,12 +1292,43 @@ class _Interpreter:
                 if name in ("clef", "bar", "tempo", "set", "override", "revert"):
                     index += 2 if index + 1 < len(nodes) else 1
                     continue
-                if name in ("grace", "appoggiatura", "acciaccatura"):
+                if name in ("tag", "removeWithTag", "keepWithTag", "unfoldRepeats"):
+                    if index + 1 < len(nodes):
+                        self.interpret_item(nodes[index + 1], state, grace)
+                        index += 2
+                    else:
+                        index += 1
+                    continue
+                if name in ("context", "new"):
+                    cursor = index + 1
+                    if cursor < len(nodes):
+                        cursor += 1  # nom du contexte (ex. Voice)
+                    if cursor + 1 < len(nodes) and nodes[cursor] == "=":
+                        cursor += 2
+                    if cursor < len(nodes) and nodes[cursor] == "\\with":
+                        cursor += 1
+                        if cursor < len(nodes):
+                            cursor += 1
+                    index = cursor
+                    continue
+                if name in ("grace", "slashedGrace", "appoggiatura", "acciaccatura"):
                     if index + 1 < len(nodes):
                         self.interpret_item(nodes[index + 1], state, grace=True)
                         index += 2
                     else:
                         index += 1
+                    continue
+                if name == "footnote":
+                    cursor = index + 1
+                    for _ in range(2):
+                        if cursor < len(nodes):
+                            cursor += 1
+                    if cursor < len(nodes) and nodes[cursor] == "\\markup":
+                        cursor += 2 if cursor + 1 < len(nodes) else 1
+                    index = cursor
+                    continue
+                if name == "markup":
+                    index += 2 if index + 1 < len(nodes) else 1
                     continue
                 if name == "afterGrace":
                     if index + 1 < len(nodes):
@@ -830,6 +1357,9 @@ class _Interpreter:
                     else:
                         index += 1
                     continue
+                if name == "incipit":
+                    index += 2 if index + 1 < len(nodes) else 1
+                    continue
                 if name == "rest":
                     index += 1
                     continue
@@ -843,22 +1373,32 @@ class _Interpreter:
             if lookahead_rest:
                 descriptor = parse_note_token(node, self.language)
                 if descriptor is not None:
-                    duration = descriptor["duration"] if descriptor["duration"] is not None else state.duration
+                    # Dans LilyPond, la hauteur écrite d'un ``note\rest`` entre
+                    # tout de même dans le calcul de la hauteur relative.
+                    self.resolve_pitch(descriptor, state)
+                    written = descriptor["duration"] if descriptor["duration"] is not None else state.duration
                     if not grace:
-                        state.time += duration
-                        state.duration = duration
+                        state.time += written * state.scale
+                        state.duration = written
                     state.last_rows = []
                     state.tie_pending.clear()
                 index += 2
                 continue
+            duration_override, next_index = _lookahead_duration_command(nodes, index + 1)
             descriptor = parse_note_token(node, self.language)
             if descriptor is not None:
+                if duration_override is not None:
+                    descriptor["duration"] = duration_override
                 self.emit_note_descriptor(descriptor, state, grace)
-                index += 1
+                index = next_index if duration_override is not None else index + 1
                 continue
             rest = _parse_rest_token(node)
             if rest is not None:
+                if duration_override is not None:
+                    rest["duration"] = duration_override
                 self.emit_rest(rest, state, grace)
+                index = next_index if duration_override is not None else index + 1
+                continue
             index += 1
 
 
@@ -866,21 +1406,34 @@ class _Interpreter:
 # Points d'entrée
 # ---------------------------------------------------------------------------
 
+def _parse_extra_definitions(global_text: str) -> dict:
+    tokens = tokenize(global_text)
+    nodes, _ = _parse_until(tokens, 0, "\x00")
+    return {"global": ("seq", nodes)}
+
+
 def convert_lilypond_text(text: str, piece_id: str, language: str | None = None,
-                          movement: int | None = None) -> list[dict[str, str]]:
+                          movement: int | None = None,
+                          extra_definitions: dict | None = None) -> list[dict[str, str]]:
     tokens = tokenize(text)
     scores, language_hint = parse_top_level(tokens)
     if not scores:
         raise ValueError("aucun bloc \\score trouvé")
+    musical_scores = [
+        score for score in scores
+        if not (_contains_command(score[0], "\\midi") and not _contains_command(score[0], "\\layout"))
+    ]
+    if not musical_scores:
+        musical_scores = scores
     if movement is not None:
-        if not 1 <= movement <= len(scores):
-            raise ValueError(f"mouvement {movement} demandé mais {len(scores)} bloc(s) \\score")
-        selected = [scores[movement - 1]]
-    elif len(scores) == 1:
-        selected = scores
+        if not 1 <= movement <= len(musical_scores):
+            raise ValueError(f"mouvement {movement} demandé mais {len(musical_scores)} bloc(s) \\score")
+        selected = [musical_scores[movement - 1]]
+    elif len(musical_scores) == 1:
+        selected = musical_scores
     else:
         raise ValueError(
-            f"{len(scores)} blocs \\score trouvés : préciser movement (1 à {len(scores)})"
+            f"{len(musical_scores)} blocs \\score trouvés : préciser movement (1 à {len(musical_scores)})"
         )
     language_name = language or detect_language(text, language_hint)
     if language_name not in NOTE_LANGUAGES:
@@ -888,14 +1441,19 @@ def convert_lilypond_text(text: str, piece_id: str, language: str | None = None,
     note_language = NOTE_LANGUAGES[language_name]
     rows = []
     for score_node, env, hint in selected:
-        staves = _extract_staff_contexts(score_node)
+        if extra_definitions:
+            merged_env = dict(extra_definitions)
+            merged_env.update(env)
+            env = merged_env
+        staves = _extract_staff_contexts(score_node, env)
         if not staves:
             raise ValueError("aucun contexte Staff trouvé dans le bloc \\score")
         staff_map = {}
         for number, (name, _content) in enumerate(staves, start=1):
             if name:
                 staff_map[name] = number
-        for name, number in (("md", 1), ("up", 1), ("right", 1), ("mg", 2), ("down", 2), ("left", 2)):
+        for name, number in (("md", 1), ("up", 1), ("right", 1), ("mg", 2), ("down", 2), ("left", 2),
+                             ("treble", 1), ("bass", 2)):
             staff_map.setdefault(name, number)
         interpreter = _Interpreter(env, note_language, staff_map, piece_id)
         for number, (_name, content) in enumerate(staves, start=1):
@@ -906,8 +1464,72 @@ def convert_lilypond_text(text: str, piece_id: str, language: str | None = None,
     return rows
 
 
+_LANGUAGE_INCLUDES = {
+    "english.ly", "italiano.ly", "catalan.ly", "deutsch.ly", "nederlands.ly",
+    "francais.ly", "français.ly", "espanol.ly", "español.ly", "portugues.ly",
+    "português.ly", "suomi.ly", "svenska.ly", "dansk.ly", "norsk.ly",
+    "polski.ly", "russian.ly", "vlaams.ly",
+}
+_INCLUDE_PATTERN = re.compile(r'\\include\s+"([^"]+)"')
+
+
+def _read_with_includes(path, seen=None) -> str:
+    """Lit un fichier LilyPond et remplace récursivement ses ``\\include`` locaux.
+
+    Les includes de langue (``english.ly``, ``italiano.ly``...) ou introuvables
+    sont laissés dans le texte : ils servent d'indice de langue et ne cassent
+    pas la conversion. Un include local existant portant des variables ou de la
+    musique est inséré à sa place ; les cycles sont rompus par l'ensemble
+    ``seen``.
+    """
+    path = Path(path)
+    resolved = path.resolve()
+    seen = set(seen or ())
+    if resolved in seen:
+        return ""
+    seen.add(resolved)
+    text = _strip_comments(path.read_text(encoding="utf-8"))
+
+    def replace(match):
+        name = match.group(1).strip()
+        basename = Path(name).name
+        if basename.lower() in _LANGUAGE_INCLUDES:
+            return match.group(0)
+        candidate = path.parent / name
+        if not candidate.is_file():
+            # Recherche dans les dossiers ancêtres : certains dossiers de
+            # pièces ne portent pas de lien vers le dossier include/ racine du
+            # dépôt et incluent ``../include/...`` depuis un sous-dossier.
+            candidate = None
+            for ancestor in path.parent.parents:
+                probe = (ancestor / name)
+                if probe.is_file():
+                    candidate = probe
+                    break
+            if candidate is None:
+                return match.group(0)
+        if candidate.resolve() in seen:
+            return ""
+        included = _read_with_includes(candidate, seen)
+        return "\n" + included + "\n"
+
+    return _INCLUDE_PATTERN.sub(replace, text)
+
+
 def convert_lilypond_file(path, piece_id: str, language: str | None = None,
-                          movement: int | None = None) -> list[dict[str, str]]:
-    text = open(path, encoding="utf-8").read()
-    return convert_lilypond_text(text, piece_id, language=language, movement=movement)
+                          movement: int | None = None,
+                          global_file: str | None = None) -> list[dict[str, str]]:
+    path = Path(path)
+    text = _read_with_includes(path)
+    extra_definitions = None
+    if global_file:
+        extra_definitions = _parse_extra_definitions(_read_with_includes(Path(global_file)))
+    else:
+        sibling = path.parent / "global.ily"
+        if sibling.exists() and "\\global" in text:
+            extra_definitions = _parse_extra_definitions(_read_with_includes(sibling))
+    return convert_lilypond_text(
+        text, piece_id, language=language, movement=movement,
+        extra_definitions=extra_definitions,
+    )
 

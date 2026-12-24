@@ -102,12 +102,52 @@ formats:
       - {code: musicxml_mxl, description: "MusicXML (.xml, .musicxml, .mxl)"}
       - {code: kern, description: "Humdrum **kern (.krn)"}
       - {code: "dcmlab_tsv+mscx", description: "Tables DCMLab (*.notes.tsv) accompagnées des sources .mscx"}
+      - {code: lilypond, description: "LilyPond (.ly) — sous-ensemble validé détaillé dans collecte_lilypond"}
+      - {code: mscx, description: "MuseScore (.mscx, .mscz) — sous-ensemble validé détaillé dans collecte_mscx"}
+  collecte_lilypond:
+    statut: collectable_maintenant
+    regle: "Télécharger en une seule passe les sources LilyPond identifiées pour un lot, puis convertir et contrôler."
+    sous_ensemble_valide:
+      - 'relative (avec ou sans référence : première note absolue) et mode absolu \notemode, accords, voix simultanées << >> et \simultaneous, PianoStaff/ChoirStaff avec \new Voice'
+      - 'variables et contextes, tags, \times, \repeat unfold (état relatif restauré), \repeat volta et \alternative (état relatif conforme à LilyPond), \skip, \time, \partial, \key avec modes'
+      - 'durées \breve et \longa (avec *N), articulations collées et commandes de nuance, changement de Staff, liaisons fusionnées, notes de grâce note_de_grace'
+      - 'fichiers score.ily + global.ily voisins et \score affecté à une variable (mouvements) ; \footnote, \markup, \incipit et portées ossia ignorés'
+      - 'résolution récursive des \include locaux y compris dans les dossiers ancêtres ; langues italiano, catalan, english, nederlands (défaut LilyPond) et deutsch'
+    limites_connues:
+      - 'Royer : reprises et alternatives portées par global.ily non dépliées'
+      - 'Parthenia (Byrd, Gibbons) : numérotation des mesures après changements internes de \global ou commandes \meas encore approximative'
+      - 'Ornements écrits comme symboles (\shake, \slash, \prall, \turn, etc.) et doigtés non développés : ignorés sans inventer de notes et signalés en réserve dans notes'
+      - 'Macros Scheme personnalisées non prises en charge ; les includes de langue et de mise en page absents restent ignorés'
+      - 'Sortie vide refusée : src/convert.py lilypond échoue sur 0 note et src/validate_processed.py refuse tout CSV à 0 note'
+    conventions_collecte:
+      - 'Télécharger en une seule passe toutes les sources LilyPond du lot identifié.'
+      - 'Mutopia simple : un fichier .ly unique par pièce.'
+      - 'Froberger Suite VII : un seul .ly, 4 mouvements sélectionnés par --movement 1..4 ; créer 4 entrées catalogue partageant le même raw_path (règle une ligne par mouvement).'
+      - 'Parthenia : accepter le .ly autonome même si les includes de mise en page (mrlUtil, mrlSwash) ne sont pas disponibles ; ils ne portent pas la musique.'
+      - "Royer : archiver au minimum score.ily et global.ily voisins dans le même dossier (idéalement l'archive complète du recueil) ; conserver cette structure."
+      - 'Pour un fichier dont la musique est portée par des \include locaux (ex. miroir allengarvin/typeset), archiver l''arborescence complète des fichiers inclus en conservant les chemins relatifs.'
+      - 'Toute sortie à 0 note est refusée par src/validate_processed.py et src/convert.py lilypond ; ne pas inscrire une pièce vide au catalogue.'
+    reserves:
+      - 'Sorties corpus/processed/ des pièces Parthenia à changement de mesure interne et des pièces Royer avec reprises : porter une note de réserve ; régénérables après amélioration du convertisseur sans nouveau téléchargement.'
+  collecte_mscx:
+    statut: collectable_maintenant
+    regle: "Convertisseur src/mscx_notes.py validé par tests synthétiques et sur 56 paires .mscx/.notes.tsv DCMLab réelles (55 conversions identiques à la table DCMLab ; 1 écart de colonne tied côté DCMLab sur 06_sixieme_prelude) ; signaler toute nouvelle limite observée sur pièce collectée."
+    sous_ensemble_valide:
+      - 'Fichiers .mscx et .mscz (archive zip contenant score.mscx), portées Staff multiples, mesures et voix multiples, accords'
+      - 'Durées durationType avec points, mesures entières, tuplets, armures KeySig, changements de mesure TimeSig'
+      - 'Orthographe par tpc, notes de grâce (graceNotes/acciaccatura/appoggiatura), liaisons simples ou Spanner Tie'
+    limites_connues:
+      - 'Les reprises ne sont pas dépliées ; les signaux de reprise sont ignorés'
+      - 'Les ornements écrits comme symboles (non notes de grâce) ne sont pas développés'
+      - 'Numérotation des mesures séquentielle à partir de 1 (levées non numérotées 0 pour l''instant)'
+    conventions_collecte:
+      - 'Archiver le fichier .mscz tel quel, ou le .mscx extrait, dans corpus/raw/local/ en conservant le nom d''origine.'
+      - 'Signaler la licence (verbatim, toutes licences acceptées y compris All rights reserved et CC BY-NC) et la provenance du score communautaire dans les notes du catalogue.'
+      - 'Contrôler chaque CSV avec src/validate_processed.py (refuse 0 note) ; musescore.com renvoie 403 : tracer acces_bloque sans contourner.'
   apres_convertisseur:
     statut: veille_seulement_avant_convertisseur
     regle: "Veille autorisée (corpus/veille_formats.csv) ; collecte bloquée tant que le convertisseur src/ n'est pas validé."
     valeurs:
-      - {code: lilypond, priorite_dev: 1, description: "LilyPond (.ly) — priorité forte : Mutopia, Partitura Organum, recueils baroques français"}
-      - {code: mscx, priorite_dev: 2, description: "MuseScore (.mscx, .mscz)"}
       - {code: mei, priorite_dev: 2, description: "MEI (.mei)"}
   sous_condition:
     statut: veille_seulement_avant_convertisseur
@@ -116,7 +156,7 @@ formats:
       - {code: abc, priorite_dev: 3, description: "ABC (.abc)"}
   dernier_recours:
     statut: decision_explicite_requise
-    regle: "Perd l'orthographe (ré# ≠ mib), l'armure et souvent les voix ; jamais collecté sans décision explicite par pièce ou recueil."
+    regle: "Perd l'orthographe (ré# ≠ mib), l'armure et souvent les voix ; reporté à une session pilotée par l'utilisateur, jamais collecté sans sa décision explicite par pièce ou recueil."
     valeurs:
       - {code: midi, priorite_dev: 4, description: "MIDI (.mid, .midi)"}
   exclus:

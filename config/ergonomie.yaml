@@ -14,8 +14,8 @@ principes:
 # --- Conflits : comptés à part, à réduire en priorité --------------------------
 # Poids relatifs : plus grand = plus grave.
 conflits:
-  accord_meme_doigt: null              # notes simultanées, paire non autorisée
-  note_pendant_tenue_meme_doigt: null  # le doigt tient déjà une autre note
+  accord_meme_doigt: 10              # notes simultanées, paire non autorisée
+  note_pendant_tenue_meme_doigt: 10  # le doigt tient déjà une autre note
 
 # Exception : une paire de "deux_touches_un_doigt" est jouable si les deux
 # notes commencent ET finissent ensemble.
@@ -30,22 +30,22 @@ conflits:
 #   puis ajout de enchainements.meme_touche_repetee.
 # - Après une pause >= retour_repos_s, A est la touche de repos du doigt.
 deplacement:
-  poids_effort: null
-  poids_deplacement: null
-  exposant: null                       # 1 = proportionnel ; plus de 1 = grands écarts plus pénalisés
-  retour_repos_s: null                 # pause après laquelle le doigt repart du repos
+  poids_effort: 1.0
+  poids_deplacement: 1.0
+  exposant: 2.0                       # 1 = proportionnel ; plus de 1 = grands écarts plus pénalisés
+  retour_repos_s: 0.3                 # pause après laquelle le doigt repart du repos
 
 # --- Enchaînements --------------------------------------------------------------
 enchainements:
-  meme_doigt_touches_differentes: null # pénalité ajoutée au déplacement
+  meme_doigt_touches_differentes: 5 # pénalité ajoutée au déplacement
   meme_touche_repetee: null
-  seuil_rapide_s: null                 # en dessous, l'enchaînement est jugé rapide
-  multiplicateur_rapide: null
+  seuil_rapide_s: 0.3                 # en dessous, l'enchaînement est jugé rapide
+  multiplicateur_rapide: 2
 
   # Paires de doigts peu indépendantes, joués à la suite ou ensemble.
   paires_doigts:
-    - {doigts: [annulaire, auriculaire], penalite: null}
-    - {doigts: [majeur, annulaire], penalite: null}
+    - {doigts: [annulaire, auriculaire], penalite: 3}
+    - {doigts: [majeur, annulaire], penalite: 3}
 
   # Combinaisons exceptionnelles. Exemple :
   # - {geometrie: v2_8x4, de: c3_l1, vers: c3_l0, penalite: 0.5, note: "glissé facile"}

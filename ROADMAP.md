@@ -23,11 +23,12 @@ Peut commencer sans attendre le jalon 2.
 - [x] Premier lot converti sans erreur (121 pièces : Frescobaldi, Scarlatti, Couperin)
 - [ ] Étiqueter les notes de grâce en `ornement = note_de_grace` (ADR 0003) et documenter/corriger les limites restantes (reprises, opérations de portées `* ^ / * v`, développement des ornements)
 - [ ] Veille des formats manquants par `corpus_formats` dans `corpus/veille_formats.csv` (priorité P1 puis P2)
+- [x] Convertisseur `lilypond` validé (4 tests dédiés, pièces réelles Froberger, Rameau, Parthenia, Royer) et collecte ouverte ([ADR 0004](docs/adr/0004-validation-lilypond.md))
+- [ ] Mettre à jour la docstring obsolète de `src/lilypond_notes.py` (limites et fonctionnalités prises en charge)
 - [ ] Nouveaux convertisseurs déterministes et testés dans `src/`, dans l'ordre d'intérêt du corpus :
-  1. `lilypond` (priorité forte : Mutopia, Partitura Organum, recueils baroques français)
-  2. `mscx` (MuseScore `.mscx`/`.mscz`) et `mei`
-  3. `abc` (si la veille montre des pièces cibles réelles)
-  4. `midi` (uniquement après décision explicite)
+  1. `mscx` (MuseScore `.mscx`/`.mscz`) et `mei`
+  2. `abc` (si la veille montre des pièces cibles réelles)
+  3. `midi` (uniquement après décision explicite)
 - [ ] Premières statistiques : fréquences, simultanéités, notes tenues, enchaînements
 - [ ] Après le jalon 2 : premier score d'une baseline
 
@@ -39,6 +40,7 @@ Fini quand : une seule commande reproduit les résultats depuis les originaux.
 
 ## 5. Corpus étendu et analyse
 - [ ] Extension du corpus par école et par format (P1 italiens manquants, puis P2 français et virginalistes anglais), avec suivi du risque de biais d'édition (`edition_type = inconnu` par défaut)
+- [ ] Lot LilyPond collecté en une passe par `corpus` : Froberger Suite VII (4 mouvements, 4 entrées même `raw_path`), Rameau *Les Sauvages* et *Les Tendres Plaintes* (sans *Le Tambourin*, déjà en PDMX), Parthenia (Bull, Gibbons, Byrd), Royer *Premier Livre* (14 pièces, `score.ily` + `global.ily`) ; réserves notées pour Parthenia et Royer, pistes IMSLP Mayone et Gibbons *In Nomine* signalées bloquées à part
 - [ ] Corpus équilibré, avec pondération par compositeur et groupe de validation isolé
 - [ ] Intérêt de la permutation à l'armure tranché
 - [ ] Répartition des mains et intérêt des doublons mesurés

@@ -137,10 +137,12 @@ class GeometrieTests(unittest.TestCase):
     def test_valeurs_inconnues(self):
         modele = copy.deepcopy(self.modele)
         modele["touches_pouce"][0]["effort"] = None
+        ergonomie = copy.deepcopy(self.ergonomie)
+        ergonomie["deplacement"]["poids_effort"] = None
         with self.assertRaisesRegex(ValueError, "p-3"):
             effort_touche(modele, "p-3")
         with self.assertRaisesRegex(ValueError, "poids_effort"):
-            cout_geste(self.modele, self.ergonomie, "index", "c3_l0", "c3_l1")
+            cout_geste(self.modele, ergonomie, "index", "c3_l0", "c3_l1")
         with self.assertRaisesRegex(ValueError, "p-3"):
             cout_paire_simultane(modele, self.ergonomie_test(), "p-3", "p-2")
 
@@ -149,8 +151,9 @@ class GeometrieTests(unittest.TestCase):
         # Une seule main décrite ; l'autre est obtenue par miroir.
         self.assertEqual(resultat["touches"], 39)
         self.assertEqual(len(resultat["paires"]), 24)
-        self.assertIn("ergonomie.deplacement.poids_effort", resultat["nulls"])
-        self.assertIn("geometrie.sens_pouce", resultat["nulls"])
+        self.assertIn("ergonomie.enchainements.meme_touche_repetee", resultat["nulls"])
+        self.assertNotIn("ergonomie.deplacement.poids_effort", resultat["nulls"])
+        self.assertNotIn("geometrie.sens_pouce", resultat["nulls"])
         self.assertEqual(agilite_doigt(self.modele, "index"), 1.0)
 
 

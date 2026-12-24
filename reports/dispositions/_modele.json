@@ -1,0 +1,9 @@
+{
+  "nom": "essai_01",
+  "description": "Décrire ici l'idée ou le résultat de l'essai",
+  "statut": "a_tester",
+  "touches": {
+    "droite": {},
+    "gauche": {}
+  }
+}

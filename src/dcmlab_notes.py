@@ -45,6 +45,11 @@ def convert_dcmlab(notes_path, piece_id: str, keysig: int | None = None,
             duration_text = as_fraction(record.get("duration_qb", ""))
             duration_value = parse_fraction(duration_text)
             is_grace = duration_value is not None and duration_value == 0
+            # Convention DCMLab : 1 = début de liaison, -1 = fin, 0 = note
+            # intermédiaire d'une chaîne de liaisons (à la fois fin de la note
+            # précédente et début de la suivante).
+            tie_start = tied in {"1", "0"}
+            tie_end = tied in {"-1", "0"}
             rows.append({
                 "piece_id": piece_id,
                 "mesure": str(record.get("mn", "")).strip(),
@@ -58,7 +63,7 @@ def convert_dcmlab(notes_path, piece_id: str, keysig: int | None = None,
                 "main": main,
                 "main_origine": origin,
                 "ornement": "note_de_grace" if is_grace else "non",
-                "_tie_start": tied == "1",
-                "_tie_end": tied == "-1",
+                "_tie_start": tie_start,
+                "_tie_end": tie_end,
             })
     return merge_tied_rows(rows)

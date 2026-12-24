@@ -5,6 +5,8 @@ Exemples :
   python src/convert.py dcmlab --notes notes/00_allemande.notes.tsv --out corpus/processed/x.csv --piece-id couperin_00_allemande --keysig -1
   python src/convert.py kern --input L001K514.krn --out corpus/processed/scarlatti_k514.csv --piece-id scarlatti_k514
   python src/convert.py musicxml --input piece.mxl --out corpus/processed/piece.csv --piece-id piece
+  python src/convert.py lilypond --input piece.ly --out corpus/processed/piece.csv --piece-id piece --movement 1
+  python src/convert.py mscx --input piece.mscz --out corpus/processed/piece.csv --piece-id piece
 """
 from __future__ import annotations
 
@@ -14,6 +16,8 @@ from pathlib import Path
 
 from dcmlab_notes import convert_dcmlab, keysig_from_text, load_metadata
 from kern_notes import convert_kern_file
+from lilypond_notes import convert_lilypond_file
+from mscx_notes import convert_mscx
 from musicxml_notes import convert_musicxml
 from notes_schema import write_rows
 
@@ -68,6 +72,29 @@ def cmd_musicxml(args) -> int:
     return 0
 
 
+def cmd_lilypond(args) -> int:
+    rows = convert_lilypond_file(
+        args.input,
+        args.piece_id,
+        language=args.language,
+        movement=args.movement,
+        global_file=args.global_file,
+    )
+    if not rows:
+        print(f"ERREUR {args.input}: aucune note convertie", file=sys.stderr)
+        return 1
+    write_rows(args.out, rows)
+    print(f"{args.out}: {len(rows)} notes")
+    return 0
+
+
+def cmd_mscx(args) -> int:
+    rows = convert_mscx(args.input, args.piece_id, keysig_override=args.keysig)
+    write_rows(args.out, rows)
+    print(f"{args.out}: {len(rows)} notes")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -103,6 +130,27 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--movement", type=int, default=None,
                    help="numéro de mouvement (1-based) lorsque la numérotation des mesures repart à 1")
     p.set_defaults(func=cmd_musicxml)
+
+    p = sub.add_parser("lilypond", help="Convertir un fichier LilyPond (.ly)")
+    p.add_argument("--input", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--piece-id", required=True)
+    p.add_argument("--language",
+                   choices=("italiano", "catalan", "english", "nederlands", "deutsch"),
+                   default=None,
+                   help="langue de noms de notes (détectée automatiquement par défaut)")
+    p.add_argument("--movement", type=int, default=None,
+                   help="numéro de bloc \\score (1-based) pour un fichier multi-mouvements")
+    p.add_argument("--global-file", default=None,
+                   help="fichier global.ily à charger comme définition de \\global (sinon sibling global.ily)")
+    p.set_defaults(func=cmd_lilypond)
+
+    p = sub.add_parser("mscx", help="Convertir un fichier MuseScore (.mscx ou .mscz)")
+    p.add_argument("--input", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--piece-id", required=True)
+    p.add_argument("--keysig", type=int, default=None)
+    p.set_defaults(func=cmd_mscx)
 
     return parser
 

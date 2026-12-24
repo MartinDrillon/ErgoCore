@@ -29,6 +29,8 @@ def validate_file(path) -> tuple[list[str], dict]:
                 if row.get(field) and parse_fraction(row.get(field)) is None:
                     errors.append(f"ligne {line_no} : {field} invalide {row.get(field)!r}")
             rows.append(row)
+        if not rows:
+            errors.append("fichier vide : 0 note")
     summary = {
         "file": str(path),
         "notes": len(rows),
