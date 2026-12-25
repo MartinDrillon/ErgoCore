@@ -34,6 +34,7 @@ Le shell ne doit jamais servir à contourner une interdiction d'édition.
 Lorsque le travail doit être poursuivi par un autre agent que celui de la session en cours, termine ton message, après l'éventuel compte rendu, par le prompt rédigé et prêt à être copié-collé.
 - Juste avant, indique à l'utilisateur l'agent à sélectionner. Mets ensuite tout le prompt dans un seul bloc de code, sans autre bloc à l'intérieur, et n'écris rien après.
 - Le prompt se suffit à lui-même, car le destinataire ne voit pas cette conversation : tâche à accomplir, état d'avancement, fichiers et décisions utiles, contraintes, critères de succès. Signale ce qui reste inconnu ; ne laisse aucun champ à compléter.
+- Si le destinataire est un sous-agent, délègue-lui directement ; sinon, indique un agent sélectionnable autorisé à lui déléguer.
 - Un prompt par agent destinataire. Inutile si le travail est terminé ou si tu as déjà délégué la tâche directement à un sous-agent.
 
 ## Commandes

@@ -1,6 +1,6 @@
 ---
 description: Veille et inventaire des formats et sources numériques de partitions pour ErgoCore. Applique un protocole de recherche diversifié hors GitHub (majorité `-site:github.com`, archives, portails, requêtes multilingues), recherche les collections disponibles pour les compositeurs manquants et renseigne corpus/veille_formats.csv, sans télécharger de lots ni modifier le catalogue.
-mode: subagent
+mode: all
 model: openrouter/deepseek/deepseek-v4.1-flash-1214
 color: "#14B8A6"
 permission:

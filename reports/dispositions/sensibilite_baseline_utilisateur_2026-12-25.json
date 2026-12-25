@@ -1,0 +1,515 @@
+{
+  "parametres": {
+    "date": "2026-12-25",
+    "geometry": "config/geometry/_modele.yaml",
+    "ergonomie": "config/ergonomie.yaml",
+    "colonnes_accessibles": "2-7",
+    "pieces": 295
+  },
+  "corpus": {
+    "fichiers": 295,
+    "lignes_brutes": 247638,
+    "notes_de_grace_ecartees": 1092,
+    "lignes_temps_invalides": 290,
+    "notes_hors_4_octaves": 511,
+    "notes_garde": 245745,
+    "notes_analysees_apres_fusion": 242891,
+    "unissons_fusionnes": 2854,
+    "redistribues_G_vers_D": 5069,
+    "redistribues_D_vers_G": 1030,
+    "fichiers_ecartes_rythme_non_mesure": 1
+  },
+  "regularites": {
+    "standard_lineaire": {
+      "par_main": {
+        "G": {
+          "part_vecteur_dominant_demi_ton": 0.7,
+          "part_vecteur_dominant_ton": 0.5862068965517241,
+          "distance_moyenne_demi_ton_pas": 1.5162605981167123,
+          "part_demi_ton_voisin": 0.8666666666666667
+        },
+        "D": {
+          "part_vecteur_dominant_demi_ton": 0.7,
+          "part_vecteur_dominant_ton": 0.5862068965517241,
+          "distance_moyenne_demi_ton_pas": 1.5162605981167123,
+          "part_demi_ton_voisin": 0.8666666666666667
+        }
+      },
+      "moyenne": {
+        "part_vecteur_dominant_demi_ton": 0.7,
+        "part_vecteur_dominant_ton": 0.5862068965517241,
+        "distance_moyenne_demi_ton_pas": 1.5162605981167123,
+        "part_demi_ton_voisin": 0.8666666666666667
+      },
+      "equilibre_doigts": {}
+    },
+    "baseline_utilisateur": {
+      "par_main": {
+        "G": {
+          "part_vecteur_dominant_demi_ton": 0.2,
+          "part_vecteur_dominant_ton": 0.20689655172413793,
+          "distance_moyenne_demi_ton_pas": 1.9110137389672002,
+          "part_demi_ton_voisin": 0.5333333333333333
+        },
+        "D": {
+          "part_vecteur_dominant_demi_ton": 0.16666666666666666,
+          "part_vecteur_dominant_ton": 0.20689655172413793,
+          "distance_moyenne_demi_ton_pas": 2.17691667764575,
+          "part_demi_ton_voisin": 0.43333333333333335
+        }
+      },
+      "moyenne": {
+        "part_vecteur_dominant_demi_ton": 0.18333333333333335,
+        "part_vecteur_dominant_ton": 0.20689655172413793,
+        "distance_moyenne_demi_ton_pas": 2.043965208306475,
+        "part_demi_ton_voisin": 0.48333333333333334
+      },
+      "equilibre_doigts": {}
+    },
+    "poc_regulier": {
+      "par_main": {
+        "G": {
+          "part_vecteur_dominant_demi_ton": 0.16666666666666666,
+          "part_vecteur_dominant_ton": 0.10344827586206896,
+          "distance_moyenne_demi_ton_pas": 1.6270797397491614,
+          "part_demi_ton_voisin": 0.7333333333333333
+        },
+        "D": {
+          "part_vecteur_dominant_demi_ton": 0.16666666666666666,
+          "part_vecteur_dominant_ton": 0.10344827586206896,
+          "distance_moyenne_demi_ton_pas": 1.7093013063783578,
+          "part_demi_ton_voisin": 0.7
+        }
+      },
+      "moyenne": {
+        "part_vecteur_dominant_demi_ton": 0.16666666666666666,
+        "part_vecteur_dominant_ton": 0.10344827586206896,
+        "distance_moyenne_demi_ton_pas": 1.6681905230637595,
+        "part_demi_ton_voisin": 0.7166666666666666
+      },
+      "equilibre_doigts": {}
+    }
+  },
+  "scenarios": {
+    "tempo_60_repetition_0": {
+      "tempo_bpm": 60,
+      "repetition_penalite": 0.0,
+      "dispositions": {
+        "standard_lineaire": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 67.83539997159887,
+            "cout_ergo_par_note": 13.308474037223926,
+            "cout_effort_par_note": 5.918319870227497,
+            "cout_distance_par_note": 2.0402712038652298,
+            "cout_enchainement_par_note": 4.7596473160625195,
+            "cout_paires_doigts_par_note": 0.59023564706868,
+            "score_combine_par_note": 13.986828036939915
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3987.0,
+            "conflits_tenue": 8832.0,
+            "conflits_total": 12819.0,
+            "conflits_pour_1000_notes": 52.776759945819315,
+            "cout_ergo_total": 3331013.215224946,
+            "cout_ergo_par_note": 13.714024872164657,
+            "cout_effort_par_note": 6.151118736191876,
+            "cout_distance_par_note": 2.0399102242263614,
+            "cout_enchainement_par_note": 4.93801746462405,
+            "cout_paires_doigts_par_note": 0.5849784471223718,
+            "paires_un_doigt": 599.0,
+            "score_combine_par_note": 14.241792471622851
+          }
+        },
+        "baseline_utilisateur": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 46.74108764376625,
+            "cout_ergo_par_note": 11.722746590120448,
+            "cout_effort_par_note": 5.104365174279339,
+            "cout_distance_par_note": 1.993399351068911,
+            "cout_enchainement_par_note": 3.978812846481225,
+            "cout_paires_doigts_par_note": 0.646169218290972,
+            "score_combine_par_note": 12.190157466558109
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3248.0,
+            "conflits_tenue": 6698.0,
+            "conflits_total": 9946.0,
+            "conflits_pour_1000_notes": 40.94840895710421,
+            "cout_ergo_total": 2902001.4373532445,
+            "cout_ergo_par_note": 11.947752026025025,
+            "cout_effort_par_note": 5.092857152659695,
+            "cout_distance_par_note": 2.047133367175311,
+            "cout_enchainement_par_note": 4.188668991440605,
+            "cout_paires_doigts_par_note": 0.6190925147494143,
+            "paires_un_doigt": 1385.0,
+            "score_combine_par_note": 12.357236115596068
+          }
+        },
+        "poc_regulier": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 39.46956720233344,
+            "cout_ergo_par_note": 9.69253307684952,
+            "cout_effort_par_note": 4.1591859470122365,
+            "cout_distance_par_note": 1.3425824639369086,
+            "cout_enchainement_par_note": 3.8070384387673464,
+            "cout_paires_doigts_par_note": 0.383726227133028,
+            "score_combine_par_note": 10.087228748872853
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 2751.0,
+            "conflits_tenue": 6109.0,
+            "conflits_total": 8860.0,
+            "conflits_pour_1000_notes": 36.47726758093136,
+            "cout_ergo_total": 2536447.683244107,
+            "cout_ergo_par_note": 10.442740501888117,
+            "cout_effort_par_note": 4.36389162216797,
+            "cout_distance_par_note": 1.506810393320899,
+            "cout_enchainement_par_note": 4.211827527574097,
+            "cout_paires_doigts_par_note": 0.36021095882515203,
+            "paires_un_doigt": 1141.0,
+            "score_combine_par_note": 10.807513177697432
+          }
+        }
+      }
+    },
+    "tempo_60_repetition_5": {
+      "tempo_bpm": 60,
+      "repetition_penalite": 5.0,
+      "dispositions": {
+        "standard_lineaire": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 67.83539997159887,
+            "cout_ergo_par_note": 14.751817326343067,
+            "cout_effort_par_note": 5.918319870227497,
+            "cout_distance_par_note": 2.0402712038652298,
+            "cout_enchainement_par_note": 6.202990605181662,
+            "cout_paires_doigts_par_note": 0.59023564706868,
+            "score_combine_par_note": 15.430171326059057
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3987.0,
+            "conflits_tenue": 8832.0,
+            "conflits_total": 12819.0,
+            "conflits_pour_1000_notes": 52.776759945819315,
+            "cout_ergo_total": 3634473.215224946,
+            "cout_ergo_par_note": 14.96339187217701,
+            "cout_effort_par_note": 6.151118736191876,
+            "cout_distance_par_note": 2.0399102242263614,
+            "cout_enchainement_par_note": 6.187384464636401,
+            "cout_paires_doigts_par_note": 0.5849784471223718,
+            "paires_un_doigt": 599.0,
+            "score_combine_par_note": 15.491159471635202
+          }
+        },
+        "baseline_utilisateur": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 46.74108764376625,
+            "cout_ergo_par_note": 13.261680082939193,
+            "cout_effort_par_note": 5.104365174279339,
+            "cout_distance_par_note": 1.993399351068911,
+            "cout_enchainement_par_note": 5.51774633929997,
+            "cout_paires_doigts_par_note": 0.646169218290972,
+            "score_combine_par_note": 13.729090959376853
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3248.0,
+            "conflits_tenue": 6698.0,
+            "conflits_total": 9946.0,
+            "conflits_pour_1000_notes": 40.94840895710421,
+            "cout_ergo_total": 3222111.4373532445,
+            "cout_ergo_par_note": 13.265668292992514,
+            "cout_effort_par_note": 5.092857152659695,
+            "cout_distance_par_note": 2.047133367175311,
+            "cout_enchainement_par_note": 5.5065852584080925,
+            "cout_paires_doigts_par_note": 0.6190925147494143,
+            "paires_un_doigt": 1385.0,
+            "score_combine_par_note": 13.675152382563555
+          }
+        },
+        "poc_regulier": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 39.46956720233344,
+            "cout_ergo_par_note": 11.210737222637501,
+            "cout_effort_par_note": 4.1591859470122365,
+            "cout_distance_par_note": 1.3425824639369086,
+            "cout_enchainement_par_note": 5.325242584555328,
+            "cout_paires_doigts_par_note": 0.383726227133028,
+            "score_combine_par_note": 11.605432894660835
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 2751.0,
+            "conflits_tenue": 6109.0,
+            "conflits_total": 8860.0,
+            "conflits_pour_1000_notes": 36.47726758093136,
+            "cout_ergo_total": 2853967.683244107,
+            "cout_ergo_par_note": 11.749993549551473,
+            "cout_effort_par_note": 4.36389162216797,
+            "cout_distance_par_note": 1.506810393320899,
+            "cout_enchainement_par_note": 5.519080575237452,
+            "cout_paires_doigts_par_note": 0.36021095882515203,
+            "paires_un_doigt": 1141.0,
+            "score_combine_par_note": 12.114766225360787
+          }
+        }
+      }
+    },
+    "tempo_60_repetition_10": {
+      "tempo_bpm": 60,
+      "repetition_penalite": 10.0,
+      "dispositions": {
+        "standard_lineaire": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 67.83539997159887,
+            "cout_ergo_par_note": 16.195160615462207,
+            "cout_effort_par_note": 5.918319870227497,
+            "cout_distance_par_note": 2.0402712038652298,
+            "cout_enchainement_par_note": 7.646333894300804,
+            "cout_paires_doigts_par_note": 0.59023564706868,
+            "score_combine_par_note": 16.8735146151782
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3987.0,
+            "conflits_tenue": 8832.0,
+            "conflits_total": 12819.0,
+            "conflits_pour_1000_notes": 52.776759945819315,
+            "cout_ergo_total": 3937933.215224946,
+            "cout_ergo_par_note": 16.21275887218936,
+            "cout_effort_par_note": 6.151118736191876,
+            "cout_distance_par_note": 2.0399102242263614,
+            "cout_enchainement_par_note": 7.436751464648752,
+            "cout_paires_doigts_par_note": 0.5849784471223718,
+            "paires_un_doigt": 599.0,
+            "score_combine_par_note": 16.740526471647552
+          }
+        },
+        "baseline_utilisateur": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 46.74108764376625,
+            "cout_ergo_par_note": 14.80061357575794,
+            "cout_effort_par_note": 5.104365174279339,
+            "cout_distance_par_note": 1.993399351068911,
+            "cout_enchainement_par_note": 7.056679832118715,
+            "cout_paires_doigts_par_note": 0.646169218290972,
+            "score_combine_par_note": 15.268024452195599
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3248.0,
+            "conflits_tenue": 6698.0,
+            "conflits_total": 9946.0,
+            "conflits_pour_1000_notes": 40.94840895710421,
+            "cout_ergo_total": 3542221.4373532445,
+            "cout_ergo_par_note": 14.58358455996,
+            "cout_effort_par_note": 5.092857152659695,
+            "cout_distance_par_note": 2.047133367175311,
+            "cout_enchainement_par_note": 6.82450152537558,
+            "cout_paires_doigts_par_note": 0.6190925147494143,
+            "paires_un_doigt": 1385.0,
+            "score_combine_par_note": 14.993068649531043
+          }
+        },
+        "poc_regulier": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 39.46956720233344,
+            "cout_ergo_par_note": 12.728941368425483,
+            "cout_effort_par_note": 4.1591859470122365,
+            "cout_distance_par_note": 1.3425824639369086,
+            "cout_enchainement_par_note": 6.8434467303433095,
+            "cout_paires_doigts_par_note": 0.383726227133028,
+            "score_combine_par_note": 13.123637040448818
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 2751.0,
+            "conflits_tenue": 6109.0,
+            "conflits_total": 8860.0,
+            "conflits_pour_1000_notes": 36.47726758093136,
+            "cout_ergo_total": 3171487.683244107,
+            "cout_ergo_par_note": 13.057246597214828,
+            "cout_effort_par_note": 4.36389162216797,
+            "cout_distance_par_note": 1.506810393320899,
+            "cout_enchainement_par_note": 6.826333622900807,
+            "cout_paires_doigts_par_note": 0.36021095882515203,
+            "paires_un_doigt": 1141.0,
+            "score_combine_par_note": 13.422019273024143
+          }
+        }
+      }
+    },
+    "tempo_90_repetition_0": {
+      "tempo_bpm": 90,
+      "repetition_penalite": 0.0,
+      "dispositions": {
+        "standard_lineaire": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 67.83539997159887,
+            "cout_ergo_par_note": 13.317747851286935,
+            "cout_effort_par_note": 5.924487853606449,
+            "cout_distance_par_note": 2.0362221036679338,
+            "cout_enchainement_par_note": 4.7668022469438736,
+            "cout_paires_doigts_par_note": 0.59023564706868,
+            "score_combine_par_note": 13.996101851002924
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3987.0,
+            "conflits_tenue": 8832.0,
+            "conflits_total": 12819.0,
+            "conflits_pour_1000_notes": 52.776759945819315,
+            "cout_ergo_total": 3336764.0463510854,
+            "cout_ergo_par_note": 13.737701464241514,
+            "cout_effort_par_note": 6.16395606416439,
+            "cout_distance_par_note": 2.0339930008527793,
+            "cout_enchainement_par_note": 4.954773952101972,
+            "cout_paires_doigts_par_note": 0.5849784471223718,
+            "paires_un_doigt": 599.0,
+            "score_combine_par_note": 14.265469063699706
+          }
+        },
+        "baseline_utilisateur": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 46.74108764376625,
+            "cout_ergo_par_note": 11.731641652831827,
+            "cout_effort_par_note": 5.108646513579636,
+            "cout_distance_par_note": 1.9939545421689278,
+            "cout_enchainement_par_note": 3.9828713787922916,
+            "cout_paires_doigts_par_note": 0.646169218290972,
+            "score_combine_par_note": 12.19905252926949
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3248.0,
+            "conflits_tenue": 6698.0,
+            "conflits_total": 9946.0,
+            "conflits_pour_1000_notes": 40.94840895710421,
+            "cout_ergo_total": 2907570.2474875543,
+            "cout_ergo_par_note": 11.970679224374532,
+            "cout_effort_par_note": 5.100427861919639,
+            "cout_distance_par_note": 2.048532978488423,
+            "cout_enchainement_par_note": 4.202625869217056,
+            "cout_paires_doigts_par_note": 0.6190925147494143,
+            "paires_un_doigt": 1385.0,
+            "score_combine_par_note": 12.380163313945573
+          }
+        },
+        "poc_regulier": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 39.46956720233344,
+            "cout_ergo_par_note": 9.698277354757582,
+            "cout_effort_par_note": 4.161117053081942,
+            "cout_distance_par_note": 1.342565484549122,
+            "cout_enchainement_par_note": 3.810868589993492,
+            "cout_paires_doigts_par_note": 0.383726227133028,
+            "score_combine_par_note": 10.092973026780918
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 2751.0,
+            "conflits_tenue": 6109.0,
+            "conflits_total": 8860.0,
+            "conflits_pour_1000_notes": 36.47726758093136,
+            "cout_ergo_total": 2542659.0795998876,
+            "cout_ergo_par_note": 10.468313274678303,
+            "cout_effort_par_note": 4.371453313077334,
+            "cout_distance_par_note": 1.5075503535874974,
+            "cout_enchainement_par_note": 4.229098649188319,
+            "cout_paires_doigts_par_note": 0.36021095882515203,
+            "paires_un_doigt": 1141.0,
+            "score_combine_par_note": 10.833085950487616
+          }
+        }
+      }
+    },
+    "tempo_120_repetition_0": {
+      "tempo_bpm": 120,
+      "repetition_penalite": 0.0,
+      "dispositions": {
+        "standard_lineaire": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 67.83539997159887,
+            "cout_ergo_par_note": 13.660623185025823,
+            "cout_effort_par_note": 6.087791325556902,
+            "cout_distance_par_note": 2.018382018288417,
+            "cout_enchainement_par_note": 4.964214194111825,
+            "cout_paires_doigts_par_note": 0.59023564706868,
+            "score_combine_par_note": 14.338977184741813
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3987.0,
+            "conflits_tenue": 8832.0,
+            "conflits_total": 12819.0,
+            "conflits_pour_1000_notes": 52.776759945819315,
+            "cout_ergo_total": 3415086.4946933417,
+            "cout_ergo_par_note": 14.06016070868555,
+            "cout_effort_par_note": 6.3412305656995684,
+            "cout_distance_par_note": 1.9831021378314038,
+            "cout_enchainement_par_note": 5.150849558032204,
+            "cout_paires_doigts_par_note": 0.5849784471223718,
+            "paires_un_doigt": 599.0,
+            "score_combine_par_note": 14.587928308143741
+          }
+        },
+        "baseline_utilisateur": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 46.74108764376625,
+            "cout_ergo_par_note": 11.879656154763959,
+            "cout_effort_par_note": 5.1905317261618595,
+            "cout_distance_par_note": 1.9626469471541814,
+            "cout_enchainement_par_note": 4.080308263156946,
+            "cout_paires_doigts_par_note": 0.646169218290972,
+            "score_combine_par_note": 12.347067031201622
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 3248.0,
+            "conflits_tenue": 6698.0,
+            "conflits_total": 9946.0,
+            "conflits_pour_1000_notes": 40.94840895710421,
+            "cout_ergo_total": 2925801.5922795148,
+            "cout_ergo_par_note": 12.04573900341929,
+            "cout_effort_par_note": 5.165947649259091,
+            "cout_distance_par_note": 1.9901824349330561,
+            "cout_enchainement_par_note": 4.270516404477728,
+            "cout_paires_doigts_par_note": 0.6190925147494143,
+            "paires_un_doigt": 1385.0,
+            "score_combine_par_note": 12.455223092990332
+          }
+        },
+        "poc_regulier": {
+          "global_pondere": {
+            "conflits_pour_1000_notes": 39.46956720233344,
+            "cout_ergo_par_note": 9.985644495969279,
+            "cout_effort_par_note": 4.244515385541323,
+            "cout_distance_par_note": 1.3470588316276735,
+            "cout_enchainement_par_note": 4.010344051667253,
+            "cout_paires_doigts_par_note": 0.383726227133028,
+            "score_combine_par_note": 10.380340167992612
+          },
+          "brut": {
+            "notes": 242891.0,
+            "conflits_accord": 2751.0,
+            "conflits_tenue": 6109.0,
+            "conflits_total": 8860.0,
+            "conflits_pour_1000_notes": 36.47726758093136,
+            "cout_ergo_total": 2597545.22541561,
+            "cout_ergo_par_note": 10.694283548651905,
+            "cout_effort_par_note": 4.441329845976371,
+            "cout_distance_par_note": 1.4923532687360284,
+            "cout_enchainement_par_note": 4.400389475114352,
+            "cout_paires_doigts_par_note": 0.36021095882515203,
+            "paires_un_doigt": 1141.0,
+            "score_combine_par_note": 11.059056224461218
+          }
+        }
+      }
+    }
+  }
+}

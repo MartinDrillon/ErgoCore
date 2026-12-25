@@ -1,0 +1,340 @@
+{
+  "nom": "poc_regulier",
+  "description": "Premier jet régulier (mains indépendantes), compromis ergonomie + régularité (poids 1) ; graine 20261234 ; tempo 60.0 BPM ; pénalité de répétition 0 (sensibilité)",
+  "statut": "a_tester",
+  "date": "2026-12-24",
+  "touches": {
+    "gauche": {
+      "c6_l2": {
+        "contenu": "do1",
+        "commentaire": ""
+      },
+      "c7_l2": {
+        "contenu": "do♯1",
+        "commentaire": ""
+      },
+      "c7_l1": {
+        "contenu": "ré1",
+        "commentaire": ""
+      },
+      "c5_l2": {
+        "contenu": "ré♯1",
+        "commentaire": ""
+      },
+      "c4_l2": {
+        "contenu": "mi1",
+        "commentaire": ""
+      },
+      "c3_l2": {
+        "contenu": "fa1",
+        "commentaire": ""
+      },
+      "c2_l2": {
+        "contenu": "fa♯1",
+        "commentaire": ""
+      },
+      "c3_l1": {
+        "contenu": "sol1",
+        "commentaire": ""
+      },
+      "c7_l-1": {
+        "contenu": "sol♯1",
+        "commentaire": ""
+      },
+      "c6_l-1": {
+        "contenu": "la1",
+        "commentaire": ""
+      },
+      "p-3": {
+        "contenu": "la♯1",
+        "commentaire": ""
+      },
+      "p-2": {
+        "contenu": "si1",
+        "commentaire": ""
+      },
+      "c6_l1": {
+        "contenu": "do2",
+        "commentaire": ""
+      },
+      "c2_l1": {
+        "contenu": "do♯2",
+        "commentaire": ""
+      },
+      "c4_l0": {
+        "contenu": "ré2",
+        "commentaire": ""
+      },
+      "c2_l0": {
+        "contenu": "ré♯2",
+        "commentaire": ""
+      },
+      "c3_l0": {
+        "contenu": "mi2",
+        "commentaire": ""
+      },
+      "c4_l1": {
+        "contenu": "fa2",
+        "commentaire": ""
+      },
+      "c5_l1": {
+        "contenu": "fa♯2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c6_l0": {
+        "contenu": "sol2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c7_l0": {
+        "contenu": "sol♯2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "p0": {
+        "contenu": "la2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "p-1": {
+        "contenu": "la♯2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c4_l-1": {
+        "contenu": "si2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c5_l0": {
+        "contenu": "do3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c5_l-1": {
+        "contenu": "do♯3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c3_l-1": {
+        "contenu": "ré3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c2_l-1": {
+        "contenu": "ré♯3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "p+1": {
+        "contenu": "mi3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "p+2": {
+        "contenu": "fa3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "p+3": {
+        "contenu": "fa♯3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c1_l-1": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c1_l0": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c1_l1": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c1_l2": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c8_l-1": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c8_l0": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c8_l1": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c8_l2": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      }
+    },
+    "droite": {
+      "c7_l2": {
+        "contenu": "fa♯2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c7_l1": {
+        "contenu": "sol2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c6_l2": {
+        "contenu": "sol♯2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c5_l2": {
+        "contenu": "la2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c5_l1": {
+        "contenu": "la♯2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c4_l2": {
+        "contenu": "si2",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c4_l1": {
+        "contenu": "do3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "p+3": {
+        "contenu": "do♯3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c2_l0": {
+        "contenu": "ré3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "p+2": {
+        "contenu": "ré♯3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "p+1": {
+        "contenu": "mi3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c2_l-1": {
+        "contenu": "fa3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c2_l1": {
+        "contenu": "fa♯3",
+        "commentaire": "note commune aux deux mains"
+      },
+      "c5_l0": {
+        "contenu": "sol3",
+        "commentaire": ""
+      },
+      "c6_l1": {
+        "contenu": "sol♯3",
+        "commentaire": ""
+      },
+      "c6_l0": {
+        "contenu": "la3",
+        "commentaire": ""
+      },
+      "c3_l1": {
+        "contenu": "la♯3",
+        "commentaire": ""
+      },
+      "c3_l0": {
+        "contenu": "si3",
+        "commentaire": ""
+      },
+      "c4_l0": {
+        "contenu": "do4",
+        "commentaire": ""
+      },
+      "c3_l-1": {
+        "contenu": "do♯4",
+        "commentaire": ""
+      },
+      "p0": {
+        "contenu": "ré4",
+        "commentaire": ""
+      },
+      "c5_l-1": {
+        "contenu": "ré♯4",
+        "commentaire": ""
+      },
+      "c4_l-1": {
+        "contenu": "mi4",
+        "commentaire": ""
+      },
+      "p-1": {
+        "contenu": "fa4",
+        "commentaire": ""
+      },
+      "p-2": {
+        "contenu": "fa♯4",
+        "commentaire": ""
+      },
+      "c6_l-1": {
+        "contenu": "sol4",
+        "commentaire": ""
+      },
+      "p-3": {
+        "contenu": "sol♯4",
+        "commentaire": ""
+      },
+      "c7_l-1": {
+        "contenu": "la4",
+        "commentaire": ""
+      },
+      "c7_l0": {
+        "contenu": "la♯4",
+        "commentaire": ""
+      },
+      "c3_l2": {
+        "contenu": "si4",
+        "commentaire": ""
+      },
+      "c2_l2": {
+        "contenu": "do5",
+        "commentaire": ""
+      },
+      "c1_l-1": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c1_l0": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c1_l1": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c1_l2": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c8_l-1": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c8_l0": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c8_l1": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      },
+      "c8_l2": {
+        "contenu": "libre",
+        "couleur": "#f3f4f6",
+        "commentaire": "colonne extérieure réservée (ADR 0002)"
+      }
+    }
+  }
+}
