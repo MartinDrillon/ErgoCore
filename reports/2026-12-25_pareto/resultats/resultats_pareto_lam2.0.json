@@ -1,0 +1,483 @@
+{
+  "evaluation": {
+    "brut": {
+      "notes": 242891.0,
+      "conflits_accord": 2461.0,
+      "conflits_tenue": 5920.0,
+      "conflits_total": 8381.0,
+      "conflits_pour_1000_notes": 34.50518957063045,
+      "cout_ergo_total": 2756255.2633710075,
+      "cout_ergo_par_note": 11.347704375094208,
+      "cout_effort_par_note": 4.859543110754561,
+      "cout_distance_par_note": 1.7922482827964863,
+      "cout_enchainement_par_note": 4.3187685010972,
+      "cout_paires_doigts_par_note": 0.3771444804459614,
+      "paires_un_doigt": 955.0,
+      "score_combine_par_note": 11.692756270800514,
+      "doigts_notes": {
+        "annulaire": 31195.0,
+        "pouce": 65133.0,
+        "majeur": 39022.0,
+        "auriculaire": 44018.0,
+        "index": 63523.0
+      }
+    },
+    "global_pondere": {
+      "conflits_pour_1000_notes": 36.96201327582466,
+      "cout_ergo_par_note": 10.68422172241739,
+      "cout_effort_par_note": 4.706015954327551,
+      "cout_distance_par_note": 1.6134697720966422,
+      "cout_enchainement_par_note": 3.940696150777268,
+      "cout_paires_doigts_par_note": 0.42403984521592974,
+      "score_combine_par_note": 11.053841855175637
+    },
+    "par_compositeur": {
+      "Johann Sebastian Bach": {
+        "notes": 200066.0,
+        "conflits_accord": 1970.0,
+        "conflits_tenue": 5063.0,
+        "conflits_total": 7033.0,
+        "conflits_pour_1000_notes": 35.153399378205194,
+        "cout_ergo_total": 2309535.2809711667,
+        "cout_ergo_par_note": 11.54386692876934,
+        "cout_effort_par_note": 4.914679028936328,
+        "cout_distance_par_note": 1.835609780612353,
+        "cout_enchainement_par_note": 4.428913458558676,
+        "cout_paires_doigts_par_note": 0.36466466066198155,
+        "paires_un_doigt": 538.0,
+        "score_combine_par_note": 11.895400922551392,
+        "doigts_notes": {
+          "annulaire": 25216.0,
+          "pouce": 53368.0,
+          "majeur": 32386.0,
+          "auriculaire": 36230.0,
+          "index": 52866.0
+        },
+        "ecole": "allemand",
+        "pieces": 231
+      },
+      "John Bull": {
+        "notes": 343.0,
+        "conflits_accord": 3.0,
+        "conflits_tenue": 5.0,
+        "conflits_total": 8.0,
+        "conflits_pour_1000_notes": 23.323615160349853,
+        "cout_ergo_total": 3326.4033634931066,
+        "cout_ergo_par_note": 9.697968989775822,
+        "cout_effort_par_note": 4.17576009995835,
+        "cout_distance_par_note": 1.3560281317999783,
+        "cout_enchainement_par_note": 3.877551020408163,
+        "cout_paires_doigts_par_note": 0.2886297376093295,
+        "paires_un_doigt": 0.0,
+        "score_combine_par_note": 9.93120514137932,
+        "doigts_notes": {
+          "auriculaire": 64.0,
+          "pouce": 92.0,
+          "index": 100.0,
+          "majeur": 56.0,
+          "annulaire": 31.0
+        },
+        "ecole": "anglais",
+        "pieces": 1
+      },
+      "Dietrich Buxtehude": {
+        "notes": 841.0,
+        "conflits_accord": 5.0,
+        "conflits_tenue": 47.0,
+        "conflits_total": 52.0,
+        "conflits_pour_1000_notes": 61.83115338882283,
+        "cout_ergo_total": 8411.388507978247,
+        "cout_ergo_par_note": 10.001651020188165,
+        "cout_effort_par_note": 4.144480305003486,
+        "cout_distance_par_note": 1.4909400374201123,
+        "cout_enchainement_par_note": 4.048751486325803,
+        "cout_paires_doigts_par_note": 0.31747919143876335,
+        "paires_un_doigt": 4.0,
+        "score_combine_par_note": 10.619962554076393,
+        "doigts_notes": {
+          "majeur": 156.0,
+          "index": 211.0,
+          "pouce": 284.0,
+          "auriculaire": 118.0,
+          "annulaire": 72.0
+        },
+        "ecole": "allemand",
+        "pieces": 1
+      },
+      "William Byrd": {
+        "notes": 1778.0,
+        "conflits_accord": 32.0,
+        "conflits_tenue": 80.0,
+        "conflits_total": 112.0,
+        "conflits_pour_1000_notes": 62.99212598425197,
+        "cout_ergo_total": 16084.137534829839,
+        "cout_ergo_par_note": 9.046196588768188,
+        "cout_effort_par_note": 3.7055769814487447,
+        "cout_distance_par_note": 1.1927005971957085,
+        "cout_enchainement_par_note": 3.6586051743532058,
+        "cout_paires_doigts_par_note": 0.48931383577052867,
+        "paires_un_doigt": 34.0,
+        "score_combine_par_note": 9.676117848610708,
+        "doigts_notes": {
+          "majeur": 346.0,
+          "index": 419.0,
+          "pouce": 525.0,
+          "auriculaire": 284.0,
+          "annulaire": 204.0
+        },
+        "ecole": "anglais",
+        "pieces": 4
+      },
+      "Carl Philipp Emanuel Bach": {
+        "notes": 2182.0,
+        "conflits_accord": 34.0,
+        "conflits_tenue": 55.0,
+        "conflits_total": 89.0,
+        "conflits_pour_1000_notes": 40.78826764436297,
+        "cout_ergo_total": 25210.29011823885,
+        "cout_ergo_par_note": 11.553753491401855,
+        "cout_effort_par_note": 5.507165408173665,
+        "cout_distance_par_note": 1.858687074978878,
+        "cout_enchainement_par_note": 3.7740604949587535,
+        "cout_paires_doigts_par_note": 0.4138405132905591,
+        "paires_un_doigt": 36.0,
+        "score_combine_par_note": 11.961636167845485,
+        "doigts_notes": {
+          "index": 663.0,
+          "pouce": 456.0,
+          "auriculaire": 462.0,
+          "annulaire": 367.0,
+          "majeur": 234.0
+        },
+        "ecole": "empfindsam_galant",
+        "pieces": 2
+      },
+      "Johann Jakob Froberger": {
+        "notes": 1123.0,
+        "conflits_accord": 18.0,
+        "conflits_tenue": 50.0,
+        "conflits_total": 68.0,
+        "conflits_pour_1000_notes": 60.55209260908281,
+        "cout_ergo_total": 12985.535184663388,
+        "cout_ergo_par_note": 11.563254839415306,
+        "cout_effort_par_note": 4.987830216681506,
+        "cout_distance_par_note": 1.635086243392748,
+        "cout_enchainement_par_note": 4.536954585930543,
+        "cout_paires_doigts_par_note": 0.40338379341050756,
+        "paires_un_doigt": 7.0,
+        "score_combine_par_note": 12.168775765506133,
+        "doigts_notes": {
+          "majeur": 202.0,
+          "index": 261.0,
+          "pouce": 298.0,
+          "auriculaire": 225.0,
+          "annulaire": 137.0
+        },
+        "ecole": "italien",
+        "pieces": 4
+      },
+      "Baldassare Galuppi": {
+        "notes": 9892.0,
+        "conflits_accord": 92.0,
+        "conflits_tenue": 173.0,
+        "conflits_total": 265.0,
+        "conflits_pour_1000_notes": 26.789324706833806,
+        "cout_ergo_total": 94176.64026903776,
+        "cout_ergo_par_note": 9.520485267795973,
+        "cout_effort_par_note": 4.116525940474593,
+        "cout_distance_par_note": 1.510408983609289,
+        "cout_enchainement_par_note": 3.616053376465831,
+        "cout_paires_doigts_par_note": 0.2774969672462596,
+        "paires_un_doigt": 29.0,
+        "score_combine_par_note": 9.788378514864311,
+        "doigts_notes": {
+          "annulaire": 1052.0,
+          "majeur": 1298.0,
+          "pouce": 3160.0,
+          "index": 2508.0,
+          "auriculaire": 1874.0
+        },
+        "ecole": "italien",
+        "pieces": 6
+      },
+      "Orlando Gibbons": {
+        "notes": 1525.0,
+        "conflits_accord": 8.0,
+        "conflits_tenue": 26.0,
+        "conflits_total": 34.0,
+        "conflits_pour_1000_notes": 22.295081967213115,
+        "cout_ergo_total": 15476.340826315176,
+        "cout_ergo_par_note": 10.148420213977165,
+        "cout_effort_par_note": 4.460093676814982,
+        "cout_distance_par_note": 1.320457684703165,
+        "cout_enchainement_par_note": 3.940983606557377,
+        "cout_paires_doigts_par_note": 0.42688524590163934,
+        "paires_un_doigt": 0.0,
+        "score_combine_par_note": 10.371371033649297,
+        "doigts_notes": {
+          "majeur": 253.0,
+          "annulaire": 229.0,
+          "index": 360.0,
+          "pouce": 446.0,
+          "auriculaire": 237.0
+        },
+        "ecole": "anglais",
+        "pieces": 2
+      },
+      "Georg Friedrich Händel": {
+        "notes": 11046.0,
+        "conflits_accord": 136.0,
+        "conflits_tenue": 146.0,
+        "conflits_total": 282.0,
+        "conflits_pour_1000_notes": 25.529603476371538,
+        "cout_ergo_total": 117454.72560867431,
+        "cout_ergo_par_note": 10.633236068139988,
+        "cout_effort_par_note": 4.584702068406577,
+        "cout_distance_par_note": 1.6241269745659306,
+        "cout_enchainement_par_note": 3.9928480898062646,
+        "cout_paires_doigts_par_note": 0.43155893536121676,
+        "paires_un_doigt": 50.0,
+        "score_combine_par_note": 10.888532102903705,
+        "doigts_notes": {
+          "auriculaire": 1864.0,
+          "index": 2516.0,
+          "pouce": 3248.0,
+          "majeur": 1887.0,
+          "annulaire": 1531.0
+        },
+        "ecole": "allemand",
+        "pieces": 26
+      },
+      "Ascanio Mayone": {
+        "notes": 702.0,
+        "conflits_accord": 14.0,
+        "conflits_tenue": 36.0,
+        "conflits_total": 50.0,
+        "conflits_pour_1000_notes": 71.22507122507122,
+        "cout_ergo_total": 7912.682482285043,
+        "cout_ergo_par_note": 11.271627467642512,
+        "cout_effort_par_note": 4.605367883145656,
+        "cout_distance_par_note": 1.5052909235281935,
+        "cout_enchainement_par_note": 4.515669515669516,
+        "cout_paires_doigts_par_note": 0.6452991452991453,
+        "paires_un_doigt": 6.0,
+        "score_combine_par_note": 11.983878179893225,
+        "doigts_notes": {
+          "majeur": 114.0,
+          "pouce": 173.0,
+          "annulaire": 127.0,
+          "auriculaire": 121.0,
+          "index": 167.0
+        },
+        "ecole": "italien",
+        "pieces": 1
+      },
+      "Pietro Domenico Paradisi": {
+        "notes": 929.0,
+        "conflits_accord": 0.0,
+        "conflits_tenue": 9.0,
+        "conflits_total": 9.0,
+        "conflits_pour_1000_notes": 9.68783638320775,
+        "cout_ergo_total": 12183.467544326522,
+        "cout_ergo_par_note": 13.11460446106192,
+        "cout_effort_par_note": 5.641498795427758,
+        "cout_distance_par_note": 2.30948887338443,
+        "cout_enchainement_par_note": 4.811625403659849,
+        "cout_paires_doigts_par_note": 0.3519913885898816,
+        "paires_un_doigt": 1.0,
+        "score_combine_par_note": 13.211482824893997,
+        "doigts_notes": {
+          "majeur": 171.0,
+          "annulaire": 111.0,
+          "index": 229.0,
+          "pouce": 280.0,
+          "auriculaire": 138.0
+        },
+        "ecole": "italien",
+        "pieces": 1
+      },
+      "Jean-Philippe Rameau": {
+        "notes": 1402.0,
+        "conflits_accord": 4.0,
+        "conflits_tenue": 21.0,
+        "conflits_total": 25.0,
+        "conflits_pour_1000_notes": 17.83166904422254,
+        "cout_ergo_total": 13192.704533358377,
+        "cout_ergo_par_note": 9.409917641482437,
+        "cout_effort_par_note": 4.012267056132961,
+        "cout_distance_par_note": 1.404783252967166,
+        "cout_enchainement_par_note": 3.55206847360913,
+        "cout_paires_doigts_par_note": 0.44079885877318115,
+        "paires_un_doigt": 20.0,
+        "score_combine_par_note": 9.588234331924664,
+        "doigts_notes": {
+          "majeur": 234.0,
+          "auriculaire": 236.0,
+          "index": 360.0,
+          "pouce": 332.0,
+          "annulaire": 240.0
+        },
+        "ecole": "francais",
+        "pieces": 2
+      },
+      "Pancrace Royer": {
+        "notes": 11062.0,
+        "conflits_accord": 145.0,
+        "conflits_tenue": 209.0,
+        "conflits_total": 354.0,
+        "conflits_pour_1000_notes": 32.001446393057314,
+        "cout_ergo_total": 120305.66642664085,
+        "cout_ergo_par_note": 10.87558004218413,
+        "cout_effort_par_note": 5.034422145884817,
+        "cout_distance_par_note": 1.6524940018860066,
+        "cout_enchainement_par_note": 3.601518712710179,
+        "cout_paires_doigts_par_note": 0.5871451817031278,
+        "paires_un_doigt": 230.0,
+        "score_combine_par_note": 11.195594506114704,
+        "doigts_notes": {
+          "auriculaire": 2165.0,
+          "majeur": 1685.0,
+          "pouce": 2471.0,
+          "annulaire": 1878.0,
+          "index": 2863.0
+        },
+        "ecole": "francais",
+        "pieces": 14
+      }
+    },
+    "par_ecole": {
+      "allemand": {
+        "conflits_pour_1000_notes": 40.838052081133185,
+        "cout_ergo_par_note": 10.726251339032496,
+        "cout_effort_par_note": 4.547953800782131,
+        "cout_distance_par_note": 1.6502255975327984,
+        "cout_enchainement_par_note": 4.156837678230247,
+        "cout_paires_doigts_par_note": 0.37123426248732055,
+        "score_combine_par_note": 11.13463185984383,
+        "compositeurs": [
+          "Dietrich Buxtehude",
+          "Georg Friedrich Händel",
+          "Johann Sebastian Bach"
+        ],
+        "pieces": 258,
+        "notes": 211953.0
+      },
+      "anglais": {
+        "conflits_pour_1000_notes": 36.20360770393831,
+        "cout_ergo_par_note": 9.63086193084039,
+        "cout_effort_par_note": 4.113810252740692,
+        "cout_distance_par_note": 1.289728804566284,
+        "cout_enchainement_par_note": 3.8257132671062486,
+        "cout_paires_doigts_par_note": 0.40160960642716587,
+        "score_combine_par_note": 9.992898007879775,
+        "compositeurs": [
+          "John Bull",
+          "Orlando Gibbons",
+          "William Byrd"
+        ],
+        "pieces": 7,
+        "notes": 3646.0
+      },
+      "empfindsam_galant": {
+        "conflits_pour_1000_notes": 40.78826764436297,
+        "cout_ergo_par_note": 11.553753491401855,
+        "cout_effort_par_note": 5.507165408173665,
+        "cout_distance_par_note": 1.858687074978878,
+        "cout_enchainement_par_note": 3.7740604949587535,
+        "cout_paires_doigts_par_note": 0.4138405132905591,
+        "score_combine_par_note": 11.961636167845485,
+        "compositeurs": [
+          "Carl Philipp Emanuel Bach"
+        ],
+        "pieces": 2,
+        "notes": 2182.0
+      },
+      "francais": {
+        "conflits_pour_1000_notes": 24.91655771863993,
+        "cout_ergo_par_note": 10.142748841833283,
+        "cout_effort_par_note": 4.523344601008889,
+        "cout_distance_par_note": 1.5286386274265862,
+        "cout_enchainement_par_note": 3.576793593159654,
+        "cout_paires_doigts_par_note": 0.5139720202381545,
+        "score_combine_par_note": 10.391914419019685,
+        "compositeurs": [
+          "Jean-Philippe Rameau",
+          "Pancrace Royer"
+        ],
+        "pieces": 16,
+        "notes": 12464.0
+      },
+      "italien": {
+        "conflits_pour_1000_notes": 42.0635812310489,
+        "cout_ergo_par_note": 11.367493008978927,
+        "cout_effort_par_note": 4.837805708932378,
+        "cout_distance_par_note": 1.7400687559786652,
+        "cout_enchainement_par_note": 4.370075720431434,
+        "cout_paires_doigts_par_note": 0.4195428236364485,
+        "score_combine_par_note": 11.788128821289416,
+        "compositeurs": [
+          "Ascanio Mayone",
+          "Baldassare Galuppi",
+          "Johann Jakob Froberger",
+          "Pietro Domenico Paradisi"
+        ],
+        "pieces": 12,
+        "notes": 12646.0
+      }
+    }
+  },
+  "regularite": {
+    "par_main": {
+      "G": {
+        "part_vecteur_dominant_demi_ton": 0.13333333333333333,
+        "part_vecteur_dominant_ton": 0.10344827586206896,
+        "distance_moyenne_demi_ton_pas": 1.6101521526598968,
+        "part_demi_ton_voisin": 0.6666666666666666
+      },
+      "D": {
+        "part_vecteur_dominant_demi_ton": 0.13333333333333333,
+        "part_vecteur_dominant_ton": 0.13793103448275862,
+        "distance_moyenne_demi_ton_pas": 1.5598443352407005,
+        "part_demi_ton_voisin": 0.7
+      }
+    },
+    "moyenne": {
+      "part_vecteur_dominant_demi_ton": 0.13333333333333333,
+      "part_vecteur_dominant_ton": 0.12068965517241378,
+      "distance_moyenne_demi_ton_pas": 1.5849982439502988,
+      "part_demi_ton_voisin": 0.6833333333333333
+    },
+    "equilibre_doigts": {
+      "parts_par_doigt": {
+        "annulaire": 0.1284320950549835,
+        "pouce": 0.2681573215969303,
+        "majeur": 0.16065642613353315,
+        "auriculaire": 0.18122532329316443,
+        "index": 0.2615288339213886
+      },
+      "part_max": 0.2681573215969303,
+      "coefficient_variation": 0.27797111539910435
+    }
+  },
+  "corpus": {
+    "fichiers": 295,
+    "lignes_brutes": 247638,
+    "notes_de_grace_ecartees": 1092,
+    "lignes_temps_invalides": 290,
+    "notes_hors_4_octaves": 511,
+    "notes_garde": 245745,
+    "notes_analysees_apres_fusion": 242891,
+    "unissons_fusionnes": 2854,
+    "redistribues_G_vers_D": 5069,
+    "redistribues_D_vers_G": 1030,
+    "fichiers_ecartes_rythme_non_mesure": 0
+  },
+  "parametres": {
+    "geometry": "config/geometry/_modele.yaml",
+    "ergonomie": "config/ergonomie.yaml",
+    "tempo_bpm": 60.0,
+    "repetition_penalite": 0.0,
+    "colonnes_accessibles": "2-7",
+    "pieces": 295
+  }
+}

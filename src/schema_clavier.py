@@ -5,12 +5,12 @@ Le script lit une géométrie YAML (positions, doigts, efforts, touches de pouce
 et, facultativement, une disposition de touches YAML ou JSON (contenu de chaque
 touche). Il produit une page HTML autonome avec un SVG interactif :
 
-  python src/schema_clavier.py config/geometry/_modele.yaml \
-      --sortie reports/schema-clavier.html
+  python src/schema_clavier.py config/geometry/_modele.yaml
+  # -> reports/outils/schema-clavier.html par défaut
 
   python src/schema_clavier.py config/geometry/_modele.yaml \
-      --disposition reports/dispositions/essai_01.json \
-      --sortie reports/schemas/essai_01.html
+      --disposition reports/2026-12-25_essai/disposition/essai_01.json
+  # -> reports/2026-12-25_essai/disposition/essai_01.html par défaut
 
 La page permet de cliquer une touche pour modifier son contenu, mesurer une
 distance en millimètres, exporter la disposition en JSON et l'importer à nouveau.
@@ -1659,8 +1659,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--disposition", default=None, help="fichier YAML ou JSON de disposition")
     parser.add_argument(
         "--sortie",
-        default="reports/schema-clavier.html",
-        help="page HTML à écrire (défaut : reports/schema-clavier.html)",
+        default=None,
+        help="page HTML à écrire (défaut : à côté de la disposition, ou "
+        "reports/outils/schema-clavier.html sans disposition)",
     )
     parser.add_argument(
         "--espace-central-mm",
@@ -1680,9 +1681,15 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.sortie:
+            sortie = Path(args.sortie)
+        elif args.disposition:
+            sortie = Path(args.disposition).with_suffix(".html")
+        else:
+            sortie = Path("reports") / "outils" / "schema-clavier.html"
         modele = charger_yaml(args.geometrie)
         disposition = charger_disposition(
-            args.disposition, modele, nom_defaut=Path(args.sortie).stem if args.disposition is None else None
+            args.disposition, modele, nom_defaut=sortie.stem if args.disposition is None else None
         )
         donnees = preparer_schema(
             modele,
@@ -1691,7 +1698,6 @@ def main(argv: list[str] | None = None) -> int:
             taille_touche_mm=args.taille_touche_mm,
         )
         page = generer_html(donnees)
-        sortie = Path(args.sortie)
         sortie.parent.mkdir(parents=True, exist_ok=True)
         sortie.write_text(page, encoding="utf-8")
     except (ValueError, FileNotFoundError, json.JSONDecodeError, yaml.YAMLError) as exc:

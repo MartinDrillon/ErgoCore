@@ -514,6 +514,44 @@ haut = \relative c' {
             ],
         )
 
+    def test_lilypond_context_variables_define_staves_and_voices(self):
+        text = r'''\version "2.16.1"
+\include "english.ly"
+Soprane = \context Voice = "Soprane" { \voiceOne c'4 d'4 }
+Alto = \context Voice = "Alto" { \voiceTwo e'4 f'4 }
+Basse = \context Voice = "Basse" { c4 g4 }
+SopraneStaff = \context Staff = SopraneStaff << \Soprane \Alto >>
+TenorStaff = \context Staff = TenorStaff << \Basse >>
+\score { \context PianoStaff << << \SopraneStaff \TenorStaff >> >> }
+'''
+        rows = convert_lilypond_text(text, "lily_context_vars")
+        self.assertEqual(sorted({row["portee"] for row in rows}), ["1", "2"])
+        upper = [row for row in rows if row["portee"] == "1"]
+        lower = [row for row in rows if row["portee"] == "2"]
+        self.assertEqual(
+            [(row["debut"], row["midi"]) for row in upper],
+            [("0", "60"), ("0", "64"), ("1", "62"), ("1", "65")],
+        )
+        self.assertEqual(
+            [(row["debut"], row["midi"]) for row in lower],
+            [("0", "48"), ("1", "55")],
+        )
+
+    def test_lilypond_quoted_legacy_repeat_types(self):
+        text = r'''\version "2.16.1"
+\language "english"
+haut = \relative c' { \repeat "volta" 2 { c4 d } \repeat "unfold" 2 { e4 } }
+\score { \context Staff << \haut >> }
+'''
+        rows = convert_lilypond_text(text, "lily_quoted_repeat")
+        self.assertEqual(
+            [(row["debut"], row["midi"]) for row in rows],
+            [
+                ("0", "60"), ("1", "62"), ("2", "60"), ("3", "62"),
+                ("4", "64"), ("5", "64"),
+            ],
+        )
+
     def test_lilypond_includes_parts_and_macros(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)

@@ -122,7 +122,10 @@ class GeometrieTests(unittest.TestCase):
         ergo = self.ergonomie_test()
         # Même somme que le geste, sans terme de distance.
         self.assertAlmostEqual(cout_paire_simultane(self.modele, ergo, "c3_l0", "c3_l1"), 3.0)
-        self.assertAlmostEqual(cout_paire_simultane(self.modele, ergo, "p-3", "p-2"), 10.0)
+        self.assertAlmostEqual(
+            cout_paire_simultane(self.modele, ergo, "p-3", "p-2"),
+            10.0 / agilite_doigt(self.modele, "pouce"),
+        )
         with self.assertRaises(ValueError):
             cout_paire_simultane(self.modele, ergo, "c3_l0", "c2_l-1")
         with self.assertRaises(ValueError):

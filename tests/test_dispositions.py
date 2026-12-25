@@ -11,10 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import dispositions as disp  # noqa: E402
+import optimiser_conflits as opt
 from geometrie import charger_yaml  # noqa: E402
 
 
-def _contexte(repetition: float = 0.0, tempo: float = 60.0) -> disp.ContexteMain:
+def _contexte(
+    repetition: float = 0.0,
+    tempo: float = 60.0,
+    inversion_armure: bool = False,
+) -> disp.ContexteMain:
     modele = charger_yaml(ROOT / "config" / "geometry" / "_modele.yaml")
     ergonomie = charger_yaml(ROOT / "config" / "ergonomie.yaml")
     return disp.ContexteMain(
@@ -23,7 +28,47 @@ def _contexte(repetition: float = 0.0, tempo: float = 60.0) -> disp.ContexteMain
         disp.lire_colonnes_accessibles("2-7"),
         repetition_penalite=repetition,
         tempo_bpm=tempo,
+        inversion_armure=inversion_armure,
     )
+
+
+class TestOptimisation(unittest.TestCase):
+    def test_lots_et_poids(self):
+        pieces = [dict(id=i, compositeur='A', ecole='E', notes=10) for i in 'abcd']
+        meta = {i: dict(edition_type='inconnu', recueil=r, groupe=g)
+                for i, r, g in zip('abcd', '1123', ['train'] * 3 + ['validation'])}
+        lots = opt.partager(pieces, meta, 1)
+        self.assertEqual([p['id'] for p in lots['validation']], ['d'])
+        self.assertEqual([p['poids_objectif'] for p in lots['train']], [.025, .025, .05])
+
+    def test_tenue_commune(self):
+        ctx = _contexte()
+        m = {h: list(range(ctx.nb_cles)) for h in 'GD'}
+        gauche, droite = disp.fenetres_etendue(ctx.nb_cles)
+        a = gauche.index(droite[0])
+        b = next(i for i in range(a) if ctx.doigts[i] == ctx.doigts[a])
+        groupes = {'G': [(0, [(2, b)]), (1, [(3, a)])], 'D': []}
+        apres, nombre = opt.redistribuer(groupes, m, ctx)
+        self.assertEqual(nombre, 1)
+        self.assertEqual(apres, {'G': [(0, [(2, b)])], 'D': [(1, [(3, 0)])]})
+        groupes['G'][0] = (0, [(1, b)])
+        self.assertEqual(opt.redistribuer(groupes, m, ctx)[1], 0)
+
+    def test_delta_et_conflits(self):
+        ctx = _contexte()
+        groupes = [(0, [(2, 0), (2, 1)]), (1, [(3, 2)])]
+        stats = opt.interactions([{'groupes': {'G': groupes}, 'poids_objectif': 1}], 'G', ctx)
+        simple, double = opt.tables(stats, ctx, 1, 0)
+        m = list(range(ctx.nb_cles))
+        def total():
+            return sum(simple[i][x] for i, x in enumerate(m)) + sum(
+                double[i][j][m[i]][m[j]] for i, j in opt.combinations(range(len(m)), 2))
+        avant = total()
+        diff = opt.delta(m, 0, 12, simple, double)
+        m[0], m[12] = m[12], m[0]
+        self.assertAlmostEqual(total() - avant, diff)
+        self.assertEqual(stats[1], {(0, 2): 1, (1, 2): 1})
+        self.assertEqual(stats[3], {(0, 1): 1})
 
 
 def _mapping_identite(ctx: disp.ContexteMain) -> list[int]:
@@ -118,10 +163,13 @@ class DispositionsTests(unittest.TestCase):
         res = disp._evaluer_groupes(
             _groupes(ctx, [(0.0, 1.0, "c3_l0"), (1.0, 1.5, "c3_l1")]), mapping, ctx
         )
-        # Base du 2e geste : (1*(1+2) + 1*(1^2)) / 1 = 4 ; enchaînement rapide 5*2 = 10.
+        # Base du 2e geste : (1*(1+2) + 1*(1^2)) / 1 = 4 ;
+        # enchaînement rapide = pénalité de config × multiplicateur rapide.
         self.assertAlmostEqual(res["cout_effort"], 1.0 + 3.0)
         self.assertAlmostEqual(res["cout_distance"], 1.0)
-        self.assertAlmostEqual(res["cout_enchainement"], 10.0)
+        self.assertAlmostEqual(
+            res["cout_enchainement"], ctx.pen_diff * ctx.multiplicateur_rapide
+        )
 
     def test_pause_retour_au_repos(self):
         ctx = _contexte(repetition=0.0)
@@ -168,6 +216,76 @@ class DispositionsTests(unittest.TestCase):
         )
         self.assertEqual(res["conflits_accord"], 1)
 
+    def test_position_logique_inversion_armure(self):
+        # Ré mineur (armure -1) : si♭ prend la place de si♮, si♮ celle de si♭.
+        self.assertEqual(disp.position_logique(58, "Bb3", -1), 59)
+        self.assertEqual(disp.position_logique(59, "B3", -1), 58)
+        # L'orthographe compte : la♯ n'est pas l'altérée de l'armure et reste en place.
+        self.assertEqual(disp.position_logique(58, "A#3", -1), 58)
+        # Sol majeur (armure +1) : fa♯ et fa♮ échangent.
+        self.assertEqual(disp.position_logique(66, "F#4", 1), 65)
+        self.assertEqual(disp.position_logique(65, "F4", 1), 66)
+        # Sans altération à la clef ou sans règle : position inchangée.
+        self.assertEqual(disp.position_logique(58, "Bb3", 0), 58)
+        self.assertEqual(disp.position_logique(58, "Bb3", -1, False), 58)
+        # Fa n'est pas altéré en ré mineur ; en sol majeur, fa♮ bascule.
+        self.assertEqual(disp.position_logique(53, "F3", -1), 53)
+        self.assertEqual(disp.position_logique(53, "F3", 1), 54)
+        # Les double-altérations et autres accidents gardent leur emplacement.
+        self.assertEqual(disp.position_logique(69, "Bbb4", -4), 69)
+        self.assertEqual(disp.position_logique(67, "F##4", 6), 67)
+        # Ré♯ et mi♭ restent distincts : mi♯ (armure 6) va sur mi♮,
+        # fa♮ sur fa♯ ; même MIDI 65 mais positions 64 et 66.
+        self.assertEqual(disp.position_logique(65, "E#4", 6), 64)
+        self.assertEqual(disp.position_logique(65, "F4", 6), 66)
+        with self.assertRaisesRegex(ValueError, "armure"):
+            disp.position_logique(60, "C4", 8)
+        with self.assertRaisesRegex(ValueError, "orthographe"):
+            disp.analyser_orthographe("H4")
+        with self.assertRaisesRegex(ValueError, "incohérente"):
+            disp.position_logique(60, "D4", 0)
+
+    def test_charger_corpus_inversion_armure(self):
+        with tempfile.TemporaryDirectory() as dossier_s:
+            racine = Path(dossier_s)
+            dossier = racine / "processed"
+            dossier.mkdir()
+            (racine / "catalogue.csv").write_text(
+                "id,compositeur,ecole,format,rythme\n"
+                "essai,Test,italien,lilypond,mesure\n",
+                encoding="utf-8",
+            )
+            (dossier / "essai.csv").write_text(
+                "piece_id,mesure,debut,duree,midi,orthographe,armure,portee,voix,main,main_origine,ornement\n"
+                "essai,1,0,1,70,Bb4,-1,1,1,D,source,non\n"
+                "essai,1,2,1,71,B4,-1,1,1,D,source,non\n"
+                "essai,1,4,1,84,C6,2,1,1,D,source,non\n",
+                encoding="utf-8",
+            )
+            ctx_off = _contexte()
+            pieces_off, stats_off = disp.charger_corpus(
+                dossier, racine / "catalogue.csv", ctx_off
+            )
+            self.assertEqual(stats_off["notes_hors_4_octaves"], 0)
+            self.assertEqual(
+                pieces_off[0]["groupes"]["D"],
+                [(0.0, [(1.0, 16)]), (2.0, [(3.0, 17)]), (4.0, [(5.0, 30)])],
+            )
+            ctx_on = _contexte(inversion_armure=True)
+            pieces_on, stats_on = disp.charger_corpus(
+                dossier, racine / "catalogue.csv", ctx_on
+            )
+            # Bb4 (70) -> 71 (rel 17) ; B4 (71) -> 70 (rel 16).
+            # C6 (84) naturel sous armure +2 bascule sur la position de do♯ (85),
+            # hors étendue : écarté sans transposition.
+            self.assertEqual(
+                pieces_on[0]["groupes"]["D"],
+                [(0.0, [(1.0, 17)]), (2.0, [(3.0, 16)])],
+            )
+            self.assertEqual(stats_on["notes_deplacees_par_inversion"], 3)
+            self.assertEqual(stats_on["notes_hors_4_octaves"], 1)
+            self.assertEqual(stats_on["notes_analysees_apres_fusion"], 2)
+
     def test_chargement_corpus_et_fusion(self):
         ctx = self.ctx
         with tempfile.TemporaryDirectory() as dossier_s:
@@ -211,7 +329,16 @@ class DispositionsTests(unittest.TestCase):
                 self.assertEqual(len(set(mapping)), ctx.nb_cles, nom)
         reg_lin = disp.metriques_regularite(baselines["standard_lineaire"], ctx)["moyenne"]
         reg_wicki = disp.metriques_regularite(baselines["wicki_hayden_adapte"], ctx)["moyenne"]
+        reg_janko = disp.metriques_regularite(baselines["janko_adapte"], ctx)["moyenne"]
         self.assertGreater(reg_lin["part_demi_ton_voisin"], reg_wicki["part_demi_ton_voisin"])
+        # Le « ton voisin » est le pendant du demi-ton voisin pour p → p+2.
+        for reg in (reg_lin, reg_wicki, reg_janko):
+            self.assertIn("part_ton_voisin", reg)
+            self.assertIn("distance_moyenne_ton_pas", reg)
+            self.assertGreaterEqual(reg["part_ton_voisin"], 0.0)
+            self.assertLessEqual(reg["part_ton_voisin"], 1.0)
+        self.assertGreater(reg_janko["part_ton_voisin"], reg_lin["part_ton_voisin"])
+        self.assertGreater(reg_wicki["part_ton_voisin"], reg_lin["part_ton_voisin"])
 
     def test_disposition_json_et_html(self):
         ctx = self.ctx
@@ -242,7 +369,7 @@ class DispositionsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inconnu"):
             disp.note_keymap_utilisateur_vers_midi("n_xyz4")
         keymap = disp.lire_keymap_utilisateur(
-            ROOT / "reports" / "dispositions" / "keymap_utilisateur_source.txt"
+            ROOT / "reports" / "archives" / "keymap_utilisateur_source.txt"
         )
         self.assertEqual(len(keymap), 58)
         self.assertEqual(keymap[63], 36)
@@ -252,7 +379,7 @@ class DispositionsTests(unittest.TestCase):
     def test_adaptation_keymap_utilisateur(self):
         ctx = self.ctx
         keymap = disp.lire_keymap_utilisateur(
-            ROOT / "reports" / "dispositions" / "keymap_utilisateur_source.txt"
+            ROOT / "reports" / "archives" / "keymap_utilisateur_source.txt"
         )
         colonnes = disp.lire_colonnes_accessibles("2-7")
         mappings, diagnostic = disp.adapter_keymap_utilisateur(keymap, ctx, colonnes)
@@ -278,6 +405,115 @@ class DispositionsTests(unittest.TestCase):
         # Les description et JSON restent sérialisables et relisibles.
         desc = disp.description_keymap_utilisateur(mappings, ctx, diagnostic)
         self.assertIn("keymap", desc)
+
+    def test_export_keymap_firmware(self):
+        self.assertEqual(disp.midi_vers_note_keymap_utilisateur(36), "n_do2")
+        self.assertEqual(disp.midi_vers_note_keymap_utilisateur(60), "n_do4")
+        self.assertEqual(disp.midi_vers_note_keymap_utilisateur(75), "n_red5")
+        self.assertEqual(disp.midi_vers_note_keymap_utilisateur(87), "n_red6")
+        ctx = self.ctx
+        chemin = ROOT / "reports" / "2026-12-25_baseline_utilisateur" / "disposition" / "baseline_utilisateur.json"
+        mappings = disp.charger_mapping_disposition(chemin, ctx)
+        bloc, diagnostic = disp.generer_bloc_keymap_firmware(mappings, ctx)
+        lignes = bloc.splitlines()
+        self.assertEqual(len(lignes), 5)
+        self.assertTrue(lignes[0].lstrip().startswith("[13] = n_"))
+        self.assertIn("[71] = n_", lignes[-1])
+        self.assertNotIn("[72]", bloc)
+        self.assertNotIn("[77]", bloc)
+        self.assertEqual(len(diagnostic["positions_incluses"]), 58)
+        # Toutes les positions du bloc se relisent et correspondent aux MIDI.
+        with tempfile.TemporaryDirectory() as dossier_s:
+            fichier = Path(dossier_s) / "bloc.txt"
+            fichier.write_text(bloc, encoding="utf-8")
+            relu = disp.lire_keymap_utilisateur(fichier)
+        self.assertEqual(len(relu), 58)
+        self.assertEqual(
+            relu,
+            {
+                int(position): midi
+                for position, midi in diagnostic["midi_par_position"].items()
+            },
+        )
+        # Les deux pouces extrêmes du modèle ne sont pas représentés.
+        for main in ("G", "D"):
+            self.assertEqual(
+                {e["touche"] for e in diagnostic["touches_modele_ignorees"][main]},
+                {"p-3", "p+3"},
+            )
+
+    def test_ecriture_disposition_genere_keymap(self):
+        ctx = self.ctx
+        mapping = _mapping_identite(ctx)
+        with tempfile.TemporaryDirectory() as dossier_s:
+            chemin = Path(dossier_s) / "essai.json"
+            chemin_keymap = disp.ecrire_disposition(
+                chemin, "essai", "description", "a_tester", "2026-12-25",
+                {"G": mapping, "D": list(mapping)}, ctx,
+            )
+            self.assertEqual(chemin_keymap, chemin.with_suffix(".keymap.txt"))
+            self.assertTrue(chemin_keymap.is_file())
+            self.assertEqual(
+                len(chemin_keymap.read_text(encoding="utf-8").splitlines()), 5
+            )
+
+    def test_generation_cree_disposition_keymap_schema_et_resultats(self):
+        ctx = self.ctx
+        mapping = _mapping_identite(ctx)
+        with tempfile.TemporaryDirectory() as dossier_s:
+            dossier_generation = Path(dossier_s) / "2026-12-25_essai"
+            chemin, resultats = disp.ecrire_disposition_generation(
+                dossier_generation,
+                "essai",
+                nom="essai",
+                description="description",
+                statut="a_tester",
+                date="2026-12-25",
+                mappings={"G": mapping, "D": list(mapping)},
+                ctx=ctx,
+                geometry=ROOT / "config" / "geometry" / "_modele.yaml",
+            )
+            self.assertEqual(chemin, dossier_generation / "disposition" / "essai.json")
+            self.assertEqual(resultats, dossier_generation / "resultats")
+            for fichier in (
+                dossier_generation / "disposition" / "essai.json",
+                dossier_generation / "disposition" / "essai.keymap.txt",
+                dossier_generation / "disposition" / "essai.html",
+            ):
+                self.assertTrue(fichier.is_file(), fichier)
+            self.assertTrue(resultats.is_dir())
+            # Les dispositions se retrouvent par leur nom dans les générations.
+            self.assertEqual(
+                disp.trouver_disposition("essai", Path(dossier_s)),
+                chemin,
+            )
+
+    def test_commande_keymap_firmware_conserve_son_comportement(self):
+        ctx = self.ctx
+        mapping = _mapping_identite(ctx)
+        with tempfile.TemporaryDirectory() as dossier_s:
+            dossier = Path(dossier_s)
+            disposition = dossier / "essai.json"
+            disp.ecrire_disposition(
+                disposition, "essai", "description", "a_tester", "2026-12-25",
+                {"G": mapping, "D": list(mapping)}, ctx,
+            )
+            sortie = dossier / "bloc.txt"
+            diagnostic = dossier / "diagnostic.json"
+            code = disp.main([
+                "keymap-firmware",
+                "--disposition", str(disposition),
+                "--geometry", str(ROOT / "config" / "geometry" / "_modele.yaml"),
+                "--ergonomie", str(ROOT / "config" / "ergonomie.yaml"),
+                "--sortie", str(sortie),
+                "--sortie-diagnostic", str(diagnostic),
+            ])
+            self.assertEqual(code, 0)
+            self.assertEqual(len(sortie.read_text(encoding="utf-8").splitlines()), 5)
+            self.assertEqual(
+                json.loads(diagnostic.read_text(encoding="utf-8"))["fichier_keymap"],
+                str(sortie),
+            )
 
     def test_optimisation_deterministe(self):
         ctx = _contexte(repetition=0.0)

@@ -1,0 +1,776 @@
+{
+  "evaluation": {
+    "brut": {
+      "notes": 242891.0,
+      "conflits_accord": 3248.0,
+      "conflits_tenue": 6698.0,
+      "conflits_total": 9946.0,
+      "conflits_pour_1000_notes": 40.94840895710421,
+      "cout_ergo_total": 3089786.1499692155,
+      "cout_ergo_par_note": 12.72087541312447,
+      "cout_effort_par_note": 5.701058179274751,
+      "cout_distance_par_note": 2.2120557276596977,
+      "cout_enchainement_par_note": 4.188668991440605,
+      "cout_paires_doigts_par_note": 0.6190925147494143,
+      "paires_un_doigt": 1385.0,
+      "score_combine_par_note": 13.130359502695512,
+      "doigts_notes": {
+        "pouce": 50726.0,
+        "index": 55045.0,
+        "auriculaire": 58562.0,
+        "majeur": 38218.0,
+        "annulaire": 40340.0
+      }
+    },
+    "global_pondere": {
+      "conflits_pour_1000_notes": 46.74108764376625,
+      "cout_ergo_par_note": 12.539163633013125,
+      "cout_effort_par_note": 5.751797738512718,
+      "cout_distance_par_note": 2.16238382972821,
+      "cout_enchainement_par_note": 3.978812846481225,
+      "cout_paires_doigts_par_note": 0.646169218290972,
+      "score_combine_par_note": 13.006574509450786
+    },
+    "par_compositeur": {
+      "Johann Sebastian Bach": {
+        "notes": 200066.0,
+        "conflits_accord": 2532.0,
+        "conflits_tenue": 5788.0,
+        "conflits_total": 8320.0,
+        "conflits_pour_1000_notes": 41.586276528745515,
+        "cout_ergo_total": 2581147.208749466,
+        "cout_ergo_par_note": 12.901478555823909,
+        "cout_effort_par_note": 5.778827986764372,
+        "cout_distance_par_note": 2.2542121537365927,
+        "cout_enchainement_par_note": 4.252696610118661,
+        "cout_paires_doigts_par_note": 0.6157418052042826,
+        "paires_un_doigt": 999.0,
+        "score_combine_par_note": 13.317341321111364,
+        "doigts_notes": {
+          "pouce": 41732.0,
+          "index": 45966.0,
+          "auriculaire": 48090.0,
+          "majeur": 31004.0,
+          "annulaire": 33274.0
+        },
+        "ecole": "allemand",
+        "pieces": 231
+      },
+      "John Bull": {
+        "notes": 343.0,
+        "conflits_accord": 6.0,
+        "conflits_tenue": 5.0,
+        "conflits_total": 11.0,
+        "conflits_pour_1000_notes": 32.06997084548105,
+        "cout_ergo_total": 4272.783277501227,
+        "cout_ergo_par_note": 12.457094103502119,
+        "cout_effort_par_note": 5.589777407561663,
+        "cout_distance_par_note": 2.3541971624127567,
+        "cout_enchainement_par_note": 3.454810495626822,
+        "cout_paires_doigts_par_note": 1.0583090379008746,
+        "paires_un_doigt": 3.0,
+        "score_combine_par_note": 12.77779381195693,
+        "doigts_notes": {
+          "index": 76.0,
+          "auriculaire": 95.0,
+          "annulaire": 70.0,
+          "majeur": 52.0,
+          "pouce": 50.0
+        },
+        "ecole": "anglais",
+        "pieces": 1
+      },
+      "Dietrich Buxtehude": {
+        "notes": 841.0,
+        "conflits_accord": 6.0,
+        "conflits_tenue": 37.0,
+        "conflits_total": 43.0,
+        "conflits_pour_1000_notes": 51.129607609988106,
+        "cout_ergo_total": 10442.001601911856,
+        "cout_ergo_par_note": 12.416173129502802,
+        "cout_effort_par_note": 6.088622765792799,
+        "cout_distance_par_note": 1.773448104494783,
+        "cout_enchainement_par_note": 3.787158145065398,
+        "cout_paires_doigts_par_note": 0.7669441141498217,
+        "paires_un_doigt": 1.0,
+        "score_combine_par_note": 12.927469205602682,
+        "doigts_notes": {
+          "majeur": 170.0,
+          "annulaire": 148.0,
+          "auriculaire": 244.0,
+          "index": 147.0,
+          "pouce": 132.0
+        },
+        "ecole": "allemand",
+        "pieces": 1
+      },
+      "William Byrd": {
+        "notes": 1778.0,
+        "conflits_accord": 46.0,
+        "conflits_tenue": 71.0,
+        "conflits_total": 117.0,
+        "conflits_pour_1000_notes": 65.80427446569179,
+        "cout_ergo_total": 21093.158620581693,
+        "cout_ergo_par_note": 11.863418796727611,
+        "cout_effort_par_note": 5.271885657149997,
+        "cout_distance_par_note": 1.8547502374403817,
+        "cout_enchainement_par_note": 3.7092238470191226,
+        "cout_paires_doigts_par_note": 1.0275590551181102,
+        "paires_un_doigt": 43.0,
+        "score_combine_par_note": 12.521461541384529,
+        "doigts_notes": {
+          "majeur": 344.0,
+          "annulaire": 330.0,
+          "auriculaire": 490.0,
+          "index": 319.0,
+          "pouce": 295.0
+        },
+        "ecole": "anglais",
+        "pieces": 4
+      },
+      "Carl Philipp Emanuel Bach": {
+        "notes": 2182.0,
+        "conflits_accord": 64.0,
+        "conflits_tenue": 48.0,
+        "conflits_total": 112.0,
+        "conflits_pour_1000_notes": 51.329055912007334,
+        "cout_ergo_total": 30380.982368533667,
+        "cout_ergo_par_note": 13.923456630858693,
+        "cout_effort_par_note": 7.124176159923186,
+        "cout_distance_par_note": 2.279573779826431,
+        "cout_enchainement_par_note": 4.122364802933089,
+        "cout_paires_doigts_par_note": 0.3973418881759853,
+        "paires_un_doigt": 23.0,
+        "score_combine_par_note": 14.436747189978766,
+        "doigts_notes": {
+          "auriculaire": 643.0,
+          "majeur": 272.0,
+          "index": 524.0,
+          "annulaire": 251.0,
+          "pouce": 492.0
+        },
+        "ecole": "empfindsam_galant",
+        "pieces": 2
+      },
+      "Johann Jakob Froberger": {
+        "notes": 1123.0,
+        "conflits_accord": 32.0,
+        "conflits_tenue": 76.0,
+        "conflits_total": 108.0,
+        "conflits_pour_1000_notes": 96.17097061442564,
+        "cout_ergo_total": 14242.952850568236,
+        "cout_ergo_par_note": 12.682950000505997,
+        "cout_effort_par_note": 5.324435681069698,
+        "cout_distance_par_note": 2.790393215251082,
+        "cout_enchainement_par_note": 4.047195013357079,
+        "cout_paires_doigts_par_note": 0.5209260908281389,
+        "paires_un_doigt": 8.0,
+        "score_combine_par_note": 13.644659706650254,
+        "doigts_notes": {
+          "auriculaire": 215.0,
+          "majeur": 199.0,
+          "index": 284.0,
+          "annulaire": 165.0,
+          "pouce": 260.0
+        },
+        "ecole": "italien",
+        "pieces": 4
+      },
+      "Baldassare Galuppi": {
+        "notes": 9892.0,
+        "conflits_accord": 59.0,
+        "conflits_tenue": 168.0,
+        "conflits_total": 227.0,
+        "conflits_pour_1000_notes": 22.947836635665183,
+        "cout_ergo_total": 110366.07635953798,
+        "cout_ergo_par_note": 11.157104363075009,
+        "cout_effort_par_note": 4.988790043581802,
+        "cout_distance_par_note": 1.7227017032376453,
+        "cout_enchainement_par_note": 3.8323898099474323,
+        "cout_paires_doigts_par_note": 0.6132228063081278,
+        "paires_un_doigt": 69.0,
+        "score_combine_par_note": 11.38658272943166,
+        "doigts_notes": {
+          "pouce": 1822.0,
+          "majeur": 1712.0,
+          "auriculaire": 2681.0,
+          "index": 2040.0,
+          "annulaire": 1637.0
+        },
+        "ecole": "italien",
+        "pieces": 6
+      },
+      "Orlando Gibbons": {
+        "notes": 1525.0,
+        "conflits_accord": 15.0,
+        "conflits_tenue": 49.0,
+        "conflits_total": 64.0,
+        "conflits_pour_1000_notes": 41.967213114754095,
+        "cout_ergo_total": 14369.706229193407,
+        "cout_ergo_par_note": 9.422758183077644,
+        "cout_effort_par_note": 4.0274785323965645,
+        "cout_distance_par_note": 1.4608534211728823,
+        "cout_enchainement_par_note": 3.1573770491803277,
+        "cout_paires_doigts_par_note": 0.7770491803278688,
+        "paires_un_doigt": 4.0,
+        "score_combine_par_note": 9.842430314225185,
+        "doigts_notes": {
+          "majeur": 321.0,
+          "pouce": 322.0,
+          "auriculaire": 317.0,
+          "annulaire": 258.0,
+          "index": 307.0
+        },
+        "ecole": "anglais",
+        "pieces": 2
+      },
+      "Georg Friedrich Händel": {
+        "notes": 11046.0,
+        "conflits_accord": 159.0,
+        "conflits_tenue": 167.0,
+        "conflits_total": 326.0,
+        "conflits_pour_1000_notes": 29.51294586275575,
+        "cout_ergo_total": 128337.2772612003,
+        "cout_ergo_par_note": 11.618439006083678,
+        "cout_effort_par_note": 5.1595233784261465,
+        "cout_distance_par_note": 1.9075848291784443,
+        "cout_enchainement_par_note": 3.890548614883216,
+        "cout_paires_doigts_par_note": 0.6607821835958718,
+        "paires_un_doigt": 84.0,
+        "score_combine_par_note": 11.913568464711235,
+        "doigts_notes": {
+          "index": 2103.0,
+          "majeur": 2072.0,
+          "auriculaire": 2510.0,
+          "annulaire": 1854.0,
+          "pouce": 2507.0
+        },
+        "ecole": "allemand",
+        "pieces": 26
+      },
+      "Ascanio Mayone": {
+        "notes": 702.0,
+        "conflits_accord": 25.0,
+        "conflits_tenue": 48.0,
+        "conflits_total": 73.0,
+        "conflits_pour_1000_notes": 103.98860398860398,
+        "cout_ergo_total": 9537.146483620842,
+        "cout_ergo_par_note": 13.58567875159664,
+        "cout_effort_par_note": 5.4539072039072005,
+        "cout_distance_par_note": 2.1816290975469887,
+        "cout_enchainement_par_note": 5.185185185185185,
+        "cout_paires_doigts_par_note": 0.7649572649572649,
+        "paires_un_doigt": 7.0,
+        "score_combine_par_note": 14.625564791482681,
+        "doigts_notes": {
+          "majeur": 160.0,
+          "auriculaire": 144.0,
+          "pouce": 171.0,
+          "index": 115.0,
+          "annulaire": 112.0
+        },
+        "ecole": "italien",
+        "pieces": 1
+      },
+      "Pietro Domenico Paradisi": {
+        "notes": 929.0,
+        "conflits_accord": 4.0,
+        "conflits_tenue": 7.0,
+        "conflits_total": 11.0,
+        "conflits_pour_1000_notes": 11.840688912809473,
+        "cout_ergo_total": 14228.403347839247,
+        "cout_ergo_par_note": 15.315827069794668,
+        "cout_effort_par_note": 7.1284535342662405,
+        "cout_distance_par_note": 3.1044887131387613,
+        "cout_enchainement_par_note": 4.65016146393972,
+        "cout_paires_doigts_par_note": 0.4327233584499462,
+        "paires_un_doigt": 0.0,
+        "score_combine_par_note": 15.434233958922762,
+        "doigts_notes": {
+          "majeur": 111.0,
+          "index": 252.0,
+          "auriculaire": 233.0,
+          "pouce": 172.0,
+          "annulaire": 161.0
+        },
+        "ecole": "italien",
+        "pieces": 1
+      },
+      "Jean-Philippe Rameau": {
+        "notes": 1402.0,
+        "conflits_accord": 7.0,
+        "conflits_tenue": 32.0,
+        "conflits_total": 39.0,
+        "conflits_pour_1000_notes": 27.81740370898716,
+        "cout_ergo_total": 16649.979446479443,
+        "cout_ergo_par_note": 11.87587692330916,
+        "cout_effort_par_note": 5.064522337703506,
+        "cout_distance_par_note": 2.1893859693431725,
+        "cout_enchainement_par_note": 3.9800285306704706,
+        "cout_paires_doigts_par_note": 0.6419400855920114,
+        "paires_un_doigt": 2.0,
+        "score_combine_par_note": 12.154050960399033,
+        "doigts_notes": {
+          "auriculaire": 313.0,
+          "index": 225.0,
+          "annulaire": 263.0,
+          "pouce": 363.0,
+          "majeur": 238.0
+        },
+        "ecole": "francais",
+        "pieces": 2
+      },
+      "Pancrace Royer": {
+        "notes": 11062.0,
+        "conflits_accord": 293.0,
+        "conflits_tenue": 202.0,
+        "conflits_total": 495.0,
+        "conflits_pour_1000_notes": 44.74778521063099,
+        "cout_ergo_total": 134718.47337278113,
+        "cout_ergo_par_note": 12.17849153614004,
+        "cout_effort_par_note": 5.479899010770467,
+        "cout_distance_par_note": 2.239001131408264,
+        "cout_enchainement_par_note": 3.871361417465196,
+        "cout_paires_doigts_par_note": 0.5882299764961129,
+        "paires_un_doigt": 142.0,
+        "score_combine_par_note": 12.62596938824635,
+        "doigts_notes": {
+          "pouce": 2408.0,
+          "index": 2687.0,
+          "auriculaire": 2587.0,
+          "majeur": 1563.0,
+          "annulaire": 1817.0
+        },
+        "ecole": "francais",
+        "pieces": 14
+      }
+    },
+    "par_ecole": {
+      "allemand": {
+        "conflits_pour_1000_notes": 40.74294333382979,
+        "cout_ergo_par_note": 12.312030230470128,
+        "cout_effort_par_note": 5.675658043661106,
+        "cout_distance_par_note": 1.9784150291366067,
+        "cout_enchainement_par_note": 3.976801123355758,
+        "cout_paires_doigts_par_note": 0.6811560343166586,
+        "score_combine_par_note": 12.719459663808427,
+        "compositeurs": [
+          "Dietrich Buxtehude",
+          "Georg Friedrich Händel",
+          "Johann Sebastian Bach"
+        ],
+        "pieces": 258,
+        "notes": 211953.0
+      },
+      "anglais": {
+        "conflits_pour_1000_notes": 46.61381947530898,
+        "cout_ergo_par_note": 11.247757027769126,
+        "cout_effort_par_note": 4.963047199036075,
+        "cout_distance_par_note": 1.8899336070086736,
+        "cout_enchainement_par_note": 3.440470463942091,
+        "cout_paires_doigts_par_note": 0.9543057577822845,
+        "score_combine_par_note": 11.713895222522213,
+        "compositeurs": [
+          "John Bull",
+          "Orlando Gibbons",
+          "William Byrd"
+        ],
+        "pieces": 7,
+        "notes": 3646.0
+      },
+      "empfindsam_galant": {
+        "conflits_pour_1000_notes": 51.329055912007334,
+        "cout_ergo_par_note": 13.923456630858693,
+        "cout_effort_par_note": 7.124176159923186,
+        "cout_distance_par_note": 2.279573779826431,
+        "cout_enchainement_par_note": 4.122364802933089,
+        "cout_paires_doigts_par_note": 0.3973418881759853,
+        "score_combine_par_note": 14.436747189978766,
+        "compositeurs": [
+          "Carl Philipp Emanuel Bach"
+        ],
+        "pieces": 2,
+        "notes": 2182.0
+      },
+      "francais": {
+        "conflits_pour_1000_notes": 36.282594459809076,
+        "cout_ergo_par_note": 12.0271842297246,
+        "cout_effort_par_note": 5.2722106742369865,
+        "cout_distance_par_note": 2.214193550375718,
+        "cout_enchainement_par_note": 3.9256949740678335,
+        "cout_paires_doigts_par_note": 0.6150850310440621,
+        "score_combine_par_note": 12.390010174322692,
+        "compositeurs": [
+          "Jean-Philippe Rameau",
+          "Pancrace Royer"
+        ],
+        "pieces": 16,
+        "notes": 12464.0
+      },
+      "italien": {
+        "conflits_pour_1000_notes": 58.73702503787607,
+        "cout_ergo_par_note": 13.185390046243079,
+        "cout_effort_par_note": 5.723896615706235,
+        "cout_distance_par_note": 2.4498031822936195,
+        "cout_enchainement_par_note": 4.428732868107354,
+        "cout_paires_doigts_par_note": 0.5829573801358694,
+        "score_combine_par_note": 13.77276029662184,
+        "compositeurs": [
+          "Ascanio Mayone",
+          "Baldassare Galuppi",
+          "Johann Jakob Froberger",
+          "Pietro Domenico Paradisi"
+        ],
+        "pieces": 12,
+        "notes": 12646.0
+      }
+    }
+  },
+  "regularite": {
+    "par_main": {
+      "G": {
+        "part_vecteur_dominant_demi_ton": 0.2,
+        "part_vecteur_dominant_ton": 0.20689655172413793,
+        "distance_moyenne_demi_ton_pas": 1.9110137389672002,
+        "part_demi_ton_voisin": 0.5333333333333333
+      },
+      "D": {
+        "part_vecteur_dominant_demi_ton": 0.16666666666666666,
+        "part_vecteur_dominant_ton": 0.20689655172413793,
+        "distance_moyenne_demi_ton_pas": 2.17691667764575,
+        "part_demi_ton_voisin": 0.43333333333333335
+      }
+    },
+    "moyenne": {
+      "part_vecteur_dominant_demi_ton": 0.18333333333333335,
+      "part_vecteur_dominant_ton": 0.20689655172413793,
+      "distance_moyenne_demi_ton_pas": 2.043965208306475,
+      "part_demi_ton_voisin": 0.48333333333333334
+    },
+    "equilibre_doigts": {
+      "parts_par_doigt": {
+        "pouce": 0.20884264958355805,
+        "index": 0.2266242882609895,
+        "auriculaire": 0.24110403431992128,
+        "majeur": 0.1573462993688527,
+        "annulaire": 0.16608272846667846
+      },
+      "part_max": 0.24110403431992128,
+      "coefficient_variation": 0.16501979124080432
+    }
+  },
+  "corpus": {
+    "fichiers": 295,
+    "lignes_brutes": 247638,
+    "notes_de_grace_ecartees": 1092,
+    "lignes_temps_invalides": 290,
+    "notes_hors_4_octaves": 511,
+    "notes_garde": 245745,
+    "notes_analysees_apres_fusion": 242891,
+    "unissons_fusionnes": 2854,
+    "redistribues_G_vers_D": 5069,
+    "redistribues_D_vers_G": 1030,
+    "fichiers_ecartes_rythme_non_mesure": 1
+  },
+  "parametres": {
+    "geometry": "config/geometry/_modele.yaml",
+    "ergonomie": "config/ergonomie.yaml",
+    "tempo_bpm": 60.0,
+    "repetition_penalite": 0.0,
+    "colonnes_accessibles": "2-7",
+    "pieces": 295,
+    "date": "2026-12-25"
+  },
+  "adaptation_keymap_utilisateur": {
+    "colonnes_accessibles": "2,3,4,5,6,7",
+    "octave_reference": "do4 du keymap = do3 du projet = MIDI 60",
+    "notes_hors_fenetre_repliees": [
+      {
+        "main": "G",
+        "touche": "c2_l2",
+        "midi_source": 70,
+        "nom_source": "la♯3",
+        "midi_replie": 58,
+        "nom_replie": "la♯2"
+      },
+      {
+        "main": "G",
+        "touche": "c6_l2",
+        "midi_source": 74,
+        "nom_source": "ré4",
+        "midi_replie": 62,
+        "nom_replie": "ré3"
+      },
+      {
+        "main": "G",
+        "touche": "c7_l2",
+        "midi_source": 75,
+        "nom_source": "ré♯4",
+        "midi_replie": 63,
+        "nom_replie": "ré♯3"
+      },
+      {
+        "main": "D",
+        "touche": "c7_l2",
+        "midi_source": 87,
+        "nom_source": "ré♯5",
+        "midi_replie": 75,
+        "nom_replie": "ré♯4"
+      }
+    ],
+    "doublons": {
+      "G": {
+        "la♯1": [
+          "c3_l2",
+          "p-2"
+        ],
+        "fa♯2": [
+          "c5_l2",
+          "p+2"
+        ],
+        "la♯2": [
+          "c2_l2",
+          "c4_l2"
+        ]
+      },
+      "D": {
+        "la♯3": [
+          "c3_l2",
+          "p-2"
+        ],
+        "ré♯4": [
+          "c7_l0",
+          "c7_l2"
+        ],
+        "fa♯4": [
+          "c6_l2",
+          "p+2"
+        ],
+        "la♯4": [
+          "c4_l2",
+          "c7_l1"
+        ]
+      }
+    },
+    "notes_manquantes": {
+      "G": [
+        {
+          "midi": 37,
+          "nom": "do♯1"
+        },
+        {
+          "midi": 42,
+          "nom": "fa♯1"
+        },
+        {
+          "midi": 64,
+          "nom": "mi3"
+        },
+        {
+          "midi": 65,
+          "nom": "fa3"
+        },
+        {
+          "midi": 66,
+          "nom": "fa♯3"
+        }
+      ],
+      "D": [
+        {
+          "midi": 54,
+          "nom": "fa♯2"
+        },
+        {
+          "midi": 55,
+          "nom": "sol2"
+        },
+        {
+          "midi": 56,
+          "nom": "sol♯2"
+        },
+        {
+          "midi": 57,
+          "nom": "la2"
+        },
+        {
+          "midi": 59,
+          "nom": "si2"
+        },
+        {
+          "midi": 61,
+          "nom": "do♯3"
+        }
+      ]
+    },
+    "affectations_completion": {
+      "G": {
+        "p+3": {
+          "midi": 37,
+          "nom": "do♯1"
+        },
+        "p-3": {
+          "midi": 42,
+          "nom": "fa♯1"
+        },
+        "p-2": {
+          "midi": 46,
+          "nom": "la♯1"
+        },
+        "p+2": {
+          "midi": 54,
+          "nom": "fa♯2"
+        },
+        "c4_l2": {
+          "midi": 58,
+          "nom": "la♯2"
+        },
+        "c5_l2": {
+          "midi": 64,
+          "nom": "mi3"
+        },
+        "c3_l2": {
+          "midi": 65,
+          "nom": "fa3"
+        },
+        "c2_l2": {
+          "midi": 66,
+          "nom": "fa♯3"
+        }
+      },
+      "D": {
+        "c7_l1": {
+          "midi": 54,
+          "nom": "fa♯2"
+        },
+        "c7_l2": {
+          "midi": 55,
+          "nom": "sol2"
+        },
+        "c6_l2": {
+          "midi": 56,
+          "nom": "sol♯2"
+        },
+        "c3_l2": {
+          "midi": 57,
+          "nom": "la2"
+        },
+        "p+3": {
+          "midi": 59,
+          "nom": "si2"
+        },
+        "p-3": {
+          "midi": 61,
+          "nom": "do♯3"
+        },
+        "p-2": {
+          "midi": 70,
+          "nom": "la♯3"
+        },
+        "c7_l0": {
+          "midi": 75,
+          "nom": "ré♯4"
+        },
+        "p+2": {
+          "midi": 78,
+          "nom": "fa♯4"
+        },
+        "c4_l2": {
+          "midi": 82,
+          "nom": "la♯4"
+        }
+      }
+    },
+    "effort_total_completion": {
+      "G": 113.0,
+      "D": 113.0
+    },
+    "regularite_completion": {
+      "G": 1.9110137389672002,
+      "D": 2.17691667764575
+    },
+    "touches_source_absentes": {
+      "G": [
+        "p+3",
+        "p-3"
+      ],
+      "D": [
+        "p+3",
+        "p-3"
+      ]
+    },
+    "mapping_lisible": {
+      "G": {
+        "p-1": "do1",
+        "p+3": "do♯1",
+        "c3_l-1": "ré1",
+        "c2_l-1": "ré♯1",
+        "c4_l-1": "mi1",
+        "c5_l-1": "fa1",
+        "p-3": "fa♯1",
+        "c6_l-1": "sol1",
+        "c7_l-1": "sol♯1",
+        "p0": "la1",
+        "p-2": "la♯1",
+        "c3_l0": "si1",
+        "c4_l0": "do2",
+        "c2_l0": "do♯2",
+        "c5_l0": "ré2",
+        "c7_l0": "ré♯2",
+        "c6_l0": "mi2",
+        "p+1": "fa2",
+        "p+2": "fa♯2",
+        "c3_l1": "sol2",
+        "c2_l1": "sol♯2",
+        "c4_l1": "la2",
+        "c4_l2": "la♯2",
+        "c5_l1": "si2",
+        "c6_l1": "do3",
+        "c7_l1": "do♯3",
+        "c6_l2": "ré3",
+        "c7_l2": "ré♯3",
+        "c5_l2": "mi3",
+        "c3_l2": "fa3",
+        "c2_l2": "fa♯3"
+      },
+      "D": {
+        "c7_l1": "fa♯2",
+        "c7_l2": "sol2",
+        "c6_l2": "sol♯2",
+        "c3_l2": "la2",
+        "c2_l2": "la♯2",
+        "p+3": "si2",
+        "p-1": "do3",
+        "p-3": "do♯3",
+        "c3_l-1": "ré3",
+        "c2_l-1": "ré♯3",
+        "c4_l-1": "mi3",
+        "c5_l-1": "fa3",
+        "c5_l2": "fa♯3",
+        "c6_l-1": "sol3",
+        "c7_l-1": "sol♯3",
+        "p0": "la3",
+        "p-2": "la♯3",
+        "c3_l0": "si3",
+        "c4_l0": "do4",
+        "c2_l0": "do♯4",
+        "c5_l0": "ré4",
+        "c7_l0": "ré♯4",
+        "c6_l0": "mi4",
+        "p+1": "fa4",
+        "p+2": "fa♯4",
+        "c3_l1": "sol4",
+        "c2_l1": "sol♯4",
+        "c4_l1": "la4",
+        "c4_l2": "la♯4",
+        "c5_l1": "si4",
+        "c6_l1": "do5"
+      }
+    },
+    "parametres": {
+      "keymap": "reports/dispositions/keymap_utilisateur_source.txt",
+      "geometry": "config/geometry/_modele.yaml",
+      "ergonomie": "config/ergonomie.yaml",
+      "colonnes_accessibles": "2-7"
+    }
+  }
+}

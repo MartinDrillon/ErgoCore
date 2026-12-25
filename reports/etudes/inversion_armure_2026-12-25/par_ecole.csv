@@ -1,0 +1,221 @@
+regle,mode,disposition,libelle,role,ecole,pieces,notes,conflits_pour_1000,cout_ergo_par_note
+sans_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,allemand,265,217538,34.38808,20.46987
+sans_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,allemand,265,217538,44.29956,14.52728
+sans_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,allemand,265,217538,40.69365,12.91058
+sans_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,allemand,265,217538,66.53631,15.65318
+sans_inversion,main_fixe,duo,duo,candidat,allemand,265,217538,28.01096,9.90487
+sans_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,allemand,265,217538,36.79008,10.13061
+sans_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,allemand,265,217538,42.53034,10.38841
+sans_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,allemand,265,217538,37.56596,10.99951
+sans_inversion,main_fixe,poc_libre,POC libre,exploration,allemand,265,217538,40.4009,10.26106
+sans_inversion,main_fixe,poc_regulier,POC régulier,candidat,allemand,265,217538,32.03292,11.06289
+sans_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,allemand,265,217538,34.61233,11.22496
+sans_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,anglais,7,3646,47.07115,21.25647
+sans_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,anglais,7,3646,88.02623,15.11317
+sans_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,anglais,7,3646,45.72477,11.20361
+sans_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,anglais,7,3646,110.2641,15.44983
+sans_inversion,main_fixe,duo,duo,candidat,anglais,7,3646,21.44577,8.18087
+sans_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,anglais,7,3646,34.58572,8.03749
+sans_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,anglais,7,3646,46.78793,8.01754
+sans_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,anglais,7,3646,35.68791,9.63777
+sans_inversion,main_fixe,poc_libre,POC libre,exploration,anglais,7,3646,46.99918,7.96772
+sans_inversion,main_fixe,poc_regulier,POC régulier,candidat,anglais,7,3646,38.4666,9.22514
+sans_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,anglais,7,3646,45.30835,10.91274
+sans_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,empfindsam_galant,2,2182,68.28598,17.4308
+sans_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,empfindsam_galant,2,2182,73.32722,12.88153
+sans_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,empfindsam_galant,2,2182,51.32906,13.92346
+sans_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,empfindsam_galant,2,2182,57.28689,12.77942
+sans_inversion,main_fixe,duo,duo,candidat,empfindsam_galant,2,2182,22.45646,11.0071
+sans_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,empfindsam_galant,2,2182,36.66361,10.79441
+sans_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,empfindsam_galant,2,2182,37.5802,10.843
+sans_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,empfindsam_galant,2,2182,40.78827,11.55375
+sans_inversion,main_fixe,poc_libre,POC libre,exploration,empfindsam_galant,2,2182,34.37214,10.39031
+sans_inversion,main_fixe,poc_regulier,POC régulier,candidat,empfindsam_galant,2,2182,35.28873,11.36065
+sans_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,empfindsam_galant,2,2182,54.07883,11.12005
+sans_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,francais,16,12464,68.00303,19.47813
+sans_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,francais,16,12464,62.24647,13.85729
+sans_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,francais,16,12464,37.01666,12.0038
+sans_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,francais,16,12464,54.28717,14.57733
+sans_inversion,main_fixe,duo,duo,candidat,francais,16,12464,20.71956,9.53508
+sans_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,francais,16,12464,30.29583,9.38237
+sans_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,francais,16,12464,39.71509,9.95184
+sans_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,francais,16,12464,25.615,10.15392
+sans_inversion,main_fixe,poc_libre,POC libre,exploration,francais,16,12464,28.04994,9.38423
+sans_inversion,main_fixe,poc_regulier,POC régulier,candidat,francais,16,12464,35.67286,10.13491
+sans_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,francais,16,12464,36.72075,11.57463
+sans_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,italien,82,76664,52.99903,21.21196
+sans_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,italien,82,76664,77.09254,15.2253
+sans_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,italien,82,76664,58.10828,13.23731
+sans_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,italien,82,76664,86.34644,15.93134
+sans_inversion,main_fixe,duo,duo,candidat,italien,82,76664,29.78829,10.30745
+sans_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,italien,82,76664,44.423,10.32621
+sans_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,italien,82,76664,52.12742,10.87313
+sans_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,italien,82,76664,42.99423,11.12579
+sans_inversion,main_fixe,poc_libre,POC libre,exploration,italien,82,76664,58.44332,10.29605
+sans_inversion,main_fixe,poc_regulier,POC régulier,candidat,italien,82,76664,48.26283,10.98725
+sans_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,italien,82,76664,53.25893,12.20785
+sans_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,allemand,265,217538,19.15604,20.28402
+sans_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,allemand,265,217538,27.98456,14.4478
+sans_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,allemand,265,217538,27.58363,12.93596
+sans_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,allemand,265,217538,44.69689,15.43961
+sans_inversion,redistribution,duo,duo,candidat,allemand,265,217538,16.50168,9.86525
+sans_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,allemand,265,217538,23.50585,10.10459
+sans_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,allemand,265,217538,24.98694,10.28845
+sans_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,allemand,265,217538,24.17463,10.92289
+sans_inversion,redistribution,poc_libre,POC libre,exploration,allemand,265,217538,22.93987,10.18595
+sans_inversion,redistribution,poc_regulier,POC régulier,candidat,allemand,265,217538,22.11033,11.00985
+sans_inversion,redistribution,poc_solidaire,POC solidaire,exploration,allemand,265,217538,23.42632,11.14316
+sans_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,anglais,7,3646,28.5046,20.97653
+sans_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,anglais,7,3646,45.9056,14.7317
+sans_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,anglais,7,3646,27.65214,11.13199
+sans_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,anglais,7,3646,51.40255,15.06558
+sans_inversion,redistribution,duo,duo,candidat,anglais,7,3646,11.64912,8.24594
+sans_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,anglais,7,3646,20.22913,8.0091
+sans_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,anglais,7,3646,24.36243,8.05348
+sans_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,anglais,7,3646,19.9078,9.65558
+sans_inversion,redistribution,poc_libre,POC libre,exploration,anglais,7,3646,27.95188,8.00406
+sans_inversion,redistribution,poc_regulier,POC régulier,candidat,anglais,7,3646,24.88408,9.17971
+sans_inversion,redistribution,poc_solidaire,POC solidaire,exploration,anglais,7,3646,26.17061,10.91937
+sans_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,empfindsam_galant,2,2182,30.24748,17.02734
+sans_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,empfindsam_galant,2,2182,43.07974,12.75944
+sans_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,empfindsam_galant,2,2182,26.12282,13.62536
+sans_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,empfindsam_galant,2,2182,24.28964,12.81128
+sans_inversion,redistribution,duo,duo,candidat,empfindsam_galant,2,2182,6.41613,10.89959
+sans_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,empfindsam_galant,2,2182,12.83226,10.88313
+sans_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,empfindsam_galant,2,2182,16.95692,10.71457
+sans_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,empfindsam_galant,2,2182,22.45646,11.64063
+sans_inversion,redistribution,poc_libre,POC libre,exploration,empfindsam_galant,2,2182,17.41522,10.43006
+sans_inversion,redistribution,poc_regulier,POC régulier,candidat,empfindsam_galant,2,2182,15.12374,11.2865
+sans_inversion,redistribution,poc_solidaire,POC solidaire,exploration,empfindsam_galant,2,2182,27.956,10.93405
+sans_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,francais,16,12464,42.27172,18.95405
+sans_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,francais,16,12464,32.88388,13.49854
+sans_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,francais,16,12464,24.10889,11.75874
+sans_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,francais,16,12464,35.30317,14.35816
+sans_inversion,redistribution,duo,duo,candidat,francais,16,12464,13.74066,9.47872
+sans_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,francais,16,12464,15.22954,9.27522
+sans_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,francais,16,12464,24.08747,9.83321
+sans_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,francais,16,12464,17.85729,10.08379
+sans_inversion,redistribution,poc_libre,POC libre,exploration,francais,16,12464,15.35062,9.34163
+sans_inversion,redistribution,poc_regulier,POC régulier,candidat,francais,16,12464,21.29402,9.97331
+sans_inversion,redistribution,poc_solidaire,POC solidaire,exploration,francais,16,12464,21.10339,11.38219
+sans_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,italien,82,76664,17.62416,20.50948
+sans_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,italien,82,76664,33.39755,15.07588
+sans_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,italien,82,76664,25.82352,13.13449
+sans_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,italien,82,76664,38.10614,15.55113
+sans_inversion,redistribution,duo,duo,candidat,italien,82,76664,12.59798,10.26872
+sans_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,italien,82,76664,17.70335,10.21121
+sans_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,italien,82,76664,19.45102,10.82891
+sans_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,italien,82,76664,20.74433,11.05305
+sans_inversion,redistribution,poc_libre,POC libre,exploration,italien,82,76664,27.34464,10.12682
+sans_inversion,redistribution,poc_regulier,POC régulier,candidat,italien,82,76664,19.41405,10.85484
+sans_inversion,redistribution,poc_solidaire,POC solidaire,exploration,italien,82,76664,22.80396,12.18742
+avec_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,allemand,265,217480,35.62703,20.89308
+avec_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,allemand,265,217480,43.08453,14.28094
+avec_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,allemand,265,217480,39.35043,11.01814
+avec_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,allemand,265,217480,69.96595,15.80573
+avec_inversion,main_fixe,duo,duo,candidat,allemand,265,217480,28.04163,8.8955
+avec_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,allemand,265,217480,32.07342,8.86835
+avec_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,allemand,265,217480,44.4722,9.11493
+avec_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,allemand,265,217480,37.69496,9.80801
+avec_inversion,main_fixe,poc_libre,POC libre,exploration,allemand,265,217480,34.5747,8.90367
+avec_inversion,main_fixe,poc_regulier,POC régulier,candidat,allemand,265,217480,37.87024,9.72491
+avec_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,allemand,265,217480,36.86206,11.14289
+avec_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,anglais,7,3646,47.07115,21.26108
+avec_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,anglais,7,3646,88.02623,15.10802
+avec_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,anglais,7,3646,45.72477,11.1702
+avec_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,anglais,7,3646,110.07663,15.46103
+avec_inversion,main_fixe,duo,duo,candidat,anglais,7,3646,21.44577,8.17062
+avec_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,anglais,7,3646,34.58572,8.03476
+avec_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,anglais,7,3646,46.78793,8.00406
+avec_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,anglais,7,3646,35.68791,9.63871
+avec_inversion,main_fixe,poc_libre,POC libre,exploration,anglais,7,3646,46.99918,7.95368
+avec_inversion,main_fixe,poc_regulier,POC régulier,candidat,anglais,7,3646,38.4666,9.21701
+avec_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,anglais,7,3646,45.30835,10.91077
+avec_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,empfindsam_galant,2,2182,65.9945,18.50874
+avec_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,empfindsam_galant,2,2182,72.86893,13.54463
+avec_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,empfindsam_galant,2,2182,39.41338,10.80023
+avec_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,empfindsam_galant,2,2182,63.24473,13.82226
+avec_inversion,main_fixe,duo,duo,candidat,empfindsam_galant,2,2182,25.20623,9.36433
+avec_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,empfindsam_galant,2,2182,38.49679,9.53152
+avec_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,empfindsam_galant,2,2182,39.87168,9.36585
+avec_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,empfindsam_galant,2,2182,41.24656,9.89544
+avec_inversion,main_fixe,poc_libre,POC libre,exploration,empfindsam_galant,2,2182,44.45463,9.29398
+avec_inversion,main_fixe,poc_regulier,POC régulier,candidat,empfindsam_galant,2,2182,34.83043,9.35935
+avec_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,empfindsam_galant,2,2182,45.37122,10.82917
+avec_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,francais,16,12464,64.29665,19.75728
+avec_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,francais,16,12464,65.63006,14.0564
+avec_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,francais,16,12464,37.27473,11.00942
+avec_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,francais,16,12464,59.60552,14.6383
+avec_inversion,main_fixe,duo,duo,candidat,francais,16,12464,23.37608,9.22685
+avec_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,francais,16,12464,27.18057,9.07715
+avec_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,francais,16,12464,37.02034,9.28403
+avec_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,francais,16,12464,30.52412,9.84339
+avec_inversion,main_fixe,poc_libre,POC libre,exploration,francais,16,12464,33.87917,9.12094
+avec_inversion,main_fixe,poc_regulier,POC régulier,candidat,francais,16,12464,36.62221,9.6443
+avec_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,francais,16,12464,41.45975,11.55006
+avec_inversion,main_fixe,baseline_janko_adapte,Janko adapté,baseline,italien,82,76661,53.78773,21.44327
+avec_inversion,main_fixe,baseline_standard_lineaire,Clavier standard adapté,baseline,italien,82,76661,78.90413,15.05377
+avec_inversion,main_fixe,baseline_utilisateur,Keymap utilisateur adapté,baseline,italien,82,76661,60.32784,11.63362
+avec_inversion,main_fixe,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,italien,82,76661,80.53776,15.86334
+avec_inversion,main_fixe,duo,duo,candidat,italien,82,76661,31.05164,9.34734
+avec_inversion,main_fixe,pareto_lam0.25,"Pareto λ=0,25",exploration,italien,82,76661,41.91804,9.22045
+avec_inversion,main_fixe,pareto_lam0.5,"Pareto λ=0,5",exploration,italien,82,76661,50.28928,9.62825
+avec_inversion,main_fixe,pareto_lam2.0,"Pareto λ=2,0",exploration,italien,82,76661,44.57529,10.226
+avec_inversion,main_fixe,poc_libre,POC libre,exploration,italien,82,76661,57.95643,9.29776
+avec_inversion,main_fixe,poc_regulier,POC régulier,candidat,italien,82,76661,52.0917,9.88519
+avec_inversion,main_fixe,poc_solidaire,POC solidaire,exploration,italien,82,76661,51.5167,12.0865
+avec_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,allemand,265,217480,19.04149,20.66379
+avec_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,allemand,265,217480,27.06154,14.19949
+avec_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,allemand,265,217480,25.94459,11.08366
+avec_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,allemand,265,217480,45.93352,15.5858
+avec_inversion,redistribution,duo,duo,candidat,allemand,265,217480,16.89902,8.81455
+avec_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,allemand,265,217480,20.48607,8.80991
+avec_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,allemand,265,217480,26.07461,9.00125
+avec_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,allemand,265,217480,25.42388,9.71443
+avec_inversion,redistribution,poc_libre,POC libre,exploration,allemand,265,217480,22.085,8.82638
+avec_inversion,redistribution,poc_regulier,POC régulier,candidat,allemand,265,217480,25.35236,9.6708
+avec_inversion,redistribution,poc_solidaire,POC solidaire,exploration,allemand,265,217480,23.84431,11.05056
+avec_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,anglais,7,3646,28.5046,20.98114
+avec_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,anglais,7,3646,45.9056,14.72871
+avec_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,anglais,7,3646,27.46466,11.09918
+avec_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,anglais,7,3646,51.21507,15.07678
+avec_inversion,redistribution,duo,duo,candidat,anglais,7,3646,11.64912,8.23569
+avec_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,anglais,7,3646,20.41661,8.01031
+avec_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,anglais,7,3646,24.36243,8.04
+avec_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,anglais,7,3646,19.9078,9.65652
+avec_inversion,redistribution,poc_libre,POC libre,exploration,anglais,7,3646,27.95188,7.99002
+avec_inversion,redistribution,poc_regulier,POC régulier,candidat,anglais,7,3646,24.69661,9.16922
+avec_inversion,redistribution,poc_solidaire,POC solidaire,exploration,anglais,7,3646,26.35809,10.92134
+avec_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,empfindsam_galant,2,2182,27.49771,17.95939
+avec_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,empfindsam_galant,2,2182,43.99633,13.28097
+avec_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,empfindsam_galant,2,2182,14.66544,10.5845
+avec_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,empfindsam_galant,2,2182,24.74794,13.58664
+avec_inversion,redistribution,duo,duo,candidat,empfindsam_galant,2,2182,7.33272,9.30251
+avec_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,empfindsam_galant,2,2182,16.04033,9.43587
+avec_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,empfindsam_galant,2,2182,19.70669,9.29973
+avec_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,empfindsam_galant,2,2182,25.20623,9.92269
+avec_inversion,redistribution,poc_libre,POC libre,exploration,empfindsam_galant,2,2182,21.99817,9.25112
+avec_inversion,redistribution,poc_regulier,POC régulier,candidat,empfindsam_galant,2,2182,16.95692,9.22768
+avec_inversion,redistribution,poc_solidaire,POC solidaire,exploration,empfindsam_galant,2,2182,20.62328,10.7965
+avec_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,francais,16,12464,39.42413,19.2552
+avec_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,francais,16,12464,33.97909,13.75247
+avec_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,francais,16,12464,23.21186,10.8245
+avec_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,francais,16,12464,35.83105,14.31865
+avec_inversion,redistribution,duo,duo,candidat,francais,16,12464,14.55426,9.14805
+avec_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,francais,16,12464,15.83453,8.93731
+avec_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,francais,16,12464,21.56596,9.1745
+avec_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,francais,16,12464,17.76689,9.86322
+avec_inversion,redistribution,poc_libre,POC libre,exploration,francais,16,12464,22.34478,9.03436
+avec_inversion,redistribution,poc_regulier,POC régulier,candidat,francais,16,12464,22.91382,9.49515
+avec_inversion,redistribution,poc_solidaire,POC solidaire,exploration,francais,16,12464,23.20555,11.31346
+avec_inversion,redistribution,baseline_janko_adapte,Janko adapté,baseline,italien,82,76661,17.35047,20.67674
+avec_inversion,redistribution,baseline_standard_lineaire,Clavier standard adapté,baseline,italien,82,76661,37.0158,14.84151
+avec_inversion,redistribution,baseline_utilisateur,Keymap utilisateur adapté,baseline,italien,82,76661,27.73737,11.63559
+avec_inversion,redistribution,baseline_wicki_hayden_adapte,Wicki-Hayden adapté,baseline,italien,82,76661,33.26378,15.45666
+avec_inversion,redistribution,duo,duo,candidat,italien,82,76661,12.35961,9.28628
+avec_inversion,redistribution,pareto_lam0.25,"Pareto λ=0,25",exploration,italien,82,76661,18.37817,9.08847
+avec_inversion,redistribution,pareto_lam0.5,"Pareto λ=0,5",exploration,italien,82,76661,18.62664,9.58534
+avec_inversion,redistribution,pareto_lam2.0,"Pareto λ=2,0",exploration,italien,82,76661,22.92175,10.12425
+avec_inversion,redistribution,poc_libre,POC libre,exploration,italien,82,76661,27.93365,9.19968
+avec_inversion,redistribution,poc_regulier,POC régulier,candidat,italien,82,76661,24.48923,9.69684
+avec_inversion,redistribution,poc_solidaire,POC solidaire,exploration,italien,82,76661,21.28125,12.00108

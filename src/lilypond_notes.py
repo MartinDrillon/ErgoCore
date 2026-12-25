@@ -395,12 +395,22 @@ def _parse_music_expression(tokens, pos):
         expr, next_pos = _parse_single_node(tokens, expr_pos)
         return (kind, start_token, expr), next_pos
     if token in ("\\context", "\\new") and pos + 1 < len(tokens):
+        # Conserver l'enveloppe de contexte dans les variables : certaines
+        # partitions affectent des portées entières à une variable
+        # (SopraneStaff = \context Staff = ...), indispensable pour retrouver
+        # les deux portées du \score.
+        prefix = [token, tokens[pos + 1]]
         cursor = pos + 2
         if cursor + 1 < len(tokens) and tokens[cursor] == "=":
+            prefix.extend(["=", tokens[cursor + 1]])
             cursor += 2
         if cursor < len(tokens) and tokens[cursor] == "\\with":
-            _, cursor = _parse_single_node(tokens, cursor + 1)
-        return _parse_music_expression(tokens, cursor)
+            with_expr, cursor = _parse_single_node(tokens, cursor + 1)
+            prefix.extend(["\\with", with_expr])
+        if cursor >= len(tokens):
+            return ("seq", prefix), cursor
+        content, cursor = _parse_music_expression(tokens, cursor)
+        return ("seq", prefix + [content]), cursor
     if token in ("\\tag", "\\removeWithTag", "\\keepWithTag", "\\unfoldRepeats"):
         return _parse_music_expression(tokens, pos + 1)
     return _parse_single_node(tokens, pos)
@@ -1177,7 +1187,11 @@ class _Interpreter:
                     else:
                         index += 2
                     continue
-                if name == "repeat" and index + 3 < len(nodes) and nodes[index + 1] == "unfold":
+                if (
+                    name == "repeat"
+                    and index + 3 < len(nodes)
+                    and str(nodes[index + 1]).strip('"') == "unfold"
+                ):
                     count_text = str(nodes[index + 2])
                     try:
                         count = int(count_text)
@@ -1202,7 +1216,11 @@ class _Interpreter:
                             self.interpret_item(nodes[index + 3], state, grace)
                     index += 4
                     continue
-                if name == "repeat" and index + 3 < len(nodes) and nodes[index + 1] == "volta":
+                if (
+                    name == "repeat"
+                    and index + 3 < len(nodes)
+                    and str(nodes[index + 1]).strip('"') == "volta"
+                ):
                     count_text = str(nodes[index + 2])
                     try:
                         count = int(count_text)

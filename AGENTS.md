@@ -8,6 +8,8 @@ L'utilisateur n'est ni développeur ni musicologue : réponds en français, simp
 - Étendues : 4 octaves = 36-84 ; 5 octaves = 29-89. Signale les notes hors ambitus, ne les transpose jamais.
 - Géométries et pénalités : uniquement dans `config/`, jamais codées en dur. `null` signifie inconnu : ne l'invente pas.
 - YAML : point décimal (`19.5`), jamais de virgule.
+- Rapports : une génération de disposition = un dossier `reports/<AAAA-MM-JJ>_<nom>/` avec le JSON, le keymap firmware et le HTML dans `disposition/`, les évaluations dans `resultats/` (voir `docs/organisation-reports.md`).
+- Dépôts externes : ne pas les copier ; référencer URL, chemin et commit dans `docs/references-externes.md`.
 
 ## Règles de jeu
 - Chaque main reste sur sa moitié. Elle peut prendre une note écrite pour l'autre si cette note existe de son côté.

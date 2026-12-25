@@ -1,0 +1,5 @@
+  [13] = n_re2,       [14] = n_mi2,   [15] = n_red2,  [16] = n_sol2, [17] = n_si3,   [18] = n_red4,                              [19] = n_la5,      [20] = n_fa5,    [21] = n_dod4,  [22] = n_la3,   [23] = n_lad3,   [24] = n_sold3,
+  [25] = n_fa2,       [26] = n_fad2,  [27] = n_do4,   [28] = n_sold2, [29] = n_lad3, [30] = n_mi4,                                   [31] = n_lad5,     [32] = n_mi5,    [33] = n_re4,   [34] = n_fad5,  [35] = n_do4,    [36] = n_si3,
+  [37] = n_dod4,      [38] = n_red3,  [39] = n_mi3,   [40] = n_fa3,  [41] = n_fad3,  [42] = n_si2,                                   [43] = n_fa4,      [44] = n_do5,    [45] = n_si4,   [46] = n_lad4,  [47] = n_la4,    [48] = n_sol5,
+  [49] = n_dod2,      [50] = n_re4,   [51] = n_lad2,  [52] = n_la3,  [53] = n_re3,   [54] = n_do3,                                   [55] = n_fad4,     [56] = n_sold4,  [57] = n_red5,  [58] = n_mi4,   [59] = n_sold5,  [60] = n_sol3,
+                                      [62] = n_la2,   [63] = n_sol3, [64] = n_sold3, [65] = n_dod3, [66] = n_fa4,    [67] = n_si5,   [68] = n_sol4,     [69] = n_re5,    [70] = n_dod5, [71] = n_red4,

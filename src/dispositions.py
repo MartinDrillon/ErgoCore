@@ -42,13 +42,90 @@ from geometrie import (  # noqa: E402
 MIDI_MIN = 36
 MIDI_MAX = 84
 NB_NOTES_4_OCTAVES = MIDI_MAX - MIDI_MIN + 1
+SEUIL_VOISIN_PAS = 1.50  # deux touches sont « voisines » à au plus 1,5 pas
 
 NOTES_FR = ["do", "do♯", "ré", "ré♯", "mi", "fa", "fa♯", "sol", "sol♯", "la", "la♯", "si"]
+
+# Ordre conventionnel des altérations à l'armure (cercles des quintes).
+ORDRE_DIESES_ARMURE = "FCGDAEB"
+ORDRE_BEMOLS_ARMURE = "BEADGCF"
+_ORTHOGRAPHIE_SCIENTIFIQUE = re.compile(r"^([A-G])([#b]*)(-?\d+)$")
 
 
 def nom_francais_note(midi: int) -> str:
     """Nom français : do central = do3 = MIDI 60."""
     return f"{NOTES_FR[midi % 12]}{midi // 12 - 2}"
+
+
+def analyser_orthographe(orthographe: str) -> tuple[str, str, int, int]:
+    """Décompose une orthographe scientifique (ex. Bb4, F#3, Bbb4).
+
+    Renvoie (lettre, altération, octave, midi). Vérifie que l'orthographe et le
+    MIDI sont cohérents ; le MIDI n'est pas réutilisé pour distinguer ré♯ de mi♭.
+    """
+    texte = str(orthographe).strip()
+    m = _ORTHOGRAPHIE_SCIENTIFIQUE.fullmatch(texte)
+    if not m:
+        raise ValueError(f"orthographe de note non reconnue : {orthographe!r}")
+    lettre, alteration, octave_s = m.groups()
+    octave = int(octave_s)
+    base = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[lettre]
+    midi = 12 * (octave + 1) + base + alteration.count("#") - alteration.count("b")
+    return lettre, alteration, octave, midi
+
+
+def alterations_armure(armure: int) -> dict[str, str]:
+    """Lettres altérées par l'armure écrite et leur altération ('#' ou 'b').
+
+    L'armure est le nombre d'altérations à la clef : positif pour les dièses,
+    négatif pour les bémols. Au-delà de 7, la règle n'est pas définie et une
+    erreur explicite est levée plutôt que d'inventer un comportement.
+    """
+    if armure > 7 or armure < -7:
+        raise ValueError(f"armure hors de la plage -7..7 : {armure}")
+    if armure > 0:
+        return {lettre: "#" for lettre in ORDRE_DIESES_ARMURE[:armure]}
+    if armure < 0:
+        return {lettre: "b" for lettre in ORDRE_BEMOLS_ARMURE[:-armure]}
+    return {}
+
+
+def position_logique(
+    midi: int,
+    orthographe: str,
+    armure: int,
+    inversion_armure: bool = True,
+) -> int:
+    """Position (emplacement de touche) occupée par une note après inversion.
+
+    Règle d'inversion à l'armure écrite : pour chaque lettre altérée par
+    l'armure, la note altérée (ex. si♭ en ré mineur) prend la position de sa
+    naturelle (si♮), et la naturelle prend l'emplacement de l'altérée. Les
+    autres altérations (accidents locaux, doubles altérations) gardent leur
+    emplacement chromatique. Sans inversion, la position est le MIDI de la note.
+
+    La position est exprimée dans la même échelle MIDI que le mapping des
+    dispositions (une valeur par demi-ton / emplacement physique).
+    """
+    if not inversion_armure:
+        return midi
+    lettre, alteration, _octave, midi_ortho = analyser_orthographe(orthographe)
+    if midi_ortho != midi:
+        raise ValueError(
+            f"orthographe {orthographe!r} (MIDI {midi_ortho}) incohérente avec "
+            f"le MIDI {midi}"
+        )
+    alteration_attendue = alterations_armure(armure).get(lettre)
+    if alteration_attendue is None:
+        return midi
+    if alteration == alteration_attendue:
+        # La note altérée occupe la position diatonique de sa naturelle.
+        return midi + (1 if alteration_attendue == "b" else -1)
+    if alteration == "":
+        # La naturelle bascule sur l'emplacement de l'altérée.
+        return midi + (-1 if alteration_attendue == "b" else 1)
+    # Autre altération de la même lettre : emplacement chromatique inchangé.
+    return midi
 
 
 def _valeur_obligatoire(valeur: Any, chemin: str) -> float:
@@ -87,12 +164,14 @@ class ContexteMain:
         colonnes_accessibles: set[int],
         repetition_penalite: float | None = None,
         tempo_bpm: float = 60.0,
+        inversion_armure: bool = False,
     ) -> None:
         self.modele = modele
         self.ergonomie = ergonomie
         self.tempo_bpm = float(tempo_bpm)
         if self.tempo_bpm <= 0:
             raise ValueError("tempo_bpm doit être strictement positif")
+        self.inversion_armure = bool(inversion_armure)
 
         touches: dict[str, dict[str, Any]] = {}
         for source in ("touches", "touches_pouce"):
@@ -119,6 +198,7 @@ class ContexteMain:
 
         self.cles = accessibles
         self.cles_reservees = reservees
+        self.colonnes_accessibles = set(colonnes_accessibles)
         self.index_cle = {ident: i for i, ident in enumerate(self.cles)}
         self.doigts = [doigt_touche(modele, ident) for ident in self.cles]
         self.efforts = [effort_touche(modele, ident) for ident in self.cles]
@@ -257,8 +337,11 @@ def charger_corpus(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Charge les notes converties et les répartit entre les deux mains.
 
-    Les notes hors 36..84 sont comptées et écartées (jamais transposées).
     Les notes de grâce sont écartées des statistiques de durée et de vitesse.
+    Si `ctx.inversion_armure` est vrai, chaque note est placée sur l'emplacement
+    logique de sa naturelle ou de son altérée selon l'armure écrite (ADR 0001).
+    Les notes dont l'emplacement logique sort de 36..84 sont comptées et
+    écartées (jamais transposées).
     """
     dossier = Path(dossier_processed)
     with open(catalogue, newline="", encoding="utf-8") as fichier:
@@ -275,17 +358,30 @@ def charger_corpus(
         "notes_de_grace_ecartees": 0,
         "lignes_temps_invalides": 0,
         "notes_hors_4_octaves": 0,
+        "notes_deplacees_par_inversion": 0,
         "notes_garde": 0,
         "notes_analysees_apres_fusion": 0,
         "unissons_fusionnes": 0,
         "redistribues_G_vers_D": 0,
         "redistribues_D_vers_G": 0,
         "fichiers_ecartes_rythme_non_mesure": 0,
+        "fichiers_ecartes_a_trancher": 0,
+        "fichiers_hors_catalogue": 0,
     }
     pieces: list[dict[str, Any]] = []
     for chemin in sorted(dossier.glob("*.csv")):
         piece_id = chemin.stem
-        info = meta.get(piece_id, {})
+        if piece_id not in meta:
+            # Fichier converti pas encore inscrit au catalogue : on ne
+            # l'analyse pas tant que l'agent corpus ne l'a pas attribué.
+            stats["fichiers_hors_catalogue"] += 1
+            continue
+        info = meta[piece_id]
+        if (info.get("statut") or "").strip() == "a_trancher":
+            # Pièce non tranchée (identification, OMR, source incomplète) :
+            # exclue des statistiques et de la mini-chaîne.
+            stats["fichiers_ecartes_a_trancher"] += 1
+            continue
         if (info.get("rythme") or "").strip() in ("non_mesure", "libre"):
             # Le rythme écrit est trompeur : exclusion des statistiques de vitesse
             # et de durée (ROADMAP, risque identifié).
@@ -309,36 +405,49 @@ def charger_corpus(
                 except (ValueError, KeyError, ZeroDivisionError):
                     stats["lignes_temps_invalides"] += 1
                     continue
-                if not MIDI_MIN <= midi <= MIDI_MAX:
+                position = midi
+                if ctx.inversion_armure:
+                    try:
+                        armure = int((ligne.get("armure") or "0").strip())
+                        position = position_logique(
+                            midi, ligne.get("orthographe") or "", armure, True
+                        )
+                    except ValueError as exc:
+                        raise ValueError(
+                            f"{chemin.name}, mesure {ligne.get('mesure', '?')}: {exc}"
+                        ) from exc
+                    if position != midi:
+                        stats["notes_deplacees_par_inversion"] += 1
+                if not MIDI_MIN <= position <= MIDI_MAX:
                     stats["notes_hors_4_octaves"] += 1
                     continue
                 source = (ligne.get("main") or "").strip()
                 if source == "G":
-                    if midi in set_gauche:
+                    if position in set_gauche:
                         cible = "G"
                     else:
                         cible = "D"
                         stats["redistribues_G_vers_D"] += 1
                 elif source == "D":
-                    if midi in set_droite:
+                    if position in set_droite:
                         cible = "D"
                     else:
                         cible = "G"
                         stats["redistribues_D_vers_G"] += 1
                 else:
-                    cible = "G" if midi in set_gauche else "D"
+                    cible = "G" if position in set_gauche else "D"
                 stats["notes_garde"] += 1
-                intervalles[cible][midi].append((debut, debut + duree))
+                intervalles[cible][position].append((debut, debut + duree))
 
         groupes: dict[str, list[tuple[float, list[tuple[float, int]]]]] = {"G": [], "D": []}
         notes_par_main = {"G": 0, "D": 0}
         for main, base in (("G", base_gauche), ("D", base_droite)):
             evenements: list[tuple[Fraction, Fraction, int]] = []
-            for midi, liste in intervalles[main].items():
+            for position, liste in intervalles[main].items():
                 avant = len(liste)
                 fusion = _fusionner_intervalles(liste)
                 stats["unissons_fusionnes"] += avant - len(fusion)
-                rel = midi - base
+                rel = position - base
                 for debut, fin in fusion:
                     evenements.append((debut, fin, rel))
             evenements.sort(key=lambda e: (e[0], e[2], e[1]))
@@ -643,6 +752,12 @@ def evaluer_disposition(
                 if notes
                 else 0.0
             ),
+            "conflits_accord_pour_1000_notes": (
+                1000.0 * resultat["conflits_accord"] / notes if notes else 0.0
+            ),
+            "conflits_tenue_pour_1000_notes": (
+                1000.0 * resultat["conflits_tenue"] / notes if notes else 0.0
+            ),
             "cout_ergo_total": couts,
             "cout_ergo_par_note": couts / notes if notes else 0.0,
             "cout_effort_par_note": resultat["cout_effort"] / notes if notes else 0.0,
@@ -711,6 +826,8 @@ def evaluer_disposition(
         ecoles_compositeurs[res["ecole"]].append(comp)
     cles_resume = (
         "conflits_pour_1000_notes",
+        "conflits_accord_pour_1000_notes",
+        "conflits_tenue_pour_1000_notes",
         "cout_ergo_par_note",
         "cout_effort_par_note",
         "cout_distance_par_note",
@@ -748,13 +865,20 @@ def metriques_regularite(
     ctx: ContexteMain,
     usage_doigts: dict[str, float] | None = None,
 ) -> dict[str, Any]:
-    """Régularité spatiale et équilibre d'utilisation des doigts."""
+    """Régularité spatiale et équilibre d'utilisation des doigts.
+
+    Deux touches sont dites voisines si leur distance est au plus
+    `SEUIL_VOISIN_PAS` (1,5 pas). `part_demi_ton_voisin` mesure la part des
+    intervalles d'un demi-ton (p → p+1) dont les deux touches sont voisines ;
+    `part_ton_voisin` fait de même pour les intervalles d'un ton entier (p → p+2).
+    """
     resultats_par_main: dict[str, dict[str, float]] = {}
     for main, mapping in mappings.items():
         cle_par_pitch = list(mapping)
         vecteurs_demi: list[tuple[float, float]] = []
         vecteurs_ton: list[tuple[float, float]] = []
         distances_demi: list[float] = []
+        distances_ton: list[float] = []
         for p in range(len(mapping) - 1):
             a, b = cle_par_pitch[p], cle_par_pitch[p + 1]
             dx = (ctx.position_mm[ctx.cles[b]][0] - ctx.position_mm[ctx.cles[a]][0]) / ctx.pas_mm
@@ -774,6 +898,7 @@ def metriques_regularite(
                 if main == "G":
                     dx2 = -dx2
                 vecteurs_ton.append((round(dx2, 1), round(dy2, 1)))
+                distances_ton.append(math.hypot(dx2, dy2))
 
         def part_dominant(vecteurs: list[tuple[float, float]]) -> float:
             if not vecteurs:
@@ -789,9 +914,19 @@ def metriques_regularite(
             "distance_moyenne_demi_ton_pas": (
                 sum(distances_demi) / len(distances_demi) if distances_demi else 0.0
             ),
+            "distance_moyenne_ton_pas": (
+                sum(distances_ton) / len(distances_ton) if distances_ton else 0.0
+            ),
             "part_demi_ton_voisin": (
-                sum(1 for d in distances_demi if d <= 1.50) / len(distances_demi)
+                sum(1 for d in distances_demi if d <= SEUIL_VOISIN_PAS)
+                / len(distances_demi)
                 if distances_demi
+                else 0.0
+            ),
+            "part_ton_voisin": (
+                sum(1 for d in distances_ton if d <= SEUIL_VOISIN_PAS)
+                / len(distances_ton)
+                if distances_ton
                 else 0.0
             ),
         }
@@ -1026,6 +1161,173 @@ def lire_keymap_utilisateur(chemin: str | Path) -> dict[int, int]:
     if not resultat:
         raise ValueError(f"{chemin}: aucune note reconnue dans le keymap")
     return resultat
+
+
+NOMS_NOTES_KEYMAP_UTILISATEUR = [
+    "do",
+    "dod",
+    "re",
+    "red",
+    "mi",
+    "fa",
+    "fad",
+    "sol",
+    "sold",
+    "la",
+    "lad",
+    "si",
+]
+
+
+def midi_vers_note_keymap_utilisateur(midi: int) -> str:
+    """Convertit un MIDI en nom de keycode firmware, avec do4 = MIDI 60.
+
+    Exemples : 36 -> n_do2, 60 -> n_do4, 75 -> n_red5.
+    """
+    if not isinstance(midi, int) or not 0 <= midi <= 127:
+        raise ValueError(f"note MIDI invalide : {midi!r}")
+    if midi < 12 or midi > 119:
+        raise ValueError(
+            f"MIDI {midi} hors de la plage des keycodes n_* du firmware (12..119)"
+        )
+    nom = NOMS_NOTES_KEYMAP_UTILISATEUR[midi % 12]
+    octave = midi // 12 - 1
+    return f"n_{nom}{octave}"
+
+
+# Mise en forme du bloc [13]..[71] du keymap firmware. Les colonnes de départ
+# reproduisent la mise en forme du fichier keymap.c de MetaClavicore
+# (clavicore/firmware/clavier/src/keymap.c, commit cf5960f) ; le contenu des
+# notes est le seul élément variable. Les positions 77 à 80 et les contrôles ne
+# font pas partie de ce bloc.
+KEYMAP_FIRMWARE_LIGNES = [
+    [(13, 2), (14, 22), (15, 38), (16, 54), (17, 69), (18, 85),
+     (19, 129), (20, 148), (21, 165), (22, 181), (23, 197), (24, 214)],
+    [(25, 2), (26, 22), (27, 38), (28, 54), (29, 69), (30, 85),
+     (31, 133), (32, 152), (33, 169), (34, 185), (35, 201), (36, 218)],
+    [(37, 2), (38, 22), (39, 38), (40, 54), (41, 69), (42, 85),
+     (43, 133), (44, 152), (45, 169), (46, 185), (47, 201), (48, 218)],
+    [(49, 2), (50, 22), (51, 38), (52, 54), (53, 69), (54, 85),
+     (55, 133), (56, 152), (57, 169), (58, 185), (59, 201), (60, 218)],
+    [(62, 38), (63, 54), (64, 69), (65, 85), (66, 99),
+     (67, 117), (68, 133), (69, 152), (70, 169), (71, 184)],
+]
+KEYMAP_FIRMWARE_POSITIONS = sorted(
+    position for ligne in KEYMAP_FIRMWARE_LIGNES for position, _ in ligne
+)
+
+
+def _hand_physique_keymap(position: int) -> str:
+    """Renvoie 'G' ou 'D' pour une position du keymap physique fourni."""
+    for main in ("G", "D"):
+        physique = KEYMAP_PHYSIQUE[main]
+        for physiques_ligne in physique["lignes"].values():
+            if position in physiques_ligne:
+                return main
+        if position in physique["pouces"]:
+            return main
+    raise ValueError(f"position {position} absente du keymap physique")
+
+
+def formater_bloc_keymap_firmware(notes_par_position: dict[int, str]) -> str:
+    """Assemble les cinq lignes du bloc firmware avec la mise en forme source."""
+    lignes: list[str] = []
+    for ligne in KEYMAP_FIRMWARE_LIGNES:
+        contenu: list[str] = []
+        for position, colonne in ligne:
+            if position not in notes_par_position:
+                raise ValueError(f"note manquante pour la position firmware {position}")
+            jeton = f"[{position}] = {notes_par_position[position]},"
+            cible = max(colonne, len(contenu) + 1 if contenu else colonne)
+            if len(contenu) < cible:
+                contenu.extend(" " * (cible - len(contenu)))
+            contenu.extend(jeton)
+        lignes.append("".join(contenu))
+    return "\n".join(lignes) + "\n"
+
+
+def generer_bloc_keymap_firmware(
+    mappings: dict[str, list[int]],
+    ctx: ContexteMain,
+) -> tuple[str, dict[str, Any]]:
+    """Génère le bloc keymap firmware [13]..[71] d'une disposition complète.
+
+    Les touches du modèle absentes du clavier réel (pouces extrêmes p-3 et p+3)
+    sont ignorées et signalées dans le diagnostic ; les autres positions du
+    firmware (contrôles, 77..80) ne sont pas incluses dans le bloc.
+    """
+    gauche_midis, droite_midis = fenetres_etendue(ctx.nb_cles)
+    bases = {"G": gauche_midis[0], "D": droite_midis[0]}
+    notes_par_main: dict[str, dict[str, int]] = {"G": {}, "D": {}}
+    for main in ("G", "D"):
+        mapping = mappings[main]
+        if sorted(mapping) != list(range(ctx.nb_cles)):
+            raise ValueError(
+                f"mapping {main} incomplet ou avec doublons : export keymap impossible"
+            )
+        base = bases[main]
+        for rel, cle_idx in enumerate(mapping):
+            notes_par_main[main][ctx.cles[cle_idx]] = base + rel
+
+    correspondance = _position_physique_vers_modele(ctx, ctx.colonnes_accessibles)
+    notes_par_position: dict[int, str] = {}
+    midis_par_position: dict[int, int] = {}
+    for position in KEYMAP_FIRMWARE_POSITIONS:
+        main = _hand_physique_keymap(position)
+        cle = correspondance[position]
+        midi = notes_par_main[main][cle]
+        notes_par_position[position] = midi_vers_note_keymap_utilisateur(midi)
+        midis_par_position[position] = midi
+
+    # Touches du modèle non représentées sur le clavier réel (p-3 et p+3).
+    utilisees = {
+        main: {
+            correspondance[position]
+            for position in KEYMAP_FIRMWARE_POSITIONS
+            if _hand_physique_keymap(position) == main
+        }
+        for main in ("G", "D")
+    }
+    ignorees: dict[str, list[dict[str, Any]]] = {}
+    for main in ("G", "D"):
+        ignorees[main] = [
+            {
+                "touche": cle,
+                "midi": notes_par_main[main][cle],
+                "nom_projet": nom_francais_note(notes_par_main[main][cle]),
+                "note_firmware": midi_vers_note_keymap_utilisateur(
+                    notes_par_main[main][cle]
+                ),
+            }
+            for cle in sorted(set(ctx.cles) - utilisees[main])
+        ]
+
+    bloc = formater_bloc_keymap_firmware(notes_par_position)
+    diagnostic = {
+        "positions_incluses": KEYMAP_FIRMWARE_POSITIONS,
+        "positions_hors_bloc_non_modifiees": [
+            p for p in range(1, 85) if p not in set(KEYMAP_FIRMWARE_POSITIONS)
+        ],
+        "touches_modele_ignorees": ignorees,
+        "notes_firmware_par_position": notes_par_position,
+        "midi_par_position": midis_par_position,
+        "octave_reference": "do4 firmware = do3 projet = MIDI 60",
+    }
+    return bloc, diagnostic
+
+
+def ecrire_keymap_firmware(
+    chemin: str | Path,
+    mappings: dict[str, list[int]],
+    ctx: ContexteMain,
+) -> dict[str, Any]:
+    """Écrit un fichier texte contenant uniquement le bloc keymap firmware."""
+    bloc, diagnostic = generer_bloc_keymap_firmware(mappings, ctx)
+    sortie = Path(chemin)
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.write_text(bloc, encoding="utf-8")
+    diagnostic["fichier_keymap"] = str(sortie)
+    return diagnostic
 
 
 def description_keymap_utilisateur(mappings: dict[str, list[int]], ctx: ContexteMain,
@@ -1481,13 +1783,20 @@ def ecrire_disposition(
     date: str,
     mappings: dict[str, list[int]],
     ctx: ContexteMain,
-) -> None:
+    ecrire_keymap: bool = True,
+) -> Path | None:
+    """Écrit une disposition JSON et, par défaut, son bloc keymap firmware."""
     chemin = Path(chemin)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     donnees = mapping_vers_disposition(nom, description, statut, date, mappings, ctx)
     with open(chemin, "w", encoding="utf-8") as fichier:
         json.dump(donnees, fichier, ensure_ascii=False, indent=2)
         fichier.write("\n")
+    if not ecrire_keymap:
+        return None
+    chemin_keymap = chemin.with_suffix(".keymap.txt")
+    ecrire_keymap_firmware(chemin_keymap, mappings, ctx)
+    return chemin_keymap
 
 
 def charger_mapping_disposition(
@@ -1578,6 +1887,12 @@ def _arguments_communs(parser: argparse.ArgumentParser) -> None:
         help="Poids explicite de la distance moyenne entre demi-tons successifs "
         "(0 = optimisation purement ergonomique de config/ergonomie.yaml).",
     )
+    parser.add_argument(
+        "--inversion-armure",
+        action="store_true",
+        help="Appliquer la permutation position naturelle/altérée selon l'armure "
+        "écrite (ex. en ré mineur, si♭ prend la place de si♮ et réciproquement).",
+    )
 
 
 def _contexte_depuis_args(args: argparse.Namespace) -> ContexteMain:
@@ -1589,6 +1904,7 @@ def _contexte_depuis_args(args: argparse.Namespace) -> ContexteMain:
         lire_colonnes_accessibles(args.colonnes_accessibles),
         args.repetition_penalite,
         args.tempo_bpm,
+        inversion_armure=args.inversion_armure,
     )
 
 
@@ -1624,6 +1940,81 @@ def ecrire_schema_html(
     sortie.write_text(page, encoding="utf-8")
 
 
+def dossier_generation(date: str, nom: str, racine: str | Path = "reports") -> Path:
+    """Dossier d'une génération : ``<racine>/<AAAA-MM-JJ>_<nom>``."""
+    return Path(racine) / f"{date}_{nom}"
+
+
+def preparer_dossier_generation(dossier: str | Path) -> tuple[Path, Path]:
+    """Crée et renvoie les sous-dossiers ``disposition/`` et ``resultats/``."""
+    dossier = Path(dossier)
+    dossier_disposition = dossier / "disposition"
+    dossier_resultats = dossier / "resultats"
+    dossier_disposition.mkdir(parents=True, exist_ok=True)
+    dossier_resultats.mkdir(parents=True, exist_ok=True)
+    return dossier_disposition, dossier_resultats
+
+
+def ecrire_disposition_generation(
+    dossier: str | Path,
+    nom_fichier: str,
+    nom: str,
+    description: str,
+    statut: str,
+    date: str,
+    mappings: dict[str, list[int]],
+    ctx: ContexteMain,
+    geometry: str | Path,
+    titre: str | None = None,
+    ecrire_keymap: bool = True,
+) -> tuple[Path, Path]:
+    """Écrit JSON, keymap et schéma HTML dans ``disposition/`` d'une génération.
+
+    Renvoie le chemin du JSON et le dossier ``resultats/`` créé.
+    """
+    dossier_disposition, dossier_resultats = preparer_dossier_generation(dossier)
+    chemin = dossier_disposition / f"{nom_fichier}.json"
+    ecrire_disposition(
+        chemin,
+        nom=nom,
+        description=description,
+        statut=statut,
+        date=date,
+        mappings=mappings,
+        ctx=ctx,
+        ecrire_keymap=ecrire_keymap,
+    )
+    ecrire_schema_html(
+        geometry,
+        chemin,
+        dossier_disposition / f"{nom_fichier}.html",
+        titre=titre or f"ErgoCore — {nom}",
+    )
+    return chemin, dossier_resultats
+
+
+def lister_dispositions(racine: str | Path = "reports") -> dict[str, Path]:
+    """Indexe les dispositions des générations de ``racine`` par nom de fichier."""
+    return {
+        chemin.stem: chemin
+        for chemin in sorted(Path(racine).glob("*/disposition/*.json"))
+    }
+
+
+def trouver_disposition(nom: str, racine: str | Path = "reports") -> Path:
+    """Retrouve ``disposition/<nom>.json`` dans les générations de ``racine``.
+
+    La génération la plus récente (ordre des dossiers datés) l'emporte si
+    plusieurs générations portent le même nom de fichier.
+    """
+    candidats = sorted(Path(racine).glob(f"*/disposition/{nom}.json"))
+    if not candidats:
+        raise FileNotFoundError(
+            f"disposition introuvable : {nom}.json sous {Path(racine)}/*/disposition/"
+        )
+    return candidats[-1]
+
+
 def _evaluer_et_resumer(
     pieces: list[dict[str, Any]],
     mappings: dict[str, list[int]],
@@ -1642,7 +2033,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("baselines", help="Écrire les baselines adaptées")
     _arguments_communs(p)
-    p.add_argument("--sortie-dir", default="reports/dispositions")
+    p.add_argument(
+        "--sortie-dir", default=None,
+        help="Dossier de génération (défaut : reports/<date>_baselines)",
+    )
     p.add_argument("--date", default="2026-12-24")
 
     p = sub.add_parser("optimiser", help="Optimiser une disposition")
@@ -1652,7 +2046,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--iterations", type=int, default=1500)
     p.add_argument("--max-pieces", type=int, default=40,
                    help="Limiter le nombre de pièces d'entraînement (échantillon déterministe)")
-    p.add_argument("--sortie", default="reports/dispositions/poc_libre.json")
+    p.add_argument(
+        "--sortie-dir", default=None,
+        help="Dossier de génération (défaut : reports/<date>_<nom>)",
+    )
+    p.add_argument(
+        "--nom", default=None,
+        help="Nom de la disposition et de la génération (défaut : poc_<mode>)",
+    )
     p.add_argument("--journal", default=None)
     p.add_argument("--date", default="2026-12-24")
     p.add_argument("--silencieux", action="store_true")
@@ -1667,8 +2068,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--graine", type=int, default=20261224)
     p.add_argument("--iterations", type=int, default=1500)
     p.add_argument("--max-pieces", type=int, default=40)
-    p.add_argument("--sortie-dir", default="reports/dispositions")
-    p.add_argument("--sortie-schemas", default="reports/schemas")
+    p.add_argument(
+        "--sortie-dir", default=None,
+        help="Dossier de génération (défaut : reports/<date>_poc)",
+    )
     p.add_argument("--date", default="2026-12-24")
     p.add_argument("--silencieux", action="store_true")
 
@@ -1677,8 +2080,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Évaluer les dispositions sous plusieurs hypothèses de tempo et de répétition",
     )
     _arguments_communs(p)
-    p.add_argument("--sortie-dir", default="reports/dispositions")
+    p.add_argument(
+        "--sortie-dir", default=None,
+        help="Dossier de génération ou d'étude recevant resultats/ "
+        "(défaut : reports/etudes/<date>_sensibilite)",
+    )
     p.add_argument("--sortie-json", default=None)
+    p.add_argument("--racine-reports", default="reports",
+                   help="Racine où chercher les générations (défaut : reports)")
     p.add_argument("--tempos", default="60,90,120")
     p.add_argument("--repetitions", default="0,5,10")
     p.add_argument("--date", default="2026-12-24")
@@ -1691,11 +2100,25 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--keymap", required=True,
                    help="Fichier texte du keymap ([N] = n_xxx)")
     p.add_argument("--nom", default="utilisateur")
-    p.add_argument("--sortie", default="reports/dispositions/baseline_utilisateur.json")
+    p.add_argument(
+        "--sortie-dir", default=None,
+        help="Dossier de génération (défaut : reports/<date>_baseline_<nom>)",
+    )
     p.add_argument("--sortie-evaluation", default=None)
-    p.add_argument("--sortie-schema", default=None)
     p.add_argument("--titre", default=None)
     p.add_argument("--date", default="2026-12-25")
+
+    p = sub.add_parser(
+        "keymap-firmware",
+        help="Générer le bloc keymap firmware [13]..[71] d'une disposition JSON",
+    )
+    p.add_argument("--disposition", required=True)
+    p.add_argument("--geometry", default="config/geometry/_modele.yaml")
+    p.add_argument("--ergonomie", default="config/ergonomie.yaml")
+    p.add_argument("--colonnes-accessibles", default="2-7")
+    p.add_argument("--sortie", default=None,
+                   help="Fichier texte de sortie ; sans cette option, affichage standard")
+    p.add_argument("--sortie-diagnostic", default=None)
 
     return parser
 
@@ -1773,16 +2196,22 @@ def _commande_baselines(args: argparse.Namespace) -> int:
         "janko_adapte": "Baseline : Janko adapté (tons entiers par rangée, octave par 2 rangées)",
         "wicki_hayden_adapte": "Baseline : Wicki-Hayden adapté (+2 horizontal, +7 par rangée)",
     }
+    dossier = (
+        Path(args.sortie_dir)
+        if args.sortie_dir
+        else dossier_generation(args.date, "baselines")
+    )
     for nom, mappings in baselines.items():
-        chemin = Path(args.sortie_dir) / f"baseline_{nom}.json"
-        ecrire_disposition(
-            chemin,
+        chemin, _ = ecrire_disposition_generation(
+            dossier,
+            f"baseline_{nom}",
             nom=nom,
             description=descriptions[nom],
             statut="baseline",
             date=args.date,
             mappings=mappings,
             ctx=ctx,
+            geometry=args.geometry,
         )
         print(f"écrit {chemin}")
     return 0
@@ -1820,7 +2249,9 @@ def _commande_optimiser(args: argparse.Namespace) -> int:
             "Optimisation par main avec les règles de config/ergonomie.yaml "
             f"(graine {args.graine}, tempo {args.tempo_bpm} BPM, "
             f"poids de régularité {args.poids_regularite:g}, "
-            f"pénalité de répétition {ctx.repetition_penalite:g} annoncée en sensibilité)"
+            f"pénalité de répétition {ctx.repetition_penalite:g} annoncée en sensibilité"
+            + (", inversion à l'armure écrite activée" if ctx.inversion_armure else "")
+            + ")"
         )
     else:
         mappings, historique = optimiser_solidaire(
@@ -1831,34 +2262,48 @@ def _commande_optimiser(args: argparse.Namespace) -> int:
             "Même doigté relatif transposé pour les deux mains avec les règles de "
             f"config/ergonomie.yaml (graine {args.graine}, tempo {args.tempo_bpm} BPM, "
             f"poids de régularité {args.poids_regularite:g}, "
-            f"pénalité de répétition {ctx.repetition_penalite:g} annoncée en sensibilité)"
+            f"pénalité de répétition {ctx.repetition_penalite:g} annoncée en sensibilité"
+            + (", inversion à l'armure écrite activée" if ctx.inversion_armure else "")
+            + ")"
         )
-    ecrire_disposition(
-        args.sortie,
-        nom=Path(args.sortie).stem,
+    nom = args.nom or f"poc_{args.mode}"
+    dossier = (
+        Path(args.sortie_dir)
+        if args.sortie_dir
+        else dossier_generation(args.date, nom)
+    )
+    chemin, dossier_resultats = ecrire_disposition_generation(
+        dossier,
+        nom,
+        nom=nom,
         description=description,
         statut="a_tester",
         date=args.date,
         mappings=mappings,
         ctx=ctx,
+        geometry=args.geometry,
     )
-    print(f"écrit {args.sortie}")
-    if args.journal:
-        _sortie_json(
-            args.journal,
-            {
-                "graine": args.graine,
-                "mode": args.mode,
-                "iterations": args.iterations,
-                "tempo_bpm": args.tempo_bpm,
-                "poids_regularite": args.poids_regularite,
-                "repetition_penalite": ctx.repetition_penalite,
-                "pieces_entrainement": len(pieces_train),
-                "historique": historique,
-                "mapping_lisible": resume_mapping_lisible(mappings, ctx),
-            },
-        )
-        print(f"écrit {args.journal}")
+    print(f"écrit {chemin}")
+    chemin_journal = (
+        Path(args.journal)
+        if args.journal
+        else dossier_resultats / f"optimisation_{nom}.json"
+    )
+    _sortie_json(
+        chemin_journal,
+        {
+            "graine": args.graine,
+            "mode": args.mode,
+            "iterations": args.iterations,
+            "tempo_bpm": args.tempo_bpm,
+            "poids_regularite": args.poids_regularite,
+            "repetition_penalite": ctx.repetition_penalite,
+            "pieces_entrainement": len(pieces_train),
+            "historique": historique,
+            "mapping_lisible": resume_mapping_lisible(mappings, ctx),
+        },
+    )
+    print(f"écrit {chemin_journal}")
     return 0
 
 
@@ -1874,6 +2319,7 @@ def _commande_evaluer(args: argparse.Namespace) -> int:
         "tempo_bpm": args.tempo_bpm,
         "repetition_penalite": ctx.repetition_penalite,
         "colonnes_accessibles": args.colonnes_accessibles,
+        "inversion_armure": ctx.inversion_armure,
         "pieces": len(pieces),
     }
     if args.sortie_json:
@@ -1893,21 +2339,27 @@ def _commande_poc(args: argparse.Namespace) -> int:
         f"entraînement : {len(pieces_train)} pièces",
         file=sys.stderr,
     )
-    sortie_dir = Path(args.sortie_dir)
-    sortie_dir.mkdir(parents=True, exist_ok=True)
+    dossier = (
+        Path(args.sortie_dir)
+        if args.sortie_dir
+        else dossier_generation(args.date, "poc")
+    )
+    dossier_disposition, dossier_resultats = preparer_dossier_generation(dossier)
 
     dispositions: dict[str, dict[str, list[int]]] = {}
     baselines = generer_baselines(ctx)
     for nom, mappings in baselines.items():
         dispositions[f"baseline_{nom}"] = mappings
-        ecrire_disposition(
-            sortie_dir / f"baseline_{nom}.json",
+        ecrire_disposition_generation(
+            dossier,
+            f"baseline_{nom}",
             nom=nom,
             description="Baseline adaptée à la géométrie du clavier",
             statut="baseline",
             date=args.date,
             mappings=mappings,
             ctx=ctx,
+            geometry=args.geometry,
         )
 
     # 1. Optimisation libre (poids de régularité nul : borne supérieure technique).
@@ -1927,8 +2379,9 @@ def _commande_poc(args: argparse.Namespace) -> int:
     )
     mappings_libre = {"G": gauche_libre, "D": droite_libre}
     dispositions["poc_libre"] = mappings_libre
-    ecrire_disposition(
-        sortie_dir / "poc_libre.json",
+    ecrire_disposition_generation(
+        dossier,
+        "poc_libre",
         nom="poc_libre",
         description=(
             "Premier jet libre (mains indépendantes, sans terme de régularité), "
@@ -1940,6 +2393,7 @@ def _commande_poc(args: argparse.Namespace) -> int:
         date=args.date,
         mappings=mappings_libre,
         ctx=ctx,
+        geometry=args.geometry,
     )
 
     # 2. Optimisation avec terme de régularité explicite (disposition proposée).
@@ -1961,8 +2415,9 @@ def _commande_poc(args: argparse.Namespace) -> int:
     )
     mappings_regulier = {"G": gauche_reg, "D": droite_reg}
     dispositions["poc_regulier"] = mappings_regulier
-    ecrire_disposition(
-        sortie_dir / "poc_regulier.json",
+    ecrire_disposition_generation(
+        dossier,
+        "poc_regulier",
         nom="poc_regulier",
         description=(
             "Premier jet régulier (mains indépendantes), compromis ergonomie + "
@@ -1974,6 +2429,7 @@ def _commande_poc(args: argparse.Namespace) -> int:
         date=args.date,
         mappings=mappings_regulier,
         ctx=ctx,
+        geometry=args.geometry,
     )
 
     # 3. Variante solidaire : même doigté relatif sur les deux mains.
@@ -1982,8 +2438,9 @@ def _commande_poc(args: argparse.Namespace) -> int:
         poids_regularite=args.poids_regularite, verbose=not args.silencieux
     )
     dispositions["poc_solidaire"] = mappings_solidaire
-    ecrire_disposition(
-        sortie_dir / "poc_solidaire.json",
+    ecrire_disposition_generation(
+        dossier,
+        "poc_solidaire",
         nom="poc_solidaire",
         description=(
             "Premier jet solidaire (même doigté relatif transposé), compromis ergonomie + "
@@ -1995,6 +2452,7 @@ def _commande_poc(args: argparse.Namespace) -> int:
         date=args.date,
         mappings=mappings_solidaire,
         ctx=ctx,
+        geometry=args.geometry,
     )
 
     resultats: dict[str, Any] = {
@@ -2006,6 +2464,7 @@ def _commande_poc(args: argparse.Namespace) -> int:
             "poids_regularite": args.poids_regularite,
             "repetition_penalite": ctx.repetition_penalite,
             "colonnes_accessibles": args.colonnes_accessibles,
+            "inversion_armure": ctx.inversion_armure,
             "pieces_analysees": len(pieces),
             "pieces_entrainement": len(pieces_train),
         },
@@ -2026,23 +2485,9 @@ def _commande_poc(args: argparse.Namespace) -> int:
         nom: resume_mapping_lisible(mappings, ctx)
         for nom, mappings in dispositions.items()
     }
-    _sortie_json(sortie_dir / f"resultats_poc_{args.date}.json", resultats)
-    print(f"écrit {sortie_dir / f'resultats_poc_{args.date}.json'}")
-
-    # Pages HTML interactives avec le schéma clavier existant.
-    if args.sortie_schemas:
-        schemas_dir = Path(args.sortie_schemas)
-        schemas_dir.mkdir(parents=True, exist_ok=True)
-        for nom in dispositions:
-            chemin_json = sortie_dir / f"{nom}.json"
-            sortie_html = schemas_dir / f"{nom}.html"
-            ecrire_schema_html(
-                args.geometry,
-                chemin_json,
-                sortie_html,
-                titre=f"ErgoCore — {nom}",
-            )
-            print(f"écrit {sortie_html}")
+    chemin_resultats = dossier_resultats / f"resultats_poc_{args.date}.json"
+    _sortie_json(chemin_resultats, resultats)
+    print(f"écrit {chemin_resultats}")
     return 0
 
 
@@ -2052,16 +2497,25 @@ def _commande_baseline_utilisateur(args: argparse.Namespace) -> int:
     keymap = lire_keymap_utilisateur(args.keymap)
     mappings, diagnostic = adapter_keymap_utilisateur(keymap, ctx, colonnes)
     description = description_keymap_utilisateur(mappings, ctx, diagnostic)
-    ecrire_disposition(
-        args.sortie,
+    nom_fichier = f"baseline_{args.nom}"
+    dossier = (
+        Path(args.sortie_dir)
+        if args.sortie_dir
+        else dossier_generation(args.date, nom_fichier)
+    )
+    chemin, dossier_resultats = ecrire_disposition_generation(
+        dossier,
+        nom_fichier,
         nom=args.nom,
         description=description,
         statut="baseline",
         date=args.date,
         mappings=mappings,
         ctx=ctx,
+        geometry=args.geometry,
+        titre=args.titre or f"ErgoCore — {args.nom}",
     )
-    print(f"écrit {args.sortie}")
+    print(f"écrit {chemin}")
     diagnostic["mapping_lisible"] = resume_mapping_lisible(mappings, ctx)
     diagnostic["parametres"] = {
         "keymap": str(args.keymap),
@@ -2069,6 +2523,9 @@ def _commande_baseline_utilisateur(args: argparse.Namespace) -> int:
         "ergonomie": args.ergonomie,
         "colonnes_accessibles": args.colonnes_accessibles,
     }
+    chemin_adaptation = dossier_resultats / f"adaptation_{nom_fichier}_{args.date}.json"
+    _sortie_json(chemin_adaptation, diagnostic)
+    print(f"écrit {chemin_adaptation}")
     if args.sortie_evaluation:
         pieces, stats = charger_corpus(args.corpus, args.catalogue, ctx)
         resultat = _evaluer_et_resumer(pieces, mappings, ctx)
@@ -2079,20 +2536,55 @@ def _commande_baseline_utilisateur(args: argparse.Namespace) -> int:
             "tempo_bpm": args.tempo_bpm,
             "repetition_penalite": ctx.repetition_penalite,
             "colonnes_accessibles": args.colonnes_accessibles,
+            "inversion_armure": ctx.inversion_armure,
             "pieces": len(pieces),
             "date": args.date,
         }
         resultat["adaptation_keymap_utilisateur"] = diagnostic
         _sortie_json(args.sortie_evaluation, resultat)
         print(f"écrit {args.sortie_evaluation}")
-    if args.sortie_schema:
-        ecrire_schema_html(
-            args.geometry,
-            args.sortie,
-            args.sortie_schema,
-            titre=args.titre or f"ErgoCore — {args.nom}",
-        )
-        print(f"écrit {args.sortie_schema}")
+    return 0
+
+
+def _contexte_pour_export_keymap(args: argparse.Namespace) -> ContexteMain:
+    """Contexte minimal pour lire une disposition ; aucun coût n'est calculé."""
+    modele = charger_yaml(args.geometry)
+    ergonomie = charger_yaml(args.ergonomie)
+    enchainements = ergonomie.get("enchainements")
+    if isinstance(enchainements, dict) and enchainements.get("meme_touche_repetee") is None:
+        # La valeur n'est pas utilisée par l'export ; on évite seulement que le
+        # constructeur refuse le null de config/ergonomie.yaml.
+        enchainements = dict(enchainements)
+        enchainements["meme_touche_repetee"] = 0.0
+        ergonomie = dict(ergonomie)
+        ergonomie["enchainements"] = enchainements
+    return ContexteMain(
+        modele,
+        ergonomie,
+        lire_colonnes_accessibles(args.colonnes_accessibles),
+        repetition_penalite=0.0,
+        tempo_bpm=60.0,
+    )
+
+
+def _commande_keymap_firmware(args: argparse.Namespace) -> int:
+    ctx = _contexte_pour_export_keymap(args)
+    mappings = charger_mapping_disposition(args.disposition, ctx)
+    bloc, diagnostic = generer_bloc_keymap_firmware(mappings, ctx)
+    diagnostic["disposition"] = str(args.disposition)
+    diagnostic["geometry"] = args.geometry
+    diagnostic["colonnes_accessibles"] = args.colonnes_accessibles
+    if args.sortie:
+        sortie = Path(args.sortie)
+        sortie.parent.mkdir(parents=True, exist_ok=True)
+        sortie.write_text(bloc, encoding="utf-8")
+        diagnostic["fichier_keymap"] = str(sortie)
+        print(f"écrit {sortie}")
+    else:
+        sys.stdout.write(bloc)
+    if args.sortie_diagnostic:
+        _sortie_json(args.sortie_diagnostic, diagnostic)
+        print(f"écrit {args.sortie_diagnostic}")
     return 0
 
 
@@ -2101,19 +2593,35 @@ def _commande_sensibilite(args: argparse.Namespace) -> int:
     ergonomie = charger_yaml(args.ergonomie)
     colonnes = lire_colonnes_accessibles(args.colonnes_accessibles)
     ctx_reference = ContexteMain(
-        modele, ergonomie, colonnes, args.repetition_penalite, args.tempo_bpm
+        modele,
+        ergonomie,
+        colonnes,
+        args.repetition_penalite,
+        args.tempo_bpm,
+        inversion_armure=args.inversion_armure,
     )
     # Le chargement ne dépend ni du tempo ni de la pénalité de répétition ; on le
     # fait une seule fois, puis on change de contexte pour chaque scénario.
     pieces, stats = charger_corpus(args.corpus, args.catalogue, ctx_reference)
-    dossier = Path(args.sortie_dir)
+    if args.sortie_dir:
+        dossier = Path(args.sortie_dir)
+        dossier_resultats = dossier / "resultats"
+        dossier_resultats.mkdir(parents=True, exist_ok=True)
+    else:
+        dossier = Path(args.racine_reports) / "etudes" / f"{args.date}_sensibilite"
+        dossier_resultats = dossier
+        dossier_resultats.mkdir(parents=True, exist_ok=True)
+    toutes = lister_dispositions(args.racine_reports)
     chemins = {
-        chemin.stem: chemin
-        for chemin in sorted(dossier.glob("*.json"))
-        if chemin.stem.startswith("baseline_") or chemin.stem.startswith("poc_")
+        nom: chemin
+        for nom, chemin in toutes.items()
+        if nom.startswith("baseline_") or nom.startswith("poc_")
     }
     if not chemins:
-        raise ValueError(f"aucune disposition baseline_*/poc_* trouvée dans {dossier}")
+        raise ValueError(
+            f"aucune disposition baseline_*/poc_* trouvée sous "
+            f"{Path(args.racine_reports)}/*/disposition/"
+        )
     mappings = {
         nom: charger_mapping_disposition(chemin, ctx_reference)
         for nom, chemin in chemins.items()
@@ -2146,7 +2654,12 @@ def _commande_sensibilite(args: argparse.Namespace) -> int:
     # Scénario de référence et sensibilité à la répétition (au tempo de référence).
     for rep in repetitions:
         ctx = ContexteMain(
-            modele, ergonomie, colonnes, rep, args.tempo_bpm
+            modele,
+            ergonomie,
+            colonnes,
+            rep,
+            args.tempo_bpm,
+            inversion_armure=args.inversion_armure,
         )
         enregistrer(f"tempo_{args.tempo_bpm:g}_repetition_{rep:g}", ctx)
     # Sensibilité au tempo (avec la pénalité de répétition de référence).
@@ -2154,7 +2667,14 @@ def _commande_sensibilite(args: argparse.Namespace) -> int:
         if abs(tempo - args.tempo_bpm) < 1e-9:
             continue
         rep = args.repetition_penalite if args.repetition_penalite is not None else repetitions[0]
-        ctx = ContexteMain(modele, ergonomie, colonnes, rep, tempo)
+        ctx = ContexteMain(
+            modele,
+            ergonomie,
+            colonnes,
+            rep,
+            tempo,
+            inversion_armure=args.inversion_armure,
+        )
         enregistrer(f"tempo_{tempo:g}_repetition_{rep:g}", ctx)
 
     resultat = {
@@ -2163,6 +2683,7 @@ def _commande_sensibilite(args: argparse.Namespace) -> int:
             "geometry": args.geometry,
             "ergonomie": args.ergonomie,
             "colonnes_accessibles": args.colonnes_accessibles,
+            "inversion_armure": args.inversion_armure,
             "tempo_reference": args.tempo_bpm,
             "repetition_reference": args.repetition_penalite,
             "tempos": tempos,
@@ -2173,7 +2694,7 @@ def _commande_sensibilite(args: argparse.Namespace) -> int:
         "regularites": regularites,
         "scenarios": scenarios,
     }
-    sortie = args.sortie_json or str(dossier / f"sensibilite_{args.date}.json")
+    sortie = args.sortie_json or str(dossier_resultats / f"sensibilite_{args.date}.json")
     _sortie_json(sortie, resultat)
     print(f"écrit {sortie}")
     return 0
@@ -2193,6 +2714,8 @@ def main(argv: list[str] | None = None) -> int:
         return _commande_sensibilite(args)
     if args.commande == "baseline-utilisateur":
         return _commande_baseline_utilisateur(args)
+    if args.commande == "keymap-firmware":
+        return _commande_keymap_firmware(args)
     return 2
 
 

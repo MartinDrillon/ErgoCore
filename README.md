@@ -18,8 +18,9 @@ ErgoCore cherche une disposition de notes ergonomique, logique et facile à appr
 | `config/` | claviers, règles d'ergonomie, dispositions |
 | `corpus/` | catalogue, originaux et données converties |
 | `src/`, `tests/` | scripts et vérifications |
-| `reports/` | résultats |
+| `reports/` | résultats, organisés par génération de disposition (voir `docs/organisation-reports.md`) |
 | `docs/adr/` | décisions importantes et leurs raisons |
+| `docs/references-externes.md` | dépôts externes (firmware) et commits de référence |
 
 Certains dossiers n'apparaissent qu'au fil des étapes.
 

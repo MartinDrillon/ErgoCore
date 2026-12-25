@@ -1,0 +1,13 @@
+disposition,part_demi_tons_voisins,part_tons_voisins,distance_moyenne_demi_ton_pas,distance_moyenne_ton_pas,part_vecteur_dominant_ton
+baseline_wicki_hayden_adapte,0.03333,0.75862,3.31928,1.64617,0.65517
+baseline_janko_adapte,0.93333,0.68966,1.52107,1.9334,0.68966
+baseline_utilisateur,0.48333,0.36207,2.04397,2.62087,0.2069
+poc_regulier,0.71667,0.34483,1.55207,2.38603,0.10345
+candidat_armure,0.58333,0.27586,1.86505,2.57063,0.12069
+pareto_lam2.0,0.68333,0.25862,1.585,2.48131,0.12069
+poc_libre,0.26667,0.25862,2.77767,2.77274,0.05172
+pareto_lam0.5,0.48333,0.17241,1.96591,2.7892,0.08621
+duo,0.4,0.17241,2.17926,3.00777,0.08621
+poc_solidaire,0.56667,0.13793,1.83603,2.86074,0.10345
+pareto_lam0.25,0.31667,0.12069,2.35628,3.35627,0.06897
+baseline_standard_lineaire,0.86667,0.0,1.51626,2.52425,0.58621

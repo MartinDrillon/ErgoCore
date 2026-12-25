@@ -37,7 +37,7 @@ deplacement:
 
 # --- Enchaînements --------------------------------------------------------------
 enchainements:
-  meme_doigt_touches_differentes: 5 # pénalité ajoutée au déplacement
+  meme_doigt_touches_differentes: 6 # pénalité ajoutée au déplacement
   meme_touche_repetee: null
   seuil_rapide_s: 0.3                 # en dessous, l'enchaînement est jugé rapide
   multiplicateur_rapide: 2

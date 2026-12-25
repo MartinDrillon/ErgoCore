@@ -1,0 +1,59 @@
+{
+  "fichiers_analyses": 380,
+  "fichiers_ecartes_rythme_non_mesure": 1,
+  "fichiers_ecartes_a_trancher": 4,
+  "fichiers_hors_catalogue": 0,
+  "notes_lues": 320013,
+  "notes_deplacees": 72146,
+  "notes_hors_etendue_logique": 676,
+  "erreurs_orthographe_ou_midi": 0,
+  "fichiers_avec_changement_armure": [
+    {
+      "piece_id": "couperin_les_tambourins",
+      "armures": [
+        -2,
+        1
+      ],
+      "changements": 1
+    },
+    {
+      "piece_id": "handel_aylesford_02_entree",
+      "armures": [
+        -2,
+        0
+      ],
+      "changements": 1
+    },
+    {
+      "piece_id": "royer_la_remouleuse",
+      "armures": [
+        -2,
+        0
+      ],
+      "changements": 1
+    },
+    {
+      "piece_id": "royer_tambourin",
+      "armures": [
+        -1,
+        0
+      ],
+      "changements": 1
+    }
+  ],
+  "armures_observees": [
+    -6,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}
