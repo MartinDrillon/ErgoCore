@@ -32,6 +32,8 @@ from geometrie import charger_yaml
 
 MIDI_MIN = 36
 MIDI_MAX = 84
+MIDI_PLAUSIBLE_MIN = 0
+MIDI_PLAUSIBLE_MAX = 127
 
 # Noms français en notation scientifique LilyCore : do4 = MIDI 60.
 NOTES_FR = ["do", "do#", "ré", "ré#", "mi", "fa", "fa#", "sol", "sol#", "la", "la#", "si"]
@@ -76,8 +78,10 @@ _RE_NOTE_FR = re.compile(
 
 def nom_lilycore(midi: int) -> str:
     """Nom français scientifique d'une note MIDI (60 -> ``do4``)."""
-    if not isinstance(midi, int) or not MIDI_MIN <= midi <= MIDI_MAX:
-        raise ValueError(f"note MIDI hors de la plage {MIDI_MIN}..{MIDI_MAX} : {midi!r}")
+    if not isinstance(midi, int) or not MIDI_PLAUSIBLE_MIN <= midi <= MIDI_PLAUSIBLE_MAX:
+        raise ValueError(
+            f"note MIDI hors de la plage {MIDI_PLAUSIBLE_MIN}..{MIDI_PLAUSIBLE_MAX} : {midi!r}"
+        )
     return f"{NOTES_FR[midi % 12]}{midi // 12 - 1}"
 
 
@@ -174,19 +178,11 @@ def _valeur_regle(symbole: str) -> str:
     return symbole
 
 
-def generer_regles_lilycore(
+def _symboles_par_main(
     midi_par_position: dict[int | str, int],
     cles_pont: list[dict[str, Any]],
-    modele_regles: str | Path | None = None,
-    *,
-    source_geometrie: str = "",
-) -> tuple[str, dict[str, Any]]:
-    """Construit le contenu d'un ``regles.txt`` LilyCore et son diagnostic.
-
-    ``midi_par_position`` provient de l'export keymap firmware (positions
-    d'origine ou chaînes issues d'un JSON relu). Les notes sans touche jouable
-    du clavier bureautique sont omises pour laisser le repli LilyCore agir.
-    """
+) -> tuple[dict[str, dict[int, str]], list[int]]:
+    """Regroupe les symboles jouables par main et note MIDI."""
     midi_normalise = {int(position): int(midi) for position, midi in midi_par_position.items()}
     symboles = symboles_des_touches(cles_pont)
     main_par_position = {
@@ -202,10 +198,10 @@ def generer_regles_lilycore(
             positions_hors_keymap.append(position)
             continue
         midi = midi_normalise[position]
-        if not MIDI_MIN <= midi <= MIDI_MAX:
+        if not MIDI_PLAUSIBLE_MIN <= midi <= MIDI_PLAUSIBLE_MAX:
             raise ValueError(
-                f"note MIDI {midi} hors de la plage LilyCore {MIDI_MIN}..{MIDI_MAX} "
-                f"à la position {position}"
+                f"note MIDI {midi} hors de la plage "
+                f"{MIDI_PLAUSIBLE_MIN}..{MIDI_PLAUSIBLE_MAX} à la position {position}"
             )
         main = main_par_position[position]
         deja = symboles_par_main[main].get(midi)
@@ -215,27 +211,36 @@ def generer_regles_lilycore(
                 f"({deja!r}, {symbole!r}) pour la note {nom_lilycore(midi)}"
             )
         symboles_par_main[main][midi] = symbole
+    return symboles_par_main, positions_hors_keymap
 
-    lignes_fixes = (
-        lignes_fixes_modele(modele_regles)
-        if modele_regles is not None
-        else list(LIGNES_FIXES_DEFAUT)
+
+def generer_section_notes_lilycore(
+    midi_par_position: dict[int | str, int],
+    cles_pont: list[dict[str, Any]],
+    *,
+    source_geometrie: str = "",
+    midi_min: int = MIDI_MIN,
+    midi_max: int = MIDI_MAX,
+) -> tuple[str, dict[str, Any]]:
+    """Construit uniquement la section des règles de notes (sans lignes fixes).
+
+    Cette section est destinée à être insérée entre les balises
+    ``# ERGOCORE_REGLES_BEGIN`` et ``# ERGOCORE_REGLES_END`` d'un
+    ``regles.txt`` existant, afin de conserver ses commentaires et paramètres.
+    ``midi_min``/``midi_max`` bornent la liste chromatique parcourue (par défaut
+    la plage standard 36..84 ; les dispositions étendues peuvent dépasser).
+    """
+    if midi_min > midi_max:
+        raise ValueError(f"plage MIDI invalide : {midi_min}..{midi_max}")
+    symboles_par_main, positions_hors_keymap = _symboles_par_main(
+        midi_par_position, cles_pont
     )
-
     lignes: list[str] = [
-        "# Fichier regles.txt pour LilyCore — généré par ErgoCore.",
-        "# Convention d'octave : do4 = MIDI 60 (même convention que le keymap firmware).",
-        "# Les notes sans touche atteignable depuis le clavier bureautique sont absentes :",
-        "# LilyCore utilise son symbole de repli.",
+        "# Notes (règle générique ; main gauche par défaut si la note est sur les deux mains)."
     ]
-    lignes.append("")
-    lignes.extend(lignes_fixes)
-    lignes.append("")
-    lignes.append("# Notes (règle générique ; main gauche par défaut si la note est sur les deux mains).")
-
     notes_ecrites = 0
     regles_clef: list[str] = []
-    for midi in range(MIDI_MIN, MIDI_MAX + 1):
+    for midi in range(midi_min, midi_max + 1):
         gauche = symboles_par_main["left"].get(midi)
         droite = symboles_par_main["right"].get(midi)
         if gauche is None and droite is None:
@@ -256,13 +261,55 @@ def generer_regles_lilycore(
         lignes.append("# Règles par clef : ClefFa = main gauche, ClefSol = main droite.")
         lignes.extend(regles_clef)
 
-    notes_sans_symbole = (MIDI_MAX - MIDI_MIN + 1) - notes_ecrites
+    notes_sans_symbole = (midi_max - midi_min + 1) - notes_ecrites
     diagnostic = {
         "notes_ecrites": notes_ecrites,
         "regles_clef": len(regles_clef) // 2,
         "notes_sans_symbole": notes_sans_symbole,
+        "midi_min": midi_min,
+        "midi_max": midi_max,
         "positions_pont_hors_keymap": positions_hors_keymap,
-        "modele_regles": str(modele_regles) if modele_regles is not None else None,
         "source_geometrie": source_geometrie or None,
     }
     return "\n".join(lignes) + "\n", diagnostic
+
+
+def generer_regles_lilycore(
+    midi_par_position: dict[int | str, int],
+    cles_pont: list[dict[str, Any]],
+    modele_regles: str | Path | None = None,
+    *,
+    source_geometrie: str = "",
+    midi_min: int = MIDI_MIN,
+    midi_max: int = MIDI_MAX,
+) -> tuple[str, dict[str, Any]]:
+    """Construit le contenu complet d'un ``regles.txt`` LilyCore et son diagnostic.
+
+    ``midi_par_position`` provient de l'export keymap firmware (positions
+    d'origine ou chaînes issues d'un JSON relu). Les notes sans touche jouable
+    du clavier bureautique sont omises pour laisser le repli LilyCore agir.
+    """
+    lignes_fixes = (
+        lignes_fixes_modele(modele_regles)
+        if modele_regles is not None
+        else list(LIGNES_FIXES_DEFAUT)
+    )
+    section, diagnostic = generer_section_notes_lilycore(
+        midi_par_position,
+        cles_pont,
+        source_geometrie=source_geometrie,
+        midi_min=midi_min,
+        midi_max=midi_max,
+    )
+
+    lignes: list[str] = [
+        "# Fichier regles.txt pour LilyCore — généré par ErgoCore.",
+        "# Convention d'octave : do4 = MIDI 60 (même convention que le keymap firmware).",
+        "# Les notes sans touche atteignable depuis le clavier bureautique sont absentes :",
+        "# LilyCore utilise son symbole de repli.",
+        "",
+        *lignes_fixes,
+        "",
+    ]
+    diagnostic["modele_regles"] = str(modele_regles) if modele_regles is not None else None
+    return "\n".join(lignes) + "\n" + section, diagnostic

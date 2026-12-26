@@ -77,8 +77,24 @@ class ReglesLilycoreTests(unittest.TestCase):
         self.assertEqual(regles.nom_lilycore(61), "do#4")
         self.assertEqual(regles.nom_lilycore(63), "ré#4")
         self.assertEqual(regles.nom_lilycore(84), "do6")
+        self.assertEqual(regles.nom_lilycore(32), "sol#1")
+        self.assertEqual(regles.nom_lilycore(85), "do#6")
         with self.assertRaisesRegex(ValueError, "plage"):
-            regles.nom_lilycore(35)
+            regles.nom_lilycore(-1)
+
+    def test_plage_etendue_45_octaves(self):
+        cles_pont = [
+            {"clavicore_pos": 25, "bepo_label": "TAB", "role": "play", "hand": "left"},
+            {"clavicore_pos": 70, "bepo_label": "RShift", "role": "play", "hand": "right"},
+        ]
+        texte, diagnostic = regles.generer_section_notes_lilycore(
+            {25: 32, 70: 85}, cles_pont, midi_min=32, midi_max=85
+        )
+        self.assertIn("sol#1    = ↹", texte)
+        self.assertIn("do#6     = ⥓", texte)
+        self.assertEqual(diagnostic["notes_ecrites"], 2)
+        self.assertEqual(diagnostic["midi_min"], 32)
+        self.assertEqual(diagnostic["midi_max"], 85)
 
     def test_symboles_speciaux_et_double_w(self):
         cles = [

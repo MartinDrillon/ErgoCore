@@ -66,6 +66,7 @@ Les études transverses sont dans `etudes/`, les outils et schémas génériques
 - [`outils/_modele.json`](outils/_modele.json) : modèle vide de disposition.
 - [`outils/export-keymap-firmware-2026-12-25.md`](outils/export-keymap-firmware-2026-12-25.md) : documentation de l'export vers le keymap firmware (dépôt externe et commits dans `docs/references-externes.md`).
 - [`outils/export-regles-lilycore-2026-12-25.md`](outils/export-regles-lilycore-2026-12-25.md) : documentation de l'export des dispositions vers `regles.txt` LilyCore (pont `bridge-` et projet `lilycore`).
+- [`outils/publication-disposition-2026-12-26.md`](outils/publication-disposition-2026-12-26.md) : script de publication d'une disposition vers Clavicore (keymap + build) et LilyCore (règles + régénération), puis commit/push des trois dépôts.
 
 ## Archives
 
@@ -100,3 +101,4 @@ Les rapports historiques qui vivaient à la racine de `reports/` ont été dépl
 - `python3 src/dispositions.py keymap-firmware --disposition <json> [--sortie <txt>]` conserve son comportement : la disposition JSON génère automatiquement son keymap voisin lors de l'écriture, et la commande reste disponible pour un export manuel ou un diagnostic.
 - `python3 src/dispositions.py regles-lilycore --disposition <json> --bridge-geometry <yaml> [--modele-regles <regles.txt>] [--sortie <txt>]` génère le fichier `regles.txt` LilyCore ; les commandes qui écrivent une disposition acceptent aussi `--bridge-geometry` et `--modele-regles` pour écrire `.regles.txt` à côté du `.keymap.txt`.
 - `python3 src/schema_clavier.py config/geometry/_modele.yaml` écrit par défaut `reports/outils/schema-clavier.html` ; avec `--disposition <json>`, il écrit le schéma à côté du JSON dans `disposition/`.
+- `python3 src/publier_disposition.py` choisit une disposition dans `reports/*/disposition/*.json`, écrit le keymap Clavicore et les règles LilyCore entre balises, compile le firmware Clavier, régénère le dossier LilyPond configuré, puis commit et pousse les trois dépôts après une confirmation globale (configuration : `config/publication.yaml`).

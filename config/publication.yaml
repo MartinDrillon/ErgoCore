@@ -1,0 +1,40 @@
+# Configuration de la publication d'une disposition ErgoCore.
+# Le script src/publier_disposition.py lit ce fichier : chemins des dépôts,
+# balises des zones à remplacer, commande de build et régénération LilyPond.
+#
+# Les chemins sont spécifiques à la machine ; les adapter si un dépôt bouge.
+
+ergocore:
+  racine: /home/martin/ErgoCore
+  geometry: config/geometry/_modele.yaml
+  ergonomie: config/ergonomie.yaml
+  colonnes_accessibles: "2-7"
+
+bridge:
+  # Table config/geometry.yaml du pont (lecture seule, jamais modifiée ni poussée).
+  geometrie: /home/martin/MetaClavicore/bridge/config/geometry.yaml
+
+clavicore:
+  racine: /home/martin/MetaClavicore/clavicore
+  keymap: firmware/clavier/src/keymap.c
+  balise_debut: "// ERGOCORE_KEYMAP_BEGIN"
+  balise_fin: "// ERGOCORE_KEYMAP_END"
+  commande_build: ["cmake", "--build", "build/clavier"]
+  artefact_build: build/clavier/clavier.uf2
+
+lilycore:
+  racine: /home/martin/MetaClavicore/lilypond
+  regles: regles.txt
+  script_generation: generer_paroles.py
+  dossier_partitions: docs/exemple
+  recursif: false
+  compiler_pdf: true
+  balise_debut: "# ERGOCORE_REGLES_BEGIN"
+  balise_fin: "# ERGOCORE_REGLES_END"
+
+git:
+  message: "publication disposition {nom} ({date})"
+  pousser: true
+  # Fichiers à ne jamais stager dans LilyCore (ex. PDF générés).
+  exclusions_lilycore:
+    - "*.pdf"
