@@ -1,0 +1,3903 @@
+{
+  "meta": {
+    "graine_partage": 20261225,
+    "graine_optim": 20261226,
+    "priorite": 20.0,
+    "tempo": 60.0,
+    "repetition": 0.0,
+    "commandes": [
+      "c8_l-1",
+      "c8_l2"
+    ]
+  },
+  "resultats": [
+    {
+      "nom": "45_intermediaires_sans_armure",
+      "inversion_armure": false,
+      "S_G": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "S_D": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "doublons": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "mappings": {
+        "G": [
+          24,
+          27,
+          7,
+          3,
+          32,
+          28,
+          29,
+          15,
+          19,
+          35,
+          25,
+          4,
+          30,
+          26,
+          18,
+          31,
+          20,
+          14,
+          0,
+          21,
+          8,
+          9,
+          10,
+          5,
+          17,
+          34,
+          36,
+          16,
+          12,
+          33,
+          23,
+          13,
+          2,
+          22,
+          11,
+          1,
+          6,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "D": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          7,
+          27,
+          29,
+          3,
+          24,
+          1,
+          0,
+          19,
+          2,
+          18,
+          20,
+          15,
+          25,
+          28,
+          30,
+          26,
+          36,
+          10,
+          31,
+          9,
+          11,
+          17,
+          12,
+          14,
+          13,
+          8,
+          21,
+          34,
+          33,
+          22,
+          6,
+          16,
+          35,
+          5,
+          32,
+          23,
+          4
+        ]
+      },
+      "train": {
+        "avec_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0,
+            "conflits_accord": 0.002765631549903342,
+            "conflits_tenue": 0.0071992914442786824,
+            "conflits_total": 0.009964922994182024,
+            "conflits_pour_1000_notes": 9.964922994182023,
+            "conflits_accord_pour_1000_notes": 2.7656315499033424,
+            "conflits_tenue_pour_1000_notes": 7.199291444278683,
+            "cout_ergo_par_note": 10.863887140933361,
+            "cout_effort_par_note": 4.099364742145426,
+            "cout_distance_par_note": 1.3875547239890318,
+            "cout_enchainement_par_note": 4.842869342508739,
+            "cout_paires_doigts_par_note": 0.5340983322901642,
+            "paires_un_doigt_pour_1000_notes": 8.931804038140827,
+            "changements_main_pour_1000_notes": 12.265903129412948,
+            "score_combine_par_note": 10.96353637087518
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 9.964922994182022,
+            "conflits_accord_pour_1000_notes": 2.7656315499033424,
+            "conflits_tenue_pour_1000_notes": 7.199291444278681,
+            "cout_ergo_par_note": 10.863887140933363,
+            "cout_effort_par_note": 4.0993647421454265,
+            "cout_distance_par_note": 1.3875547239890322,
+            "cout_enchainement_par_note": 4.842869342508741,
+            "cout_paires_doigts_par_note": 0.5340983322901642,
+            "score_combine_par_note": 10.963536370875184
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 14.74192247664184,
+              "conflits_accord_pour_1000_notes": 3.38302610584125,
+              "conflits_tenue_pour_1000_notes": 11.35889637080059,
+              "cout_ergo_par_note": 11.461108168604271,
+              "cout_effort_par_note": 4.28978465428908,
+              "cout_distance_par_note": 1.586301420577417,
+              "cout_enchainement_par_note": 5.117306285306048,
+              "cout_paires_doigts_par_note": 0.4677158084317265,
+              "score_combine_par_note": 11.60852739337069,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 199
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 5.404932509036473,
+              "conflits_accord_pour_1000_notes": 0.4949269982677555,
+              "conflits_tenue_pour_1000_notes": 4.910005510768717,
+              "cout_ergo_par_note": 10.153637076971,
+              "cout_effort_par_note": 3.681123833402905,
+              "cout_distance_par_note": 1.1701436240409535,
+              "cout_enchainement_par_note": 4.706982743783443,
+              "cout_paires_doigts_par_note": 0.5953868757436975,
+              "score_combine_par_note": 10.207686402061363,
+              "compositeurs": [
+                "John Bull",
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 5
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 6.449398173301222,
+              "conflits_accord_pour_1000_notes": 1.4947683109118088,
+              "conflits_tenue_pour_1000_notes": 4.954629862389413,
+              "cout_ergo_par_note": 11.533433269570674,
+              "cout_effort_par_note": 4.6651611077409205,
+              "cout_distance_par_note": 1.7593959951401108,
+              "cout_enchainement_par_note": 4.609070783901913,
+              "cout_paires_doigts_par_note": 0.49980538278772935,
+              "score_combine_par_note": 11.597927251303686,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 5
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 12.900296466625521,
+              "conflits_accord_pour_1000_notes": 4.599147039982908,
+              "conflits_tenue_pour_1000_notes": 8.301149426642615,
+              "cout_ergo_par_note": 10.805226726292835,
+              "cout_effort_par_note": 4.387358558216333,
+              "cout_distance_par_note": 1.4822873831033105,
+              "cout_enchainement_par_note": 4.354022476177594,
+              "cout_paires_doigts_par_note": 0.5815583087955992,
+              "score_combine_par_note": 10.934229690959091,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 24
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 9.109311740890687,
+              "conflits_accord_pour_1000_notes": 1.0121457489878543,
+              "conflits_tenue_pour_1000_notes": 8.097165991902834,
+              "cout_ergo_par_note": 11.06164819806727,
+              "cout_effort_par_note": 3.900255446308071,
+              "cout_distance_par_note": 1.185684249734908,
+              "cout_enchainement_par_note": 5.441295546558704,
+              "cout_paires_doigts_par_note": 0.5344129554655871,
+              "score_combine_par_note": 11.152741315476177,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 6.72290552636579,
+              "conflits_accord_pour_1000_notes": 2.115199786322565,
+              "conflits_tenue_pour_1000_notes": 4.607705740043225,
+              "cout_ergo_par_note": 10.885187934835463,
+              "cout_effort_par_note": 4.18990365680729,
+              "cout_distance_par_note": 1.4602571606910912,
+              "cout_enchainement_par_note": 4.729654703912961,
+              "cout_paires_doigts_par_note": 0.5053724134241212,
+              "score_combine_par_note": 10.952416990099122,
+              "compositeurs": [
+                "Ascanio Mayone",
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger",
+                "Pietro Domenico Paradisi"
+              ],
+              "pieces": 15
+            },
+            "neerlandais": {
+              "conflits_pour_1000_notes": 14.425694066412627,
+              "conflits_accord_pour_1000_notes": 6.260206859009254,
+              "conflits_tenue_pour_1000_notes": 8.165487207403373,
+              "cout_ergo_par_note": 10.14696861219203,
+              "cout_effort_par_note": 3.5819659382533846,
+              "cout_distance_par_note": 1.0688132346354353,
+              "cout_enchainement_par_note": 4.941752857920522,
+              "cout_paires_doigts_par_note": 0.5544365813826891,
+              "score_combine_par_note": 10.291225552856156,
+              "compositeurs": [
+                "Jan Pieterszoon Sweelinck"
+              ],
+              "pieces": 1
+            }
+          }
+        },
+        "sans_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0,
+            "conflits_accord": 0.005589666055625031,
+            "conflits_tenue": 0.016458249658150154,
+            "conflits_total": 0.022047915713775186,
+            "conflits_pour_1000_notes": 22.047915713775186,
+            "conflits_accord_pour_1000_notes": 5.589666055625031,
+            "conflits_tenue_pour_1000_notes": 16.458249658150155,
+            "cout_ergo_par_note": 10.886347115864915,
+            "cout_effort_par_note": 4.075851485183164,
+            "cout_distance_par_note": 1.3794866623090567,
+            "cout_enchainement_par_note": 4.907246346460255,
+            "cout_paires_doigts_par_note": 0.5237626219124395,
+            "paires_un_doigt_pour_1000_notes": 8.601269742325336,
+            "changements_main_pour_1000_notes": 0.0,
+            "score_combine_par_note": 11.106826273002667
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 22.0479157137752,
+            "conflits_accord_pour_1000_notes": 5.589666055625032,
+            "conflits_tenue_pour_1000_notes": 16.458249658150162,
+            "cout_ergo_par_note": 10.886347115864918,
+            "cout_effort_par_note": 4.075851485183164,
+            "cout_distance_par_note": 1.3794866623090571,
+            "cout_enchainement_par_note": 4.907246346460257,
+            "cout_paires_doigts_par_note": 0.5237626219124397,
+            "score_combine_par_note": 11.10682627300267
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 36.055398844098036,
+              "conflits_accord_pour_1000_notes": 8.609168423561755,
+              "conflits_tenue_pour_1000_notes": 27.446230420536278,
+              "cout_ergo_par_note": 11.640865530006167,
+              "cout_effort_par_note": 4.318264291255927,
+              "cout_distance_par_note": 1.6096830662920303,
+              "cout_enchainement_par_note": 5.2517752714841865,
+              "cout_paires_doigts_par_note": 0.46114290097402266,
+              "score_combine_par_note": 12.001419518447147,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 199
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 9.036618933797522,
+              "conflits_accord_pour_1000_notes": 0.989853996535511,
+              "conflits_tenue_pour_1000_notes": 8.04676493726201,
+              "cout_ergo_par_note": 10.144810451451058,
+              "cout_effort_par_note": 3.6526232548565116,
+              "cout_distance_par_note": 1.1653230525244647,
+              "cout_enchainement_par_note": 4.735931611310794,
+              "cout_paires_doigts_par_note": 0.5909325327592877,
+              "score_combine_par_note": 10.235176640789033,
+              "compositeurs": [
+                "John Bull",
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 5
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 13.923239727860265,
+              "conflits_accord_pour_1000_notes": 5.23168908819133,
+              "conflits_tenue_pour_1000_notes": 8.691550639668934,
+              "cout_ergo_par_note": 11.535764396341262,
+              "cout_effort_par_note": 4.642009993782631,
+              "cout_distance_par_note": 1.749003796407105,
+              "cout_enchainement_par_note": 4.649429528296532,
+              "cout_paires_doigts_par_note": 0.4953210778549939,
+              "score_combine_par_note": 11.674996793619865,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 5
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 23.512493941703337,
+              "conflits_accord_pour_1000_notes": 6.6767559108090815,
+              "conflits_tenue_pour_1000_notes": 16.83573803089425,
+              "cout_ergo_par_note": 10.82089584182585,
+              "cout_effort_par_note": 4.374808691327019,
+              "cout_distance_par_note": 1.4623048115769925,
+              "cout_enchainement_par_note": 4.423603869524167,
+              "cout_paires_doigts_par_note": 0.5601784693976697,
+              "score_combine_par_note": 11.056020781242884,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 24
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 25.303643724696354,
+              "conflits_accord_pour_1000_notes": 3.0364372469635628,
+              "conflits_tenue_pour_1000_notes": 22.267206477732792,
+              "cout_ergo_par_note": 11.043980047600408,
+              "cout_effort_par_note": 3.8548775785617835,
+              "cout_distance_par_note": 1.1587380965689895,
+              "cout_enchainement_par_note": 5.502024291497976,
+              "cout_paires_doigts_par_note": 0.5283400809716599,
+              "score_combine_par_note": 11.29701648484737,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 19.557907039839726,
+              "conflits_accord_pour_1000_notes": 5.87390470208372,
+              "conflits_tenue_pour_1000_notes": 13.684002337756008,
+              "cout_ergo_par_note": 10.886342351717614,
+              "cout_effort_par_note": 4.147436821007593,
+              "cout_distance_par_note": 1.4567227127919231,
+              "cout_enchainement_par_note": 4.789048584735796,
+              "cout_paires_doigts_par_note": 0.49313423318230204,
+              "score_combine_par_note": 11.081921422116011,
+              "compositeurs": [
+                "Ascanio Mayone",
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger",
+                "Pietro Domenico Paradisi"
+              ],
+              "pieces": 15
+            },
+            "neerlandais": {
+              "conflits_pour_1000_notes": 26.94610778443114,
+              "conflits_accord_pour_1000_notes": 8.709853021230266,
+              "conflits_tenue_pour_1000_notes": 18.236254763200872,
+              "cout_ergo_par_note": 10.131771192112069,
+              "cout_effort_par_note": 3.5409397654906853,
+              "cout_distance_par_note": 1.0546311000018955,
+              "cout_enchainement_par_note": 4.998911268372346,
+              "cout_paires_doigts_par_note": 0.537289058247142,
+              "score_combine_par_note": 10.40123226995638,
+              "compositeurs": [
+                "Jan Pieterszoon Sweelinck"
+              ],
+              "pieces": 1
+            }
+          }
+        },
+        "regularite": {
+          "moyenne": {
+            "distance_moyenne_demi_ton_pas": 3.3374586927059413,
+            "part_demi_ton_voisin": 0.25,
+            "distance_moyenne_ton_pas": 3.4332458802627785,
+            "part_ton_voisin": 0.18571428571428572,
+            "part_vecteur_dominant_demi_ton": 0.06944444444444445,
+            "part_vecteur_dominant_ton": 0.07142857142857142
+          },
+          "par_main": {
+            "G": {
+              "distance_moyenne_demi_ton_pas": 3.106347288191762,
+              "part_demi_ton_voisin": 0.2777777777777778,
+              "distance_moyenne_ton_pas": 3.7345452291496275,
+              "part_ton_voisin": 0.14285714285714285,
+              "part_vecteur_dominant_demi_ton": 0.08333333333333333,
+              "part_vecteur_dominant_ton": 0.05714285714285714
+            },
+            "D": {
+              "distance_moyenne_demi_ton_pas": 3.5685700972201206,
+              "part_demi_ton_voisin": 0.2222222222222222,
+              "distance_moyenne_ton_pas": 3.13194653137593,
+              "part_ton_voisin": 0.22857142857142856,
+              "part_vecteur_dominant_demi_ton": 0.05555555555555555,
+              "part_vecteur_dominant_ton": 0.08571428571428572
+            }
+          }
+        }
+      },
+      "trace": [
+        {
+          "etape": "initial_G",
+          "valeur_qap": 7.349059251460158
+        },
+        {
+          "etape": "initial_D",
+          "valeur_qap": 10.597731387400927
+        },
+        {
+          "etape": "initial",
+          "objectif": 13.193320838511049,
+          "conflits_1000": 11.720799923650379,
+          "cout": 10.849160853780974
+        },
+        {
+          "etape": "coopt_1",
+          "objectif": 12.857111724066648,
+          "conflits_1000": 9.964922994182023,
+          "cout": 10.864127125230244
+        }
+      ],
+      "extra": {},
+      "scenario": "intermediaires",
+      "validation": {
+        "avec_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0000000000000004,
+            "conflits_accord": 0.003597977833796451,
+            "conflits_tenue": 0.007979155609777577,
+            "conflits_total": 0.011577133443574028,
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "conflits_accord_pour_1000_notes": 3.5979778337964494,
+            "conflits_tenue_pour_1000_notes": 7.979155609777574,
+            "cout_ergo_par_note": 11.179327708535862,
+            "cout_effort_par_note": 4.402439732653765,
+            "cout_distance_par_note": 1.5584587849731986,
+            "cout_enchainement_par_note": 4.7501594608655235,
+            "cout_paires_doigts_par_note": 0.4682697300433762,
+            "paires_un_doigt_pour_1000_notes": 9.473908995599022,
+            "changements_main_pour_1000_notes": 19.15761539158115,
+            "score_combine_par_note": 11.295099042971602
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 11.577133443574036,
+            "conflits_accord_pour_1000_notes": 3.5979778337964525,
+            "conflits_tenue_pour_1000_notes": 7.979155609777584,
+            "cout_ergo_par_note": 11.179327708535872,
+            "cout_effort_par_note": 4.402439732653767,
+            "cout_distance_par_note": 1.5584587849731992,
+            "cout_enchainement_par_note": 4.750159460865529,
+            "cout_paires_doigts_par_note": 0.4682697300433765,
+            "score_combine_par_note": 11.295099042971612
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 15.12139831069639,
+              "conflits_accord_pour_1000_notes": 4.09036889257017,
+              "conflits_tenue_pour_1000_notes": 11.031029418126222,
+              "cout_ergo_par_note": 11.740514248722304,
+              "cout_effort_par_note": 4.460043759636823,
+              "cout_distance_par_note": 1.708285098544311,
+              "cout_enchainement_par_note": 5.159951974244061,
+              "cout_paires_doigts_par_note": 0.41223341629710886,
+              "score_combine_par_note": 11.891728231829266,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 117
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 10.979915375315969,
+              "conflits_accord_pour_1000_notes": 0.7418397626112759,
+              "conflits_tenue_pour_1000_notes": 10.238075612704694,
+              "cout_ergo_par_note": 11.440270833071905,
+              "cout_effort_par_note": 4.341594805028286,
+              "cout_distance_par_note": 1.6723860511230773,
+              "cout_enchainement_par_note": 4.956231454005935,
+              "cout_paires_doigts_par_note": 0.47005852291460604,
+              "score_combine_par_note": 11.550069986825065,
+              "compositeurs": [
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 2
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 8.193979933110366,
+              "conflits_accord_pour_1000_notes": 6.187290969899665,
+              "conflits_tenue_pour_1000_notes": 2.0066889632107023,
+              "cout_ergo_par_note": 11.796188589175898,
+              "cout_effort_par_note": 4.9215519987259135,
+              "cout_distance_par_note": 1.8097536473061717,
+              "cout_enchainement_par_note": 4.679598662207358,
+              "cout_paires_doigts_par_note": 0.3852842809364548,
+              "score_combine_par_note": 11.878128388507003,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 6
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 7.565931690445311,
+              "conflits_accord_pour_1000_notes": 2.1616947686986596,
+              "conflits_tenue_pour_1000_notes": 5.404236921746649,
+              "cout_ergo_par_note": 9.909756651765987,
+              "cout_effort_par_note": 4.16771322112466,
+              "cout_distance_par_note": 1.2333439840173936,
+              "cout_enchainement_par_note": 4.00619486968073,
+              "cout_paires_doigts_par_note": 0.5025045769432037,
+              "score_combine_par_note": 9.98541596867044,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 5
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 15.789473684210526,
+              "conflits_accord_pour_1000_notes": 5.2631578947368425,
+              "conflits_tenue_pour_1000_notes": 10.526315789473685,
+              "cout_ergo_par_note": 9.292489917906025,
+              "cout_effort_par_note": 3.3220969089390167,
+              "cout_distance_par_note": 0.9598666931775338,
+              "cout_enchainement_par_note": 4.494736842105263,
+              "cout_paires_doigts_par_note": 0.5157894736842106,
+              "score_combine_par_note": 9.450384654748131,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 11.812101667665656,
+              "conflits_accord_pour_1000_notes": 3.1435147142621034,
+              "conflits_tenue_pour_1000_notes": 8.668586953403551,
+              "cout_ergo_par_note": 12.89674601057311,
+              "cout_effort_par_note": 5.201637702467902,
+              "cout_distance_par_note": 1.9671172356707085,
+              "cout_enchainement_par_note": 5.2042429629498255,
+              "cout_paires_doigts_par_note": 0.5237481094846751,
+              "score_combine_par_note": 13.014867027249768,
+              "compositeurs": [
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger"
+              ],
+              "pieces": 89
+            }
+          }
+        },
+        "sans_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0000000000000004,
+            "conflits_accord": 0.007654736461442915,
+            "conflits_tenue": 0.024237732402235822,
+            "conflits_total": 0.03189246886367874,
+            "conflits_pour_1000_notes": 31.892468863678726,
+            "conflits_accord_pour_1000_notes": 7.654736461442911,
+            "conflits_tenue_pour_1000_notes": 24.23773240223581,
+            "cout_ergo_par_note": 11.335604676269014,
+            "cout_effort_par_note": 4.435983903447564,
+            "cout_distance_par_note": 1.5751990038053882,
+            "cout_enchainement_par_note": 4.856331878291529,
+            "cout_paires_doigts_par_note": 0.4680898907245334,
+            "paires_un_doigt_pour_1000_notes": 9.050211739941322,
+            "changements_main_pour_1000_notes": 0.0,
+            "score_combine_par_note": 11.654529364905802
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 31.892468863678733,
+            "conflits_accord_pour_1000_notes": 7.654736461442918,
+            "conflits_tenue_pour_1000_notes": 24.237732402235817,
+            "cout_ergo_par_note": 11.335604676269023,
+            "cout_effort_par_note": 4.435983903447567,
+            "cout_distance_par_note": 1.57519900380539,
+            "cout_enchainement_par_note": 4.856331878291535,
+            "cout_paires_doigts_par_note": 0.46808989072453383,
+            "score_combine_par_note": 11.654529364905812
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 28.978939189395078,
+              "conflits_accord_pour_1000_notes": 6.919827167852701,
+              "conflits_tenue_pour_1000_notes": 22.059112021542376,
+              "cout_ergo_par_note": 11.732442660159554,
+              "cout_effort_par_note": 4.416950133450997,
+              "cout_distance_par_note": 1.688072450414833,
+              "cout_enchainement_par_note": 5.220652100653137,
+              "cout_paires_doigts_par_note": 0.4067679756405886,
+              "score_combine_par_note": 12.022232052053507,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 117
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 15.935817122760744,
+              "conflits_accord_pour_1000_notes": 5.371469392240906,
+              "conflits_tenue_pour_1000_notes": 10.564347730519838,
+              "cout_ergo_par_note": 11.313177817965254,
+              "cout_effort_par_note": 4.293077841276819,
+              "cout_distance_par_note": 1.6399277050102299,
+              "cout_enchainement_par_note": 4.917058193208045,
+              "cout_paires_doigts_par_note": 0.4631140784701615,
+              "score_combine_par_note": 11.472535989192863,
+              "compositeurs": [
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 2
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 17.725752508361204,
+              "conflits_accord_pour_1000_notes": 9.531772575250834,
+              "conflits_tenue_pour_1000_notes": 8.193979933110368,
+              "cout_ergo_par_note": 11.823282787065912,
+              "cout_effort_par_note": 4.908355895312419,
+              "cout_distance_par_note": 1.8084051526230573,
+              "cout_enchainement_par_note": 4.726755852842809,
+              "cout_paires_doigts_par_note": 0.3797658862876254,
+              "score_combine_par_note": 12.000540312149521,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 6
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 13.844966287119165,
+              "conflits_accord_pour_1000_notes": 4.111717734948673,
+              "conflits_tenue_pour_1000_notes": 9.733248552170496,
+              "cout_ergo_par_note": 9.976589973574223,
+              "cout_effort_par_note": 4.175261300438756,
+              "cout_distance_par_note": 1.2484530683463144,
+              "cout_enchainement_par_note": 4.05165792493972,
+              "cout_paires_doigts_par_note": 0.5012176798494322,
+              "score_combine_par_note": 10.115039636445415,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 5
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 36.8421052631579,
+              "conflits_accord_pour_1000_notes": 7.017543859649122,
+              "conflits_tenue_pour_1000_notes": 29.824561403508774,
+              "cout_ergo_par_note": 9.278728049578254,
+              "cout_effort_par_note": 3.245210247841829,
+              "cout_distance_par_note": 0.9440441175258983,
+              "cout_enchainement_par_note": 4.578947368421053,
+              "cout_paires_doigts_par_note": 0.5105263157894737,
+              "score_combine_par_note": 9.647149102209832,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 78.02723281127831,
+              "conflits_accord_pour_1000_notes": 12.97608803871527,
+              "conflits_tenue_pour_1000_notes": 65.05114477256305,
+              "cout_ergo_par_note": 13.88940676927095,
+              "cout_effort_par_note": 5.577048002364577,
+              "cout_distance_par_note": 2.1222915289120063,
+              "cout_enchainement_par_note": 5.642919829684444,
+              "cout_paires_doigts_par_note": 0.5471474083099214,
+              "score_combine_par_note": 14.669679097383733,
+              "compositeurs": [
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger"
+              ],
+              "pieces": 89
+            }
+          }
+        },
+        "regularite": {
+          "moyenne": {
+            "distance_moyenne_demi_ton_pas": 3.3374586927059413,
+            "part_demi_ton_voisin": 0.25,
+            "distance_moyenne_ton_pas": 3.4332458802627785,
+            "part_ton_voisin": 0.18571428571428572,
+            "part_vecteur_dominant_demi_ton": 0.06944444444444445,
+            "part_vecteur_dominant_ton": 0.07142857142857142
+          },
+          "par_main": {
+            "G": {
+              "distance_moyenne_demi_ton_pas": 3.106347288191762,
+              "part_demi_ton_voisin": 0.2777777777777778,
+              "distance_moyenne_ton_pas": 3.7345452291496275,
+              "part_ton_voisin": 0.14285714285714285,
+              "part_vecteur_dominant_demi_ton": 0.08333333333333333,
+              "part_vecteur_dominant_ton": 0.05714285714285714
+            },
+            "D": {
+              "distance_moyenne_demi_ton_pas": 3.5685700972201206,
+              "part_demi_ton_voisin": 0.2222222222222222,
+              "distance_moyenne_ton_pas": 3.13194653137593,
+              "part_ton_voisin": 0.22857142857142856,
+              "part_vecteur_dominant_demi_ton": 0.05555555555555555,
+              "part_vecteur_dominant_ton": 0.08571428571428572
+            }
+          }
+        },
+        "sensibilite": {
+          "tempo_60_repetition_5": {
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "cout_ergo_par_note": 12.410381114706269
+          },
+          "tempo_60_repetition_10": {
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "cout_ergo_par_note": 13.641434520876672
+          },
+          "tempo_90_repetition_0": {
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "cout_ergo_par_note": 11.17240296353258
+          },
+          "tempo_90_repetition_5": {
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "cout_ergo_par_note": 12.448188733938853
+          },
+          "tempo_90_repetition_10": {
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "cout_ergo_par_note": 13.723974504345122
+          },
+          "tempo_120_repetition_0": {
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "cout_ergo_par_note": 11.357245820448071
+          },
+          "tempo_120_repetition_5": {
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "cout_ergo_par_note": 13.075173948330283
+          },
+          "tempo_120_repetition_10": {
+            "conflits_pour_1000_notes": 11.577133443574022,
+            "cout_ergo_par_note": 14.79310207621249
+          }
+        }
+      }
+    },
+    {
+      "nom": "45_pertinents_sans_armure",
+      "inversion_armure": false,
+      "S_G": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        69,
+        74
+      ],
+      "S_D": [
+        43,
+        45,
+        47,
+        48,
+        50,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "doublons": [
+        43,
+        45,
+        47,
+        48,
+        50,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        67,
+        69,
+        74
+      ],
+      "mappings": {
+        "G": [
+          0,
+          27,
+          3,
+          35,
+          7,
+          23,
+          29,
+          26,
+          19,
+          2,
+          31,
+          32,
+          18,
+          24,
+          14,
+          4,
+          25,
+          8,
+          1,
+          13,
+          15,
+          30,
+          9,
+          11,
+          36,
+          16,
+          17,
+          33,
+          10,
+          22,
+          20,
+          21,
+          -1,
+          12,
+          5,
+          -1,
+          6,
+          -1,
+          34,
+          -1,
+          -1,
+          -1,
+          -1,
+          28,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "D": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          27,
+          -1,
+          7,
+          -1,
+          3,
+          0,
+          -1,
+          2,
+          -1,
+          29,
+          24,
+          19,
+          34,
+          -1,
+          6,
+          1,
+          11,
+          25,
+          28,
+          12,
+          26,
+          13,
+          17,
+          18,
+          33,
+          31,
+          36,
+          8,
+          10,
+          9,
+          22,
+          21,
+          15,
+          14,
+          20,
+          30,
+          16,
+          32,
+          5,
+          4,
+          23,
+          35
+        ]
+      },
+      "train": {
+        "avec_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 0.9999999999999998,
+            "conflits_accord": 0.0024311499039319185,
+            "conflits_tenue": 0.006541848674003617,
+            "conflits_total": 0.008972998577935536,
+            "conflits_pour_1000_notes": 8.972998577935538,
+            "conflits_accord_pour_1000_notes": 2.431149903931919,
+            "conflits_tenue_pour_1000_notes": 6.541848674003619,
+            "cout_ergo_par_note": 11.000994898484898,
+            "cout_effort_par_note": 4.154441997207929,
+            "cout_distance_par_note": 1.3257371765496344,
+            "cout_enchainement_par_note": 5.060816300099627,
+            "cout_paires_doigts_par_note": 0.45999942462770693,
+            "paires_un_doigt_pour_1000_notes": 7.222990530975512,
+            "changements_main_pour_1000_notes": 14.5834382381581,
+            "score_combine_par_note": 11.090724884264253
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 8.97299857793554,
+            "conflits_accord_pour_1000_notes": 2.431149903931918,
+            "conflits_tenue_pour_1000_notes": 6.541848674003622,
+            "cout_ergo_par_note": 11.000994898484896,
+            "cout_effort_par_note": 4.15444199720793,
+            "cout_distance_par_note": 1.3257371765496342,
+            "cout_enchainement_par_note": 5.060816300099626,
+            "cout_paires_doigts_par_note": 0.45999942462770677,
+            "score_combine_par_note": 11.090724884264253
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 11.381236824508392,
+              "conflits_accord_pour_1000_notes": 2.4328011724037566,
+              "conflits_tenue_pour_1000_notes": 8.948435652104633,
+              "cout_ergo_par_note": 11.774365606946597,
+              "cout_effort_par_note": 4.424061302965574,
+              "cout_distance_par_note": 1.5254865841522318,
+              "cout_enchainement_par_note": 5.372988681618809,
+              "cout_paires_doigts_par_note": 0.4518290382099835,
+              "score_combine_par_note": 11.888177975191683,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 199
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 3.1547961246808924,
+              "conflits_accord_pour_1000_notes": 0.8866230421377125,
+              "conflits_tenue_pour_1000_notes": 2.2681730825431803,
+              "cout_ergo_par_note": 10.3964576102442,
+              "cout_effort_par_note": 3.7921529974824986,
+              "cout_distance_par_note": 1.1798152014001522,
+              "cout_enchainement_par_note": 5.02968605938629,
+              "cout_paires_doigts_par_note": 0.3948033519752592,
+              "score_combine_par_note": 10.428005571491008,
+              "compositeurs": [
+                "John Bull",
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 5
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 8.996924776125867,
+              "conflits_accord_pour_1000_notes": 1.4970059880239521,
+              "conflits_tenue_pour_1000_notes": 7.4999187881019145,
+              "cout_ergo_par_note": 11.885488839125989,
+              "cout_effort_par_note": 4.729258094505899,
+              "cout_distance_par_note": 1.639080145276283,
+              "cout_enchainement_par_note": 5.125250403352427,
+              "cout_paires_doigts_par_note": 0.3919001959913807,
+              "score_combine_par_note": 11.975458086887249,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 5
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 9.2870964938078,
+              "conflits_accord_pour_1000_notes": 2.8345824145199194,
+              "conflits_tenue_pour_1000_notes": 6.452514079287879,
+              "cout_ergo_par_note": 11.16618637414031,
+              "cout_effort_par_note": 4.546437917503968,
+              "cout_distance_par_note": 1.5025863587132466,
+              "cout_enchainement_par_note": 4.699490375166633,
+              "cout_paires_doigts_par_note": 0.41767172275646175,
+              "score_combine_par_note": 11.259057339078387,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 24
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 11.133603238866396,
+              "conflits_accord_pour_1000_notes": 2.0242914979757085,
+              "conflits_tenue_pour_1000_notes": 9.109311740890687,
+              "cout_ergo_par_note": 10.48354853590761,
+              "cout_effort_par_note": 3.7394849302744015,
+              "cout_distance_par_note": 1.0051972088720755,
+              "cout_enchainement_par_note": 5.186234817813766,
+              "cout_paires_doigts_par_note": 0.5526315789473685,
+              "score_combine_par_note": 10.594884568296276,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 7.166196100338112,
+              "conflits_accord_pour_1000_notes": 2.4487811015325245,
+              "conflits_tenue_pour_1000_notes": 4.717414998805587,
+              "cout_ergo_par_note": 10.989800735194848,
+              "cout_effort_par_note": 4.2743299641488255,
+              "cout_distance_par_note": 1.4035030406282087,
+              "cout_enchainement_par_note": 4.8636135186612535,
+              "cout_paires_doigts_par_note": 0.44835421175656104,
+              "score_combine_par_note": 11.061462696198229,
+              "compositeurs": [
+                "Ascanio Mayone",
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger",
+                "Pietro Domenico Paradisi"
+              ],
+              "pieces": 15
+            },
+            "neerlandais": {
+              "conflits_pour_1000_notes": 11.691136487221316,
+              "conflits_accord_pour_1000_notes": 4.893964110929853,
+              "conflits_tenue_pour_1000_notes": 6.7971723762914635,
+              "cout_ergo_par_note": 10.311116587834722,
+              "cout_effort_par_note": 3.5753687735743402,
+              "cout_distance_par_note": 1.0244916968052415,
+              "cout_enchainement_par_note": 5.148450244698206,
+              "cout_paires_doigts_par_note": 0.5628058727569331,
+              "score_combine_par_note": 10.428027952706936,
+              "compositeurs": [
+                "Jan Pieterszoon Sweelinck"
+              ],
+              "pieces": 1
+            }
+          }
+        },
+        "sans_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 0.9999999999999998,
+            "conflits_accord": 0.0062610039193480215,
+            "conflits_tenue": 0.01601435411962961,
+            "conflits_total": 0.022275358038977632,
+            "conflits_pour_1000_notes": 22.275358038977636,
+            "conflits_accord_pour_1000_notes": 6.261003919348023,
+            "conflits_tenue_pour_1000_notes": 16.014354119629612,
+            "cout_ergo_par_note": 11.011602622428176,
+            "cout_effort_par_note": 4.121513125709154,
+            "cout_distance_par_note": 1.3106730499039647,
+            "cout_enchainement_par_note": 5.126900850425714,
+            "cout_paires_doigts_par_note": 0.4525155963893437,
+            "paires_un_doigt_pour_1000_notes": 7.12873532710814,
+            "changements_main_pour_1000_notes": 0.0,
+            "score_combine_par_note": 11.234356202817953
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 22.275358038977625,
+            "conflits_accord_pour_1000_notes": 6.2610039193480205,
+            "conflits_tenue_pour_1000_notes": 16.014354119629605,
+            "cout_ergo_par_note": 11.011602622428175,
+            "cout_effort_par_note": 4.121513125709155,
+            "cout_distance_par_note": 1.3106730499039647,
+            "cout_enchainement_par_note": 5.126900850425712,
+            "cout_paires_doigts_par_note": 0.4525155963893435,
+            "score_combine_par_note": 11.23435620281795
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 37.23790384104303,
+              "conflits_accord_pour_1000_notes": 8.985471273772195,
+              "conflits_tenue_pour_1000_notes": 28.252432567270837,
+              "cout_ergo_par_note": 11.871792666696265,
+              "cout_effort_par_note": 4.406428359824152,
+              "cout_distance_par_note": 1.5032760529245093,
+              "cout_enchainement_par_note": 5.525099253516768,
+              "cout_paires_doigts_par_note": 0.43698900043083727,
+              "score_combine_par_note": 12.244171705106696,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 199
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 11.67845136202306,
+              "conflits_accord_pour_1000_notes": 3.033528472095494,
+              "conflits_tenue_pour_1000_notes": 8.644922889927564,
+              "cout_ergo_par_note": 10.409678219420059,
+              "cout_effort_par_note": 3.7488642218416373,
+              "cout_distance_par_note": 1.168358044765924,
+              "cout_enchainement_par_note": 5.104968285622129,
+              "cout_paires_doigts_par_note": 0.3874876671903684,
+              "score_combine_par_note": 10.52646273304029,
+              "compositeurs": [
+                "John Bull",
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 5
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 14.984948728221676,
+              "conflits_accord_pour_1000_notes": 4.491017964071856,
+              "conflits_tenue_pour_1000_notes": 10.49393076414982,
+              "cout_ergo_par_note": 11.871309189908724,
+              "cout_effort_par_note": 4.724529456543729,
+              "cout_distance_par_note": 1.6341201519852595,
+              "cout_enchainement_par_note": 5.125250403352427,
+              "cout_paires_doigts_par_note": 0.3874091780273089,
+              "score_combine_par_note": 12.021158677190943,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 5
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 17.681169471800988,
+              "conflits_accord_pour_1000_notes": 4.593502924060224,
+              "conflits_tenue_pour_1000_notes": 13.087666547740762,
+              "cout_ergo_par_note": 11.173649836961525,
+              "cout_effort_par_note": 4.52144222376961,
+              "cout_distance_par_note": 1.486508061167287,
+              "cout_enchainement_par_note": 4.750853009044369,
+              "cout_paires_doigts_par_note": 0.41484654298025997,
+              "score_combine_par_note": 11.350461531679537,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 24
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 23.27935222672065,
+              "conflits_accord_pour_1000_notes": 7.08502024291498,
+              "conflits_tenue_pour_1000_notes": 16.194331983805668,
+              "cout_ergo_par_note": 10.458020409255743,
+              "cout_effort_par_note": 3.692789666473875,
+              "cout_distance_par_note": 1.0051092852919896,
+              "cout_enchainement_par_note": 5.228744939271255,
+              "cout_paires_doigts_par_note": 0.5313765182186235,
+              "score_combine_par_note": 10.69081393152295,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 18.43925323683496,
+              "conflits_accord_pour_1000_notes": 5.578671441610033,
+              "conflits_tenue_pour_1000_notes": 12.860581795224931,
+              "cout_ergo_par_note": 10.938077360529016,
+              "cout_effort_par_note": 4.21589517636584,
+              "cout_distance_par_note": 1.375768199952266,
+              "cout_enchainement_par_note": 4.905429213885923,
+              "cout_paires_doigts_par_note": 0.4409847703249883,
+              "score_combine_par_note": 11.122469892897366,
+              "compositeurs": [
+                "Ascanio Mayone",
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger",
+                "Pietro Domenico Paradisi"
+              ],
+              "pieces": 15
+            },
+            "neerlandais": {
+              "conflits_pour_1000_notes": 32.62642740619902,
+              "conflits_accord_pour_1000_notes": 10.059815116911365,
+              "conflits_tenue_pour_1000_notes": 22.566612289287658,
+              "cout_ergo_par_note": 10.358690674225892,
+              "cout_effort_par_note": 3.5406427751452427,
+              "cout_distance_par_note": 1.001571553240518,
+              "cout_enchainement_par_note": 5.2479608482871125,
+              "cout_paires_doigts_par_note": 0.568515497553018,
+              "score_combine_par_note": 10.684954948287883,
+              "compositeurs": [
+                "Jan Pieterszoon Sweelinck"
+              ],
+              "pieces": 1
+            }
+          }
+        },
+        "regularite": {
+          "moyenne": {
+            "distance_moyenne_demi_ton_pas": 3.0042973474624475,
+            "part_demi_ton_voisin": 0.20766129032258066,
+            "distance_moyenne_ton_pas": 3.132581747616565,
+            "part_ton_voisin": 0.24242424242424243,
+            "part_vecteur_dominant_demi_ton": 0.11139112903225806,
+            "part_vecteur_dominant_ton": 0.07575757575757576
+          },
+          "par_main": {
+            "G": {
+              "distance_moyenne_demi_ton_pas": 3.2757147308418277,
+              "part_demi_ton_voisin": 0.125,
+              "distance_moyenne_ton_pas": 3.3245489556536105,
+              "part_ton_voisin": 0.24242424242424243,
+              "part_vecteur_dominant_demi_ton": 0.09375,
+              "part_vecteur_dominant_ton": 0.06060606060606061
+            },
+            "D": {
+              "distance_moyenne_demi_ton_pas": 2.7328799640830668,
+              "part_demi_ton_voisin": 0.2903225806451613,
+              "distance_moyenne_ton_pas": 2.9406145395795193,
+              "part_ton_voisin": 0.24242424242424243,
+              "part_vecteur_dominant_demi_ton": 0.12903225806451613,
+              "part_vecteur_dominant_ton": 0.09090909090909091
+            }
+          }
+        }
+      },
+      "trace": [
+        {
+          "etape": "initial_G",
+          "valeur_qap": 7.280453263025188
+        },
+        {
+          "etape": "initial_D",
+          "valeur_qap": 11.056970148937472
+        },
+        {
+          "etape": "initial",
+          "objectif": 12.799576581571221,
+          "conflits_1000": 8.986540419495823,
+          "cout": 11.002268497672057
+        }
+      ],
+      "extra": {
+        "variante": "mixte",
+        "objectif_train": 13.002968674731616
+      },
+      "scenario": "pertinents",
+      "validation": {
+        "avec_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0,
+            "conflits_accord": 0.0022543944845333248,
+            "conflits_tenue": 0.005227693723553689,
+            "conflits_total": 0.007482088208087013,
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "conflits_accord_pour_1000_notes": 2.2543944845333246,
+            "conflits_tenue_pour_1000_notes": 5.227693723553688,
+            "cout_ergo_par_note": 11.679460183397929,
+            "cout_effort_par_note": 4.543995359114544,
+            "cout_distance_par_note": 1.5624112982199128,
+            "cout_enchainement_par_note": 5.151037431964775,
+            "cout_paires_doigts_par_note": 0.4220160940986984,
+            "paires_un_doigt_pour_1000_notes": 5.97100108206706,
+            "changements_main_pour_1000_notes": 18.386249540652067,
+            "score_combine_par_note": 11.754281065478798
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 7.482088208087024,
+            "conflits_accord_pour_1000_notes": 2.254394484533328,
+            "conflits_tenue_pour_1000_notes": 5.2276937235536955,
+            "cout_ergo_par_note": 11.679460183397934,
+            "cout_effort_par_note": 4.543995359114548,
+            "cout_distance_par_note": 1.562411298219913,
+            "cout_enchainement_par_note": 5.151037431964775,
+            "cout_paires_doigts_par_note": 0.42201609409869834,
+            "score_combine_par_note": 11.754281065478805
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 11.304093032772448,
+              "conflits_accord_pour_1000_notes": 2.659538883469038,
+              "conflits_tenue_pour_1000_notes": 8.644554149303408,
+              "cout_ergo_par_note": 11.88022817213432,
+              "cout_effort_par_note": 4.557564184450731,
+              "cout_distance_par_note": 1.7761349280332466,
+              "cout_enchainement_par_note": 5.200323236755308,
+              "cout_paires_doigts_par_note": 0.34620582289503443,
+              "score_combine_par_note": 11.993269102462044,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 117
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 2.9629629629629632,
+              "conflits_accord_pour_1000_notes": 0.0,
+              "conflits_tenue_pour_1000_notes": 2.9629629629629632,
+              "cout_ergo_par_note": 11.730891279194935,
+              "cout_effort_par_note": 4.38637566137566,
+              "cout_distance_par_note": 1.4050711733748298,
+              "cout_enchainement_par_note": 5.325555555555556,
+              "cout_paires_doigts_par_note": 0.6138888888888889,
+              "score_combine_par_note": 11.760520908824564,
+              "compositeurs": [
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 2
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 10.536879076768692,
+              "conflits_accord_pour_1000_notes": 6.522829904666333,
+              "conflits_tenue_pour_1000_notes": 4.014049172102358,
+              "cout_ergo_par_note": 12.207563637783084,
+              "cout_effort_par_note": 5.149479527552788,
+              "cout_distance_par_note": 1.842830723376307,
+              "cout_enchainement_par_note": 4.902157551430005,
+              "cout_paires_doigts_par_note": 0.31309583542398395,
+              "score_combine_par_note": 12.312932428550772,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 6
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 1.9488985476447083,
+              "conflits_accord_pour_1000_notes": 0.21616947686986598,
+              "conflits_tenue_pour_1000_notes": 1.7327290707748426,
+              "cout_ergo_par_note": 10.796981321791813,
+              "cout_effort_par_note": 4.370697657561471,
+              "cout_distance_par_note": 1.4227958650919408,
+              "cout_enchainement_par_note": 4.650824432727675,
+              "cout_paires_doigts_par_note": 0.3526633664107266,
+              "score_combine_par_note": 10.81647030726826,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 5
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 3.508771929824561,
+              "conflits_accord_pour_1000_notes": 0.0,
+              "conflits_tenue_pour_1000_notes": 3.508771929824561,
+              "cout_ergo_par_note": 10.288530790780005,
+              "cout_effort_par_note": 3.5308549150654414,
+              "cout_distance_par_note": 1.020833770451404,
+              "cout_enchainement_par_note": 5.231578947368422,
+              "cout_paires_doigts_par_note": 0.5052631578947369,
+              "score_combine_par_note": 10.32361851007825,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 14.630923698548774,
+              "conflits_accord_pour_1000_notes": 4.127828642194732,
+              "conflits_tenue_pour_1000_notes": 10.503095056354042,
+              "cout_ergo_par_note": 13.172565898703446,
+              "cout_effort_par_note": 5.269000208681195,
+              "cout_distance_par_note": 1.9068013289917494,
+              "cout_enchainement_par_note": 5.595784867951683,
+              "cout_paires_doigts_par_note": 0.40097949307881914,
+              "score_combine_par_note": 13.318875135688936,
+              "compositeurs": [
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger"
+              ],
+              "pieces": 89
+            }
+          }
+        },
+        "sans_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0,
+            "conflits_accord": 0.006002309231073909,
+            "conflits_tenue": 0.02391091085077815,
+            "conflits_total": 0.029913220081852057,
+            "conflits_pour_1000_notes": 29.913220081852057,
+            "conflits_accord_pour_1000_notes": 6.002309231073909,
+            "conflits_tenue_pour_1000_notes": 23.91091085077815,
+            "cout_ergo_par_note": 11.81244461917038,
+            "cout_effort_par_note": 4.564671283317277,
+            "cout_distance_par_note": 1.5671042869339191,
+            "cout_enchainement_par_note": 5.264807341043271,
+            "cout_paires_doigts_par_note": 0.4158617078759142,
+            "paires_un_doigt_pour_1000_notes": 5.6300941616979205,
+            "changements_main_pour_1000_notes": 0.0,
+            "score_combine_par_note": 12.111576819988901
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 29.913220081852046,
+            "conflits_accord_pour_1000_notes": 6.002309231073916,
+            "conflits_tenue_pour_1000_notes": 23.910910850778127,
+            "cout_ergo_par_note": 11.812444619170384,
+            "cout_effort_par_note": 4.56467128331728,
+            "cout_distance_par_note": 1.56710428693392,
+            "cout_enchainement_par_note": 5.264807341043269,
+            "cout_paires_doigts_par_note": 0.4158617078759144,
+            "score_combine_par_note": 12.111576819988903
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 23.58416559992593,
+              "conflits_accord_pour_1000_notes": 4.626308769363623,
+              "conflits_tenue_pour_1000_notes": 18.957856830562307,
+              "cout_ergo_par_note": 11.87356273921653,
+              "cout_effort_par_note": 4.51425606674807,
+              "cout_distance_par_note": 1.7592214955128487,
+              "cout_enchainement_par_note": 5.258601377200367,
+              "cout_paires_doigts_par_note": 0.34148379975524407,
+              "score_combine_par_note": 12.109404395215789,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 117
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 10.462962962962965,
+              "conflits_accord_pour_1000_notes": 2.2222222222222228,
+              "conflits_tenue_pour_1000_notes": 8.24074074074074,
+              "cout_ergo_par_note": 11.696433607237262,
+              "cout_effort_par_note": 4.364947089947089,
+              "cout_distance_par_note": 1.4084309617346178,
+              "cout_enchainement_par_note": 5.316111111111112,
+              "cout_paires_doigts_par_note": 0.6069444444444445,
+              "score_combine_par_note": 11.801063236866892,
+              "compositeurs": [
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 2
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 18.732229469811003,
+              "conflits_accord_pour_1000_notes": 8.864358588392708,
+              "conflits_tenue_pour_1000_notes": 9.867870881418296,
+              "cout_ergo_par_note": 12.210974812987844,
+              "cout_effort_par_note": 5.122691324397299,
+              "cout_distance_par_note": 1.8369036591876349,
+              "cout_enchainement_par_note": 4.940291018564977,
+              "cout_paires_doigts_par_note": 0.31108881083793277,
+              "score_combine_par_note": 12.398297107685954,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 6
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 5.410983433378479,
+              "conflits_accord_pour_1000_notes": 1.0819718029546348,
+              "conflits_tenue_pour_1000_notes": 4.329011630423844,
+              "cout_ergo_par_note": 10.810050027407394,
+              "cout_effort_par_note": 4.370324292578789,
+              "cout_distance_par_note": 1.417394085388552,
+              "cout_enchainement_par_note": 4.674211215299412,
+              "cout_paires_doigts_par_note": 0.3481204341406435,
+              "score_combine_par_note": 10.86415986174118,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 5
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 33.333333333333336,
+              "conflits_accord_pour_1000_notes": 3.508771929824561,
+              "conflits_tenue_pour_1000_notes": 29.824561403508774,
+              "cout_ergo_par_note": 10.421195786602894,
+              "cout_effort_par_note": 3.4835700362016144,
+              "cout_distance_par_note": 1.0060468030328578,
+              "cout_enchainement_par_note": 5.431578947368422,
+              "cout_paires_doigts_par_note": 0.5,
+              "score_combine_par_note": 10.754529119936228,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 87.95564569170055,
+              "conflits_accord_pour_1000_notes": 15.710222073685745,
+              "conflits_tenue_pour_1000_notes": 72.2454236180148,
+              "cout_ergo_par_note": 13.862450741570374,
+              "cout_effort_par_note": 5.532238890030816,
+              "cout_distance_par_note": 1.9746287167470098,
+              "cout_enchainement_par_note": 5.9680503767153255,
+              "cout_paires_doigts_par_note": 0.38753275807722165,
+              "score_combine_par_note": 14.742007198487377,
+              "compositeurs": [
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger"
+              ],
+              "pieces": 89
+            }
+          }
+        },
+        "regularite": {
+          "moyenne": {
+            "distance_moyenne_demi_ton_pas": 3.0042973474624475,
+            "part_demi_ton_voisin": 0.20766129032258066,
+            "distance_moyenne_ton_pas": 3.132581747616565,
+            "part_ton_voisin": 0.24242424242424243,
+            "part_vecteur_dominant_demi_ton": 0.11139112903225806,
+            "part_vecteur_dominant_ton": 0.07575757575757576
+          },
+          "par_main": {
+            "G": {
+              "distance_moyenne_demi_ton_pas": 3.2757147308418277,
+              "part_demi_ton_voisin": 0.125,
+              "distance_moyenne_ton_pas": 3.3245489556536105,
+              "part_ton_voisin": 0.24242424242424243,
+              "part_vecteur_dominant_demi_ton": 0.09375,
+              "part_vecteur_dominant_ton": 0.06060606060606061
+            },
+            "D": {
+              "distance_moyenne_demi_ton_pas": 2.7328799640830668,
+              "part_demi_ton_voisin": 0.2903225806451613,
+              "distance_moyenne_ton_pas": 2.9406145395795193,
+              "part_ton_voisin": 0.24242424242424243,
+              "part_vecteur_dominant_demi_ton": 0.12903225806451613,
+              "part_vecteur_dominant_ton": 0.09090909090909091
+            }
+          }
+        },
+        "sensibilite": {
+          "tempo_60_repetition_5": {
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "cout_ergo_par_note": 12.882761196531826
+          },
+          "tempo_60_repetition_10": {
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "cout_ergo_par_note": 14.086062209665732
+          },
+          "tempo_90_repetition_0": {
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "cout_ergo_par_note": 11.679403704980764
+          },
+          "tempo_90_repetition_5": {
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "cout_ergo_par_note": 12.914940694910543
+          },
+          "tempo_90_repetition_10": {
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "cout_ergo_par_note": 14.150477684840322
+          },
+          "tempo_120_repetition_0": {
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "cout_ergo_par_note": 11.82861398017036
+          },
+          "tempo_120_repetition_5": {
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "cout_ergo_par_note": 13.497237359645428
+          },
+          "tempo_120_repetition_10": {
+            "conflits_pour_1000_notes": 7.4820882080870135,
+            "cout_ergo_par_note": 15.165860739120513
+          }
+        }
+      }
+    },
+    {
+      "nom": "45_intermediaires_avec_armure",
+      "inversion_armure": true,
+      "S_G": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "S_D": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "doublons": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "mappings": {
+        "G": [
+          11,
+          27,
+          24,
+          3,
+          0,
+          28,
+          7,
+          34,
+          2,
+          15,
+          25,
+          29,
+          14,
+          1,
+          6,
+          35,
+          33,
+          5,
+          23,
+          17,
+          16,
+          22,
+          36,
+          31,
+          21,
+          19,
+          13,
+          10,
+          9,
+          18,
+          4,
+          8,
+          32,
+          30,
+          20,
+          26,
+          12,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "D": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0,
+          3,
+          19,
+          27,
+          24,
+          32,
+          29,
+          15,
+          7,
+          4,
+          28,
+          8,
+          5,
+          26,
+          18,
+          25,
+          30,
+          21,
+          20,
+          14,
+          6,
+          13,
+          31,
+          36,
+          17,
+          16,
+          9,
+          11,
+          22,
+          33,
+          34,
+          10,
+          2,
+          12,
+          35,
+          23,
+          1
+        ]
+      },
+      "train": {
+        "avec_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0,
+            "conflits_accord": 0.002493215047620131,
+            "conflits_tenue": 0.007846511855603512,
+            "conflits_total": 0.010339726903223642,
+            "conflits_pour_1000_notes": 10.339726903223642,
+            "conflits_accord_pour_1000_notes": 2.493215047620131,
+            "conflits_tenue_pour_1000_notes": 7.846511855603512,
+            "cout_ergo_par_note": 9.851830777785612,
+            "cout_effort_par_note": 3.9251652720623116,
+            "cout_distance_par_note": 1.227938705257083,
+            "cout_enchainement_par_note": 4.164423749595183,
+            "cout_paires_doigts_par_note": 0.5343030508710358,
+            "paires_un_doigt_pour_1000_notes": 8.909730237664721,
+            "changements_main_pour_1000_notes": 19.534203538722103,
+            "score_combine_par_note": 9.95522804681785
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 10.339726903223639,
+            "conflits_accord_pour_1000_notes": 2.49321504762013,
+            "conflits_tenue_pour_1000_notes": 7.84651185560351,
+            "cout_ergo_par_note": 9.851830777785613,
+            "cout_effort_par_note": 3.925165272062312,
+            "cout_distance_par_note": 1.2279387052570827,
+            "cout_enchainement_par_note": 4.1644237495951835,
+            "cout_paires_doigts_par_note": 0.5343030508710356,
+            "score_combine_par_note": 9.95522804681785
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 15.561386344497798,
+              "conflits_accord_pour_1000_notes": 2.5436224151873716,
+              "conflits_tenue_pour_1000_notes": 13.017763929310426,
+              "cout_ergo_par_note": 10.451448716983489,
+              "cout_effort_par_note": 4.140364250254589,
+              "cout_distance_par_note": 1.3550247385504801,
+              "cout_enchainement_par_note": 4.451484812018029,
+              "cout_paires_doigts_par_note": 0.5045749161603886,
+              "score_combine_par_note": 10.607062580428465,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 199
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 8.374494498643006,
+              "conflits_accord_pour_1000_notes": 0.0,
+              "conflits_tenue_pour_1000_notes": 8.374494498643006,
+              "cout_ergo_par_note": 9.73665736947721,
+              "cout_effort_par_note": 3.9413638315069726,
+              "cout_distance_par_note": 1.1423651483579425,
+              "cout_enchainement_par_note": 4.099473423958675,
+              "cout_paires_doigts_par_note": 0.5534549656536206,
+              "score_combine_par_note": 9.82040231446364,
+              "compositeurs": [
+                "John Bull",
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 5
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 5.6143214539092225,
+              "conflits_accord_pour_1000_notes": 2.9498525073746316,
+              "conflits_tenue_pour_1000_notes": 2.6644689465345905,
+              "cout_ergo_par_note": 9.502305709639396,
+              "cout_effort_par_note": 3.9607462553621064,
+              "cout_distance_par_note": 1.352646205545512,
+              "cout_enchainement_par_note": 3.7713677607258878,
+              "cout_paires_doigts_par_note": 0.4175454880058891,
+              "score_combine_par_note": 9.558448924178489,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 5
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 15.168394475645798,
+              "conflits_accord_pour_1000_notes": 5.142634688693114,
+              "conflits_tenue_pour_1000_notes": 10.025759786952683,
+              "cout_ergo_par_note": 9.879271553149552,
+              "cout_effort_par_note": 4.126749044677932,
+              "cout_distance_par_note": 1.383210420640571,
+              "cout_enchainement_par_note": 3.9252958962659843,
+              "cout_paires_doigts_par_note": 0.44401619156506666,
+              "score_combine_par_note": 10.030955497906012,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 24
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 7.08502024291498,
+              "conflits_accord_pour_1000_notes": 3.0364372469635628,
+              "conflits_tenue_pour_1000_notes": 4.048582995951417,
+              "cout_ergo_par_note": 9.85064950428803,
+              "cout_effort_par_note": 3.747389306599827,
+              "cout_distance_par_note": 1.0658108049756552,
+              "cout_enchainement_par_note": 4.348178137651821,
+              "cout_paires_doigts_par_note": 0.6892712550607287,
+              "score_combine_par_note": 9.92149970671718,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 8.598423402763059,
+              "conflits_accord_pour_1000_notes": 2.146861033641552,
+              "conflits_tenue_pour_1000_notes": 6.451562369121507,
+              "cout_ergo_par_note": 9.924391415485184,
+              "cout_effort_par_note": 3.86004710635798,
+              "cout_distance_par_note": 1.1865749693696097,
+              "cout_enchainement_par_note": 4.312379063579093,
+              "cout_paires_doigts_par_note": 0.5653902761785018,
+              "score_combine_par_note": 10.010375649512815,
+              "compositeurs": [
+                "Ascanio Mayone",
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger",
+                "Pietro Domenico Paradisi"
+              ],
+              "pieces": 15
+            },
+            "neerlandais": {
+              "conflits_pour_1000_notes": 11.976047904191615,
+              "conflits_accord_pour_1000_notes": 1.633097441480675,
+              "conflits_tenue_pour_1000_notes": 10.34295046271094,
+              "cout_ergo_par_note": 9.618091175476433,
+              "cout_effort_par_note": 3.6994971096767775,
+              "cout_distance_par_note": 1.1099386493598076,
+              "cout_enchainement_par_note": 4.242787152966793,
+              "cout_paires_doigts_par_note": 0.5658682634730539,
+              "score_combine_par_note": 9.737851654518348,
+              "compositeurs": [
+                "Jan Pieterszoon Sweelinck"
+              ],
+              "pieces": 1
+            }
+          }
+        },
+        "sans_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0,
+            "conflits_accord": 0.006223267114828707,
+            "conflits_tenue": 0.022479080544787568,
+            "conflits_total": 0.028702347659616274,
+            "conflits_pour_1000_notes": 28.702347659616276,
+            "conflits_accord_pour_1000_notes": 6.223267114828706,
+            "conflits_tenue_pour_1000_notes": 22.479080544787568,
+            "cout_ergo_par_note": 9.89027927979035,
+            "cout_effort_par_note": 3.8974994094445314,
+            "cout_distance_par_note": 1.2126494843832987,
+            "cout_enchainement_par_note": 4.260557987145491,
+            "cout_paires_doigts_par_note": 0.5195723988170291,
+            "paires_un_doigt_pour_1000_notes": 8.569717005147934,
+            "changements_main_pour_1000_notes": 0.0,
+            "score_combine_par_note": 10.177302756386513
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 28.702347659616283,
+            "conflits_accord_pour_1000_notes": 6.223267114828707,
+            "conflits_tenue_pour_1000_notes": 22.47908054478757,
+            "cout_ergo_par_note": 9.890279279790352,
+            "cout_effort_par_note": 3.8974994094445323,
+            "cout_distance_par_note": 1.2126494843832984,
+            "cout_enchainement_par_note": 4.260557987145492,
+            "cout_paires_doigts_par_note": 0.5195723988170291,
+            "score_combine_par_note": 10.177302756386515
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 44.249990806362185,
+              "conflits_accord_pour_1000_notes": 7.921637024126596,
+              "conflits_tenue_pour_1000_notes": 36.32835378223559,
+              "cout_ergo_par_note": 10.653591717350654,
+              "cout_effort_par_note": 4.1618576572083965,
+              "cout_distance_par_note": 1.3678265583715623,
+              "cout_enchainement_par_note": 4.635612960990203,
+              "cout_paires_doigts_par_note": 0.4882945407804936,
+              "score_combine_par_note": 11.096091625414278,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 199
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 16.79491878158737,
+              "conflits_accord_pour_1000_notes": 1.6700151298776262,
+              "conflits_tenue_pour_1000_notes": 15.124903651709745,
+              "cout_ergo_par_note": 9.657917125233206,
+              "cout_effort_par_note": 3.889229804957752,
+              "cout_distance_par_note": 1.109872884172239,
+              "cout_enchainement_par_note": 4.108452037210216,
+              "cout_paires_doigts_par_note": 0.5503623988929993,
+              "score_combine_par_note": 9.825866313049081,
+              "compositeurs": [
+                "John Bull",
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 5
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 17.176356372054816,
+              "conflits_accord_pour_1000_notes": 5.614321453909222,
+              "conflits_tenue_pour_1000_notes": 11.562034918145594,
+              "cout_ergo_par_note": 9.545542517262358,
+              "cout_effort_par_note": 3.959378607248631,
+              "cout_distance_par_note": 1.352502785655841,
+              "cout_enchainement_par_note": 3.8227528044935912,
+              "cout_paires_doigts_par_note": 0.41090831986429616,
+              "score_combine_par_note": 9.717306080982906,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 5
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 28.20605303202045,
+              "conflits_accord_pour_1000_notes": 6.7141321076886475,
+              "conflits_tenue_pour_1000_notes": 21.491920924331804,
+              "cout_ergo_par_note": 9.85991740872212,
+              "cout_effort_par_note": 4.0700667969461115,
+              "cout_distance_par_note": 1.3509392901516286,
+              "cout_enchainement_par_note": 4.008003031026425,
+              "cout_paires_doigts_par_note": 0.4309082905979549,
+              "score_combine_par_note": 10.141977939042325,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 24
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 29.352226720647774,
+              "conflits_accord_pour_1000_notes": 3.0364372469635628,
+              "conflits_tenue_pour_1000_notes": 26.315789473684212,
+              "cout_ergo_par_note": 9.816639292477552,
+              "cout_effort_par_note": 3.6967177559282756,
+              "cout_distance_par_note": 1.033889147885307,
+              "cout_enchainement_par_note": 4.4271255060728745,
+              "cout_paires_doigts_par_note": 0.6589068825910932,
+              "score_combine_par_note": 10.110161559684029,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 25.398183495278285,
+              "conflits_accord_pour_1000_notes": 10.168656726918476,
+              "conflits_tenue_pour_1000_notes": 15.229526768359811,
+              "cout_ergo_par_note": 9.962750404596946,
+              "cout_effort_par_note": 3.8452816212840624,
+              "cout_distance_par_note": 1.1633156249173773,
+              "cout_enchainement_par_note": 4.401164796136945,
+              "cout_paires_doigts_par_note": 0.5529883622585613,
+              "score_combine_par_note": 10.21673223954973,
+              "compositeurs": [
+                "Ascanio Mayone",
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger",
+                "Pietro Domenico Paradisi"
+              ],
+              "pieces": 15
+            },
+            "neerlandais": {
+              "conflits_pour_1000_notes": 39.73870440936309,
+              "conflits_accord_pour_1000_notes": 8.43767011431682,
+              "conflits_tenue_pour_1000_notes": 31.301034295046264,
+              "cout_ergo_par_note": 9.735596492889625,
+              "cout_effort_par_note": 3.6599636225384993,
+              "cout_distance_par_note": 1.1102000995291346,
+              "cout_enchainement_par_note": 4.420794774088186,
+              "cout_paires_doigts_par_note": 0.5446379967338051,
+              "score_combine_par_note": 10.132983536983255,
+              "compositeurs": [
+                "Jan Pieterszoon Sweelinck"
+              ],
+              "pieces": 1
+            }
+          }
+        },
+        "regularite": {
+          "moyenne": {
+            "distance_moyenne_demi_ton_pas": 3.3038560289362318,
+            "part_demi_ton_voisin": 0.1388888888888889,
+            "distance_moyenne_ton_pas": 3.8156202885694483,
+            "part_ton_voisin": 0.11428571428571428,
+            "part_vecteur_dominant_demi_ton": 0.08333333333333333,
+            "part_vecteur_dominant_ton": 0.07142857142857142
+          },
+          "par_main": {
+            "G": {
+              "distance_moyenne_demi_ton_pas": 3.276822742003601,
+              "part_demi_ton_voisin": 0.16666666666666666,
+              "distance_moyenne_ton_pas": 3.785844282116807,
+              "part_ton_voisin": 0.11428571428571428,
+              "part_vecteur_dominant_demi_ton": 0.05555555555555555,
+              "part_vecteur_dominant_ton": 0.08571428571428572
+            },
+            "D": {
+              "distance_moyenne_demi_ton_pas": 3.3308893158688626,
+              "part_demi_ton_voisin": 0.1111111111111111,
+              "distance_moyenne_ton_pas": 3.84539629502209,
+              "part_ton_voisin": 0.11428571428571428,
+              "part_vecteur_dominant_demi_ton": 0.1111111111111111,
+              "part_vecteur_dominant_ton": 0.05714285714285714
+            }
+          }
+        }
+      },
+      "trace": [
+        {
+          "etape": "initial_G",
+          "valeur_qap": 7.109174195288186
+        },
+        {
+          "etape": "initial_D",
+          "valeur_qap": 10.260022121079475
+        },
+        {
+          "etape": "initial",
+          "objectif": 12.837427560013381,
+          "conflits_1000": 14.963584944730647,
+          "cout": 9.844710571067253
+        },
+        {
+          "etape": "coopt_1",
+          "objectif": 12.197176069273027,
+          "conflits_1000": 12.305676646043953,
+          "cout": 9.736040740064237
+        },
+        {
+          "etape": "coopt_2",
+          "objectif": 12.055255822190086,
+          "conflits_1000": 11.053384518378298,
+          "cout": 9.844578918514426
+        }
+      ],
+      "extra": {},
+      "scenario": "intermediaires",
+      "validation": {
+        "avec_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 0.9999999999999997,
+            "conflits_accord": 0.003510215229391302,
+            "conflits_tenue": 0.006736757334544647,
+            "conflits_total": 0.010246972563935948,
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "conflits_accord_pour_1000_notes": 3.5102152293913034,
+            "conflits_tenue_pour_1000_notes": 6.73675733454465,
+            "cout_ergo_par_note": 10.145389154357419,
+            "cout_effort_par_note": 4.127072655536479,
+            "cout_distance_par_note": 1.2764712318321014,
+            "cout_enchainement_par_note": 4.263479168414689,
+            "cout_paires_doigts_par_note": 0.47836609857415124,
+            "paires_un_doigt_pour_1000_notes": 5.843731730355327,
+            "changements_main_pour_1000_notes": 22.01426368743269,
+            "score_combine_par_note": 10.247858879996778
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 10.246972563935955,
+            "conflits_accord_pour_1000_notes": 3.5102152293913034,
+            "conflits_tenue_pour_1000_notes": 6.736757334544652,
+            "cout_ergo_par_note": 10.145389154357417,
+            "cout_effort_par_note": 4.127072655536476,
+            "cout_distance_par_note": 1.2764712318320994,
+            "cout_enchainement_par_note": 4.26347916841469,
+            "cout_paires_doigts_par_note": 0.47836609857415113,
+            "score_combine_par_note": 10.247858879996777
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 11.807462333573167,
+              "conflits_accord_pour_1000_notes": 2.259753743279799,
+              "conflits_tenue_pour_1000_notes": 9.547708590293368,
+              "cout_ergo_par_note": 9.682486299767895,
+              "cout_effort_par_note": 3.8457676501442264,
+              "cout_distance_par_note": 1.1240905030986148,
+              "cout_enchainement_par_note": 4.214551303965709,
+              "cout_paires_doigts_par_note": 0.4980768425593436,
+              "score_combine_par_note": 9.800560923103626,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 117
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 13.294730190130782,
+              "conflits_accord_pour_1000_notes": 3.056654577426091,
+              "conflits_tenue_pour_1000_notes": 10.238075612704694,
+              "cout_ergo_par_note": 10.288852433116666,
+              "cout_effort_par_note": 4.173536752686935,
+              "cout_distance_par_note": 1.2501141472942225,
+              "cout_enchainement_par_note": 4.423178371249588,
+              "cout_paires_doigts_par_note": 0.4420231618859215,
+              "score_combine_par_note": 10.421799735017974,
+              "compositeurs": [
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 2
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 5.851864236749707,
+              "conflits_accord_pour_1000_notes": 3.8455107841498077,
+              "conflits_tenue_pour_1000_notes": 2.006353452599899,
+              "cout_ergo_par_note": 9.59032125938226,
+              "cout_effort_par_note": 4.155809534425153,
+              "cout_distance_par_note": 1.20662341196597,
+              "cout_enchainement_par_note": 3.9123892325698044,
+              "cout_paires_doigts_par_note": 0.3154990804213342,
+              "score_combine_par_note": 9.648839901749758,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 6
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 4.323389537397319,
+              "conflits_accord_pour_1000_notes": 1.5131863380890618,
+              "conflits_tenue_pour_1000_notes": 2.810203199308258,
+              "cout_ergo_par_note": 9.448825902640317,
+              "cout_effort_par_note": 3.9835522645193606,
+              "cout_distance_par_note": 1.2839904493160776,
+              "cout_enchainement_par_note": 3.765934183816275,
+              "cout_paires_doigts_par_note": 0.4153490049886032,
+              "score_combine_par_note": 9.49205979801429,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 5
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 10.526315789473685,
+              "conflits_accord_pour_1000_notes": 5.2631578947368425,
+              "conflits_tenue_pour_1000_notes": 5.2631578947368425,
+              "cout_ergo_par_note": 9.912537324390675,
+              "cout_effort_par_note": 3.6948900027847387,
+              "cout_distance_par_note": 1.091331532132252,
+              "cout_enchainement_par_note": 4.421052631578948,
+              "cout_paires_doigts_par_note": 0.7052631578947369,
+              "score_combine_par_note": 10.017800482285413,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 15.678073296291075,
+              "conflits_accord_pour_1000_notes": 5.12302803866622,
+              "conflits_tenue_pour_1000_notes": 10.555045257624855,
+              "cout_ergo_par_note": 11.949311706846686,
+              "cout_effort_par_note": 4.908879728658441,
+              "cout_distance_par_note": 1.7026773471854595,
+              "cout_enchainement_par_note": 4.8437692873078175,
+              "cout_paires_doigts_par_note": 0.49398534369496755,
+              "score_combine_par_note": 12.106092439809597,
+              "compositeurs": [
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger"
+              ],
+              "pieces": 89
+            }
+          }
+        },
+        "sans_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 0.9999999999999997,
+            "conflits_accord": 0.007465973019111436,
+            "conflits_tenue": 0.026642818361022357,
+            "conflits_total": 0.03410879138013379,
+            "conflits_pour_1000_notes": 34.10879138013381,
+            "conflits_accord_pour_1000_notes": 7.465973019111439,
+            "conflits_tenue_pour_1000_notes": 26.642818361022364,
+            "cout_ergo_par_note": 10.351580314267162,
+            "cout_effort_par_note": 4.175936097069811,
+            "cout_distance_par_note": 1.2898268232850933,
+            "cout_enchainement_par_note": 4.414767942724713,
+            "cout_paires_doigts_par_note": 0.4710494511875451,
+            "paires_un_doigt_pour_1000_notes": 5.302488261255991,
+            "changements_main_pour_1000_notes": 0.0,
+            "score_combine_par_note": 10.6926682280685
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 34.108791380133816,
+            "conflits_accord_pour_1000_notes": 7.465973019111445,
+            "conflits_tenue_pour_1000_notes": 26.642818361022368,
+            "cout_ergo_par_note": 10.351580314267155,
+            "cout_effort_par_note": 4.175936097069804,
+            "cout_distance_par_note": 1.289826823285093,
+            "cout_enchainement_par_note": 4.414767942724714,
+            "cout_paires_doigts_par_note": 0.47104945118754477,
+            "score_combine_par_note": 10.692668228068493
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 28.517683468362655,
+              "conflits_accord_pour_1000_notes": 4.643023054805779,
+              "conflits_tenue_pour_1000_notes": 23.874660413556875,
+              "cout_ergo_par_note": 9.735653336425141,
+              "cout_effort_par_note": 3.8233331972917233,
+              "cout_distance_par_note": 1.1064372380268617,
+              "cout_enchainement_par_note": 4.319206212681564,
+              "cout_paires_doigts_par_note": 0.48667668842499134,
+              "score_combine_par_note": 10.020830171108768,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 117
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 15.609545004945598,
+              "conflits_accord_pour_1000_notes": 4.214061984833498,
+              "conflits_tenue_pour_1000_notes": 11.395483020112101,
+              "cout_ergo_par_note": 10.278036435952142,
+              "cout_effort_par_note": 4.170964736226029,
+              "cout_distance_par_note": 1.2488146110350473,
+              "cout_enchainement_par_note": 4.416233926805143,
+              "cout_paires_doigts_par_note": 0.4420231618859215,
+              "score_combine_par_note": 10.434131886001598,
+              "compositeurs": [
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 2
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 16.050827620799193,
+              "conflits_accord_pour_1000_notes": 6.5206487209496755,
+              "conflits_tenue_pour_1000_notes": 9.530178899849522,
+              "cout_ergo_par_note": 9.588869844622035,
+              "cout_effort_par_note": 4.138340193682112,
+              "cout_distance_par_note": 1.1980635081544362,
+              "cout_enchainement_par_note": 3.942484534358803,
+              "cout_paires_doigts_par_note": 0.3099816084266845,
+              "score_combine_par_note": 9.749378120830027,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 6
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 9.304282854246678,
+              "conflits_accord_pour_1000_notes": 2.1628191873039646,
+              "conflits_tenue_pour_1000_notes": 7.141463666942712,
+              "cout_ergo_par_note": 9.471653088458003,
+              "cout_effort_par_note": 3.9769443486355818,
+              "cout_distance_par_note": 1.291960680946926,
+              "cout_enchainement_par_note": 3.789347952434538,
+              "cout_paires_doigts_par_note": 0.4134001064409585,
+              "score_combine_par_note": 9.56469591700047,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 5
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 47.36842105263158,
+              "conflits_accord_pour_1000_notes": 10.526315789473685,
+              "conflits_tenue_pour_1000_notes": 36.8421052631579,
+              "cout_ergo_par_note": 10.165271431555732,
+              "cout_effort_par_note": 3.691645781119464,
+              "cout_distance_par_note": 1.094678282015214,
+              "cout_enchainement_par_note": 4.726315789473684,
+              "cout_paires_doigts_par_note": 0.6526315789473685,
+              "score_combine_par_note": 10.638955642082047,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 87.80198827981717,
+              "conflits_accord_pour_1000_notes": 16.728969377302064,
+              "conflits_tenue_pour_1000_notes": 71.07301890251512,
+              "cout_ergo_par_note": 12.869997748589874,
+              "cout_effort_par_note": 5.2543883254639105,
+              "cout_distance_par_note": 1.7990066195320713,
+              "cout_enchainement_par_note": 5.295019240594549,
+              "cout_paires_doigts_par_note": 0.5215835629993443,
+              "score_combine_par_note": 13.748017631388047,
+              "compositeurs": [
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger"
+              ],
+              "pieces": 89
+            }
+          }
+        },
+        "regularite": {
+          "moyenne": {
+            "distance_moyenne_demi_ton_pas": 3.3038560289362318,
+            "part_demi_ton_voisin": 0.1388888888888889,
+            "distance_moyenne_ton_pas": 3.8156202885694483,
+            "part_ton_voisin": 0.11428571428571428,
+            "part_vecteur_dominant_demi_ton": 0.08333333333333333,
+            "part_vecteur_dominant_ton": 0.07142857142857142
+          },
+          "par_main": {
+            "G": {
+              "distance_moyenne_demi_ton_pas": 3.276822742003601,
+              "part_demi_ton_voisin": 0.16666666666666666,
+              "distance_moyenne_ton_pas": 3.785844282116807,
+              "part_ton_voisin": 0.11428571428571428,
+              "part_vecteur_dominant_demi_ton": 0.05555555555555555,
+              "part_vecteur_dominant_ton": 0.08571428571428572
+            },
+            "D": {
+              "distance_moyenne_demi_ton_pas": 3.3308893158688626,
+              "part_demi_ton_voisin": 0.1111111111111111,
+              "distance_moyenne_ton_pas": 3.84539629502209,
+              "part_ton_voisin": 0.11428571428571428,
+              "part_vecteur_dominant_demi_ton": 0.1111111111111111,
+              "part_vecteur_dominant_ton": 0.05714285714285714
+            }
+          }
+        },
+        "sensibilite": {
+          "tempo_60_repetition_5": {
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "cout_ergo_par_note": 11.412186948433169
+          },
+          "tempo_60_repetition_10": {
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "cout_ergo_par_note": 12.678984742508915
+          },
+          "tempo_90_repetition_0": {
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "cout_ergo_par_note": 10.147319492362938
+          },
+          "tempo_90_repetition_5": {
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "cout_ergo_par_note": 11.463381800474663
+          },
+          "tempo_90_repetition_10": {
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "cout_ergo_par_note": 12.779444108586377
+          },
+          "tempo_120_repetition_0": {
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "cout_ergo_par_note": 10.309392906335676
+          },
+          "tempo_120_repetition_5": {
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "cout_ergo_par_note": 12.134587962738559
+          },
+          "tempo_120_repetition_10": {
+            "conflits_pour_1000_notes": 10.246972563935952,
+            "cout_ergo_par_note": 13.95978301914144
+          }
+        }
+      }
+    },
+    {
+      "nom": "45_pertinents_avec_armure",
+      "inversion_armure": true,
+      "S_G": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        67,
+        69,
+        71,
+        72
+      ],
+      "S_D": [
+        43,
+        45,
+        47,
+        48,
+        50,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "doublons": [
+        43,
+        45,
+        47,
+        48,
+        50,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        67,
+        69,
+        71,
+        72
+      ],
+      "mappings": {
+        "G": [
+          24,
+          27,
+          19,
+          7,
+          29,
+          28,
+          3,
+          5,
+          2,
+          15,
+          6,
+          23,
+          14,
+          11,
+          22,
+          1,
+          16,
+          10,
+          35,
+          21,
+          20,
+          17,
+          30,
+          33,
+          36,
+          34,
+          13,
+          26,
+          9,
+          12,
+          4,
+          8,
+          -1,
+          25,
+          -1,
+          -1,
+          18,
+          -1,
+          31,
+          -1,
+          32,
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "D": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          27,
+          -1,
+          7,
+          -1,
+          29,
+          2,
+          -1,
+          24,
+          -1,
+          19,
+          35,
+          3,
+          11,
+          -1,
+          34,
+          28,
+          20,
+          10,
+          1,
+          12,
+          6,
+          18,
+          17,
+          16,
+          33,
+          8,
+          21,
+          22,
+          36,
+          13,
+          15,
+          9,
+          26,
+          14,
+          30,
+          32,
+          5,
+          0,
+          25,
+          23,
+          31,
+          4
+        ]
+      },
+      "train": {
+        "avec_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0,
+            "conflits_accord": 0.003353346082184151,
+            "conflits_tenue": 0.007308686677753584,
+            "conflits_total": 0.010662032759937736,
+            "conflits_pour_1000_notes": 10.662032759937736,
+            "conflits_accord_pour_1000_notes": 3.353346082184151,
+            "conflits_tenue_pour_1000_notes": 7.308686677753585,
+            "cout_ergo_par_note": 10.12000969200948,
+            "cout_effort_par_note": 3.907182297582019,
+            "cout_distance_par_note": 1.243039516643516,
+            "cout_enchainement_par_note": 4.422143537365365,
+            "cout_paires_doigts_par_note": 0.5476443404185806,
+            "paires_un_doigt_pour_1000_notes": 12.621814961401856,
+            "changements_main_pour_1000_notes": 17.90777596598936,
+            "score_combine_par_note": 10.226630019608857
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 10.662032759937736,
+            "conflits_accord_pour_1000_notes": 3.3533460821841503,
+            "conflits_tenue_pour_1000_notes": 7.308686677753586,
+            "cout_ergo_par_note": 10.120009692009484,
+            "cout_effort_par_note": 3.9071822975820196,
+            "cout_distance_par_note": 1.2430395166435158,
+            "cout_enchainement_par_note": 4.422143537365366,
+            "cout_paires_doigts_par_note": 0.5476443404185807,
+            "score_combine_par_note": 10.22663001960886
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 15.341534814303017,
+              "conflits_accord_pour_1000_notes": 3.9643563831708426,
+              "conflits_tenue_pour_1000_notes": 11.377178431132174,
+              "cout_ergo_par_note": 10.860363521174333,
+              "cout_effort_par_note": 4.169406866579492,
+              "cout_distance_par_note": 1.431501823749926,
+              "cout_enchainement_par_note": 4.695392592823553,
+              "cout_paires_doigts_par_note": 0.5640622380213627,
+              "score_combine_par_note": 11.013778869317363,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 199
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 7.753371653826772,
+              "conflits_accord_pour_1000_notes": 2.969561989606533,
+              "conflits_tenue_pour_1000_notes": 4.783809664220239,
+              "cout_ergo_par_note": 9.87976564645985,
+              "cout_effort_par_note": 3.764056327035439,
+              "cout_distance_par_note": 1.2536270156230536,
+              "cout_enchainement_par_note": 4.264038705073994,
+              "cout_paires_doigts_par_note": 0.5980435987273621,
+              "score_combine_par_note": 9.957299362998116,
+              "compositeurs": [
+                "John Bull",
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 5
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 3.4062893148957882,
+              "conflits_accord_pour_1000_notes": 1.4771048744460857,
+              "conflits_tenue_pour_1000_notes": 1.9291844404497023,
+              "cout_ergo_par_note": 9.399426517238178,
+              "cout_effort_par_note": 3.8968345653988057,
+              "cout_distance_par_note": 1.273791612078541,
+              "cout_enchainement_par_note": 3.8620229124875465,
+              "cout_paires_doigts_par_note": 0.36677742727328577,
+              "score_combine_par_note": 9.433489410387136,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 5
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 16.65049355721347,
+              "conflits_accord_pour_1000_notes": 4.983892629542125,
+              "conflits_tenue_pour_1000_notes": 11.666600927671348,
+              "cout_ergo_par_note": 9.942164358415019,
+              "cout_effort_par_note": 4.109675100757078,
+              "cout_distance_par_note": 1.2977978224346036,
+              "cout_enchainement_par_note": 4.178392011023877,
+              "cout_paires_doigts_par_note": 0.3562994241994594,
+              "score_combine_par_note": 10.108669293987154,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 24
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 8.097165991902834,
+              "conflits_accord_pour_1000_notes": 3.0364372469635628,
+              "conflits_tenue_pour_1000_notes": 5.060728744939271,
+              "cout_ergo_par_note": 10.394134469461463,
+              "cout_effort_par_note": 3.718302165670579,
+              "cout_distance_par_note": 1.0948606438718549,
+              "cout_enchainement_par_note": 4.77327935222672,
+              "cout_paires_doigts_par_note": 0.8076923076923077,
+              "score_combine_par_note": 10.47510612938049,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 6.795762891420098,
+              "conflits_accord_pour_1000_notes": 2.690696049329826,
+              "conflits_tenue_pour_1000_notes": 4.105066842090272,
+              "cout_ergo_par_note": 10.159410105242072,
+              "cout_effort_par_note": 3.887707098185111,
+              "cout_distance_par_note": 1.1863382825403408,
+              "cout_enchainement_par_note": 4.542771219469329,
+              "cout_paires_doigts_par_note": 0.5425935050472901,
+              "score_combine_par_note": 10.227367734156271,
+              "compositeurs": [
+                "Ascanio Mayone",
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger",
+                "Pietro Domenico Paradisi"
+              ],
+              "pieces": 15
+            },
+            "neerlandais": {
+              "conflits_pour_1000_notes": 16.58961109600218,
+              "conflits_accord_pour_1000_notes": 4.351373402230079,
+              "conflits_tenue_pour_1000_notes": 12.238237693772097,
+              "cout_ergo_par_note": 10.204803226075464,
+              "cout_effort_par_note": 3.8042939594476337,
+              "cout_distance_par_note": 1.1633594162062912,
+              "cout_enchainement_par_note": 4.639107968452543,
+              "cout_paires_doigts_par_note": 0.5980418819689965,
+              "score_combine_par_note": 10.370699337035488,
+              "compositeurs": [
+                "Jan Pieterszoon Sweelinck"
+              ],
+              "pieces": 1
+            }
+          }
+        },
+        "sans_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0,
+            "conflits_accord": 0.007294293171342746,
+            "conflits_tenue": 0.020067697338470275,
+            "conflits_total": 0.02736199050981302,
+            "conflits_pour_1000_notes": 27.361990509813022,
+            "conflits_accord_pour_1000_notes": 7.294293171342746,
+            "conflits_tenue_pour_1000_notes": 20.067697338470275,
+            "cout_ergo_par_note": 10.124355666991663,
+            "cout_effort_par_note": 3.870437662665641,
+            "cout_distance_par_note": 1.209974218782819,
+            "cout_enchainement_par_note": 4.507109843268133,
+            "cout_paires_doigts_par_note": 0.5368339422750706,
+            "paires_un_doigt_pour_1000_notes": 12.329136383342032,
+            "changements_main_pour_1000_notes": 0.0,
+            "score_combine_par_note": 10.397975572089793
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 27.36199050981302,
+            "conflits_accord_pour_1000_notes": 7.294293171342746,
+            "conflits_tenue_pour_1000_notes": 20.06769733847028,
+            "cout_ergo_par_note": 10.124355666991665,
+            "cout_effort_par_note": 3.8704376626656414,
+            "cout_distance_par_note": 1.209974218782819,
+            "cout_enchainement_par_note": 4.507109843268134,
+            "cout_paires_doigts_par_note": 0.5368339422750704,
+            "score_combine_par_note": 10.397975572089795
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 45.66646404661874,
+              "conflits_accord_pour_1000_notes": 11.359945476169601,
+              "conflits_tenue_pour_1000_notes": 34.30651857044914,
+              "cout_ergo_par_note": 10.916276012885005,
+              "cout_effort_par_note": 4.140110243726332,
+              "cout_distance_par_note": 1.3838401220576133,
+              "cout_enchainement_par_note": 4.842266069931376,
+              "cout_paires_doigts_par_note": 0.5500595771696845,
+              "score_combine_par_note": 11.372940653351193,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 199
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 14.851284184891549,
+              "conflits_accord_pour_1000_notes": 3.4644889878742884,
+              "conflits_tenue_pour_1000_notes": 11.386795197017262,
+              "cout_ergo_par_note": 9.864985366467875,
+              "cout_effort_par_note": 3.738455158061011,
+              "cout_distance_par_note": 1.2192101335193075,
+              "cout_enchainement_par_note": 4.310707147060436,
+              "cout_paires_doigts_par_note": 0.5966129278271216,
+              "score_combine_par_note": 10.013498208316792,
+              "compositeurs": [
+                "John Bull",
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 5
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 12.192792903486021,
+              "conflits_accord_pour_1000_notes": 4.310448446903021,
+              "conflits_tenue_pour_1000_notes": 7.882344456583,
+              "cout_ergo_par_note": 9.399606238266927,
+              "cout_effort_par_note": 3.889856067388777,
+              "cout_distance_par_note": 1.2484401685008908,
+              "cout_enchainement_par_note": 3.8994607098116627,
+              "cout_paires_doigts_par_note": 0.36184929256559495,
+              "score_combine_par_note": 9.521534167301786,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 5
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 27.78659759741294,
+              "conflits_accord_pour_1000_notes": 8.63520353829818,
+              "conflits_tenue_pour_1000_notes": 19.15139405911476,
+              "cout_ergo_par_note": 9.990075684517548,
+              "cout_effort_par_note": 4.0891691180621255,
+              "cout_distance_par_note": 1.2820849090751503,
+              "cout_enchainement_par_note": 4.268761227741708,
+              "cout_paires_doigts_par_note": 0.3500604296385645,
+              "score_combine_par_note": 10.267941660491678,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 24
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 32.388663967611336,
+              "conflits_accord_pour_1000_notes": 5.060728744939271,
+              "conflits_tenue_pour_1000_notes": 27.327935222672068,
+              "cout_ergo_par_note": 10.431962179678356,
+              "cout_effort_par_note": 3.6626662810873274,
+              "cout_distance_par_note": 1.0820489350282763,
+              "cout_enchainement_par_note": 4.894736842105263,
+              "cout_paires_doigts_par_note": 0.7925101214574899,
+              "score_combine_par_note": 10.755848819354469,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 20.84557443679675,
+              "conflits_accord_pour_1000_notes": 6.262960149082141,
+              "conflits_tenue_pour_1000_notes": 14.582614287714607,
+              "cout_ergo_par_note": 10.085443907243617,
+              "cout_effort_par_note": 3.814942569445494,
+              "cout_distance_par_note": 1.1298919882208271,
+              "cout_enchainement_par_note": 4.6115089214563,
+              "cout_paires_doigts_par_note": 0.5291004281209951,
+              "score_combine_par_note": 10.293899651611584,
+              "compositeurs": [
+                "Ascanio Mayone",
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger",
+                "Pietro Domenico Paradisi"
+              ],
+              "pieces": 15
+            },
+            "neerlandais": {
+              "conflits_pour_1000_notes": 37.80255643187381,
+              "conflits_accord_pour_1000_notes": 11.966276856132717,
+              "conflits_tenue_pour_1000_notes": 25.836279575741095,
+              "cout_ergo_par_note": 10.182140279882328,
+              "cout_effort_par_note": 3.7578642008884215,
+              "cout_distance_par_note": 1.1243032750776694,
+              "cout_enchainement_par_note": 4.722327984770193,
+              "cout_paires_doigts_par_note": 0.5776448191460429,
+              "score_combine_par_note": 10.560165844201066,
+              "compositeurs": [
+                "Jan Pieterszoon Sweelinck"
+              ],
+              "pieces": 1
+            }
+          }
+        },
+        "regularite": {
+          "moyenne": {
+            "distance_moyenne_demi_ton_pas": 2.896972242599875,
+            "part_demi_ton_voisin": 0.2217741935483871,
+            "distance_moyenne_ton_pas": 3.2185150542733094,
+            "part_ton_voisin": 0.2121212121212121,
+            "part_vecteur_dominant_demi_ton": 0.07913306451612903,
+            "part_vecteur_dominant_ton": 0.07575757575757576
+          },
+          "par_main": {
+            "G": {
+              "distance_moyenne_demi_ton_pas": 2.744751788321214,
+              "part_demi_ton_voisin": 0.25,
+              "distance_moyenne_ton_pas": 2.755121675092521,
+              "part_ton_voisin": 0.3333333333333333,
+              "part_vecteur_dominant_demi_ton": 0.09375,
+              "part_vecteur_dominant_ton": 0.09090909090909091
+            },
+            "D": {
+              "distance_moyenne_demi_ton_pas": 3.049192696878536,
+              "part_demi_ton_voisin": 0.1935483870967742,
+              "distance_moyenne_ton_pas": 3.681908433454098,
+              "part_ton_voisin": 0.09090909090909091,
+              "part_vecteur_dominant_demi_ton": 0.06451612903225806,
+              "part_vecteur_dominant_ton": 0.06060606060606061
+            }
+          }
+        }
+      },
+      "trace": [
+        {
+          "etape": "initial_G",
+          "valeur_qap": 6.741209546116102
+        },
+        {
+          "etape": "initial_D",
+          "valeur_qap": 10.67307752921362
+        },
+        {
+          "etape": "initial",
+          "objectif": 12.854347002211352,
+          "conflits_1000": 10.086182868342286,
+          "cout": 10.837110428542895
+        },
+        {
+          "etape": "coopt_1",
+          "objectif": 12.555550358117005,
+          "conflits_1000": 11.816512057369197,
+          "cout": 10.192247946643166
+        },
+        {
+          "etape": "coopt_2",
+          "objectif": 12.258880022819017,
+          "conflits_1000": 10.671968731206311,
+          "cout": 10.124486276577755
+        }
+      ],
+      "extra": {
+        "variante": "somme",
+        "objectif_train": 12.24092393612582
+      },
+      "scenario": "pertinents",
+      "validation": {
+        "avec_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0000000000000004,
+            "conflits_accord": 0.004392516977075836,
+            "conflits_tenue": 0.0074876027417230115,
+            "conflits_total": 0.011880119718798848,
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "conflits_accord_pour_1000_notes": 4.392516977075834,
+            "conflits_tenue_pour_1000_notes": 7.487602741723008,
+            "cout_ergo_par_note": 10.381253980942,
+            "cout_effort_par_note": 4.120606125291244,
+            "cout_distance_par_note": 1.3328478839864761,
+            "cout_enchainement_par_note": 4.466417478791546,
+            "cout_paires_doigts_par_note": 0.4613824928727364,
+            "paires_un_doigt_pour_1000_notes": 11.517957558527348,
+            "changements_main_pour_1000_notes": 22.49531151821213,
+            "score_combine_par_note": 10.50005517812999
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 11.880119718798852,
+            "conflits_accord_pour_1000_notes": 4.392516977075838,
+            "conflits_tenue_pour_1000_notes": 7.487602741723015,
+            "cout_ergo_par_note": 10.381253980942006,
+            "cout_effort_par_note": 4.120606125291242,
+            "cout_distance_par_note": 1.332847883986477,
+            "cout_enchainement_par_note": 4.466417478791549,
+            "cout_paires_doigts_par_note": 0.4613824928727374,
+            "score_combine_par_note": 10.500055178129994
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 13.325532388044891,
+              "conflits_accord_pour_1000_notes": 3.0297147162955147,
+              "conflits_tenue_pour_1000_notes": 10.295817671749376,
+              "cout_ergo_par_note": 9.534585042535832,
+              "cout_effort_par_note": 3.7127684882889995,
+              "cout_distance_par_note": 1.1465756087187753,
+              "cout_enchainement_par_note": 4.272685969318664,
+              "cout_paires_doigts_par_note": 0.40255497620939346,
+              "score_combine_par_note": 9.667840366416282,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 117
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 13.205434663149797,
+              "conflits_accord_pour_1000_notes": 4.955901747444774,
+              "conflits_tenue_pour_1000_notes": 8.249532915705021,
+              "cout_ergo_par_note": 10.273277833966121,
+              "cout_effort_par_note": 4.05516836295459,
+              "cout_distance_par_note": 1.3068314459538324,
+              "cout_enchainement_par_note": 4.372032640949555,
+              "cout_paires_doigts_par_note": 0.5392453841081437,
+              "score_combine_par_note": 10.405332180597618,
+              "compositeurs": [
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 2
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 8.192609931449589,
+              "conflits_accord_pour_1000_notes": 4.514295268349773,
+              "conflits_tenue_pour_1000_notes": 3.678314663099816,
+              "cout_ergo_par_note": 9.968549333585624,
+              "cout_effort_par_note": 4.054800519104148,
+              "cout_distance_par_note": 1.2474722720972589,
+              "cout_enchainement_par_note": 4.296605918742685,
+              "cout_paires_doigts_par_note": 0.3696706236415315,
+              "score_combine_par_note": 10.05047543290012,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 6
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 3.676005525393027,
+              "conflits_accord_pour_1000_notes": 0.648508430609598,
+              "conflits_tenue_pour_1000_notes": 3.027497094783429,
+              "cout_ergo_par_note": 9.600588345370165,
+              "cout_effort_par_note": 4.066605240734402,
+              "cout_distance_par_note": 1.2400463207270045,
+              "cout_enchainement_par_note": 3.997304637602858,
+              "cout_paires_doigts_par_note": 0.29663214630589924,
+              "score_combine_par_note": 9.637348400624093,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 5
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 17.543859649122805,
+              "conflits_accord_pour_1000_notes": 7.017543859649122,
+              "conflits_tenue_pour_1000_notes": 10.526315789473685,
+              "cout_ergo_par_note": 10.626572219869564,
+              "cout_effort_par_note": 3.807769423558896,
+              "cout_distance_par_note": 1.2609080594685629,
+              "cout_enchainement_par_note": 4.852631578947369,
+              "cout_paires_doigts_par_note": 0.7052631578947369,
+              "score_combine_par_note": 10.802010816360793,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 15.337276155633006,
+              "conflits_accord_pour_1000_notes": 6.189137840106244,
+              "conflits_tenue_pour_1000_notes": 9.148138315526763,
+              "cout_ergo_par_note": 12.283951110324729,
+              "cout_effort_par_note": 5.026524717106414,
+              "cout_distance_par_note": 1.7952535969534282,
+              "cout_enchainement_par_note": 5.007244127188168,
+              "cout_paires_doigts_par_note": 0.4549286690767196,
+              "score_combine_par_note": 12.437323871881059,
+              "compositeurs": [
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger"
+              ],
+              "pieces": 89
+            }
+          }
+        },
+        "sans_redistribution": {
+          "global_brut": {
+            "notes_ponderees": 1.0000000000000004,
+            "conflits_accord": 0.010478552769357993,
+            "conflits_tenue": 0.026096534354846188,
+            "conflits_total": 0.03657508712420418,
+            "conflits_pour_1000_notes": 36.57508712420417,
+            "conflits_accord_pour_1000_notes": 10.478552769357988,
+            "conflits_tenue_pour_1000_notes": 26.096534354846177,
+            "cout_ergo_par_note": 10.501011961060785,
+            "cout_effort_par_note": 4.137366040979158,
+            "cout_distance_par_note": 1.314491737749188,
+            "cout_enchainement_par_note": 4.5951872933867755,
+            "cout_paires_doigts_par_note": 0.4539668889456651,
+            "paires_un_doigt_pour_1000_notes": 11.15904602530889,
+            "changements_main_pour_1000_notes": 0.0,
+            "score_combine_par_note": 10.866762832302825
+          },
+          "global_pondere": {
+            "conflits_pour_1000_notes": 36.575087124204195,
+            "conflits_accord_pour_1000_notes": 10.478552769357995,
+            "conflits_tenue_pour_1000_notes": 26.0965343548462,
+            "cout_ergo_par_note": 10.501011961060788,
+            "cout_effort_par_note": 4.137366040979155,
+            "cout_distance_par_note": 1.3144917377491891,
+            "cout_enchainement_par_note": 4.595187293386778,
+            "cout_paires_doigts_par_note": 0.45396688894566606,
+            "score_combine_par_note": 10.86676283230283
+          },
+          "par_ecole": {
+            "allemand": {
+              "conflits_pour_1000_notes": 30.09209638979767,
+              "conflits_accord_pour_1000_notes": 6.453066656379761,
+              "conflits_tenue_pour_1000_notes": 23.639029733417907,
+              "cout_ergo_par_note": 9.483963559612803,
+              "cout_effort_par_note": 3.6478096367433794,
+              "cout_distance_par_note": 1.085342969334984,
+              "cout_enchainement_par_note": 4.359394129501592,
+              "cout_paires_doigts_par_note": 0.3914168240328486,
+              "score_combine_par_note": 9.784884523510781,
+              "compositeurs": [
+                "Dietrich Buxtehude",
+                "Georg Friedrich Händel",
+                "Johann Pachelbel",
+                "Johann Sebastian Bach"
+              ],
+              "pieces": 117
+            },
+            "anglais": {
+              "conflits_pour_1000_notes": 34.1864490603363,
+              "conflits_accord_pour_1000_notes": 12.642185954500494,
+              "conflits_tenue_pour_1000_notes": 21.544263105835803,
+              "cout_ergo_par_note": 10.281346439103192,
+              "cout_effort_par_note": 4.030966113274266,
+              "cout_distance_par_note": 1.2722439921658855,
+              "cout_enchainement_par_note": 4.456252060666007,
+              "cout_paires_doigts_par_note": 0.5218842729970327,
+              "score_combine_par_note": 10.623210929706556,
+              "compositeurs": [
+                "Orlando Gibbons",
+                "William Byrd"
+              ],
+              "pieces": 2
+            },
+            "empfindsam_galant": {
+              "conflits_pour_1000_notes": 19.22755392074904,
+              "conflits_accord_pour_1000_notes": 9.697375020899516,
+              "conflits_tenue_pour_1000_notes": 9.530178899849522,
+              "cout_ergo_par_note": 9.966687053590451,
+              "cout_effort_par_note": 4.005944750970667,
+              "cout_distance_par_note": 1.2488212191889212,
+              "cout_enchainement_par_note": 4.341748871426182,
+              "cout_paires_doigts_par_note": 0.37017221200468153,
+              "score_combine_par_note": 10.158962592797941,
+              "compositeurs": [
+                "Carl Philipp Emanuel Bach"
+              ],
+              "pieces": 6
+            },
+            "francais": {
+              "conflits_pour_1000_notes": 7.358757562417883,
+              "conflits_accord_pour_1000_notes": 1.9488985476447083,
+              "conflits_tenue_pour_1000_notes": 5.409859014773175,
+              "cout_ergo_par_note": 9.60368889240313,
+              "cout_effort_par_note": 4.056372734704551,
+              "cout_distance_par_note": 1.2442833894822072,
+              "cout_enchainement_par_note": 4.007701012027508,
+              "cout_paires_doigts_par_note": 0.29533175618886415,
+              "score_combine_par_note": 9.677276468027308,
+              "compositeurs": [
+                "François Couperin",
+                "Jean-Philippe Rameau",
+                "Pancrace Royer"
+              ],
+              "pieces": 5
+            },
+            "iberique": {
+              "conflits_pour_1000_notes": 45.6140350877193,
+              "conflits_accord_pour_1000_notes": 12.280701754385966,
+              "conflits_tenue_pour_1000_notes": 33.333333333333336,
+              "cout_ergo_par_note": 10.61686272442008,
+              "cout_effort_par_note": 3.719534948482317,
+              "cout_distance_par_note": 1.1868014601482881,
+              "cout_enchainement_par_note": 5.031578947368422,
+              "cout_paires_doigts_par_note": 0.6789473684210527,
+              "score_combine_par_note": 11.073003075297272,
+              "compositeurs": [
+                "Antonio de Cabezón"
+              ],
+              "pieces": 1
+            },
+            "italien": {
+              "conflits_pour_1000_notes": 82.97163072420497,
+              "conflits_accord_pour_1000_notes": 19.849088682337516,
+              "conflits_tenue_pour_1000_notes": 63.12254204186745,
+              "cout_ergo_par_note": 13.053523097235072,
+              "cout_effort_par_note": 5.363568061699752,
+              "cout_distance_par_note": 1.8494573961748486,
+              "cout_enchainement_par_note": 5.374448739330957,
+              "cout_paires_doigts_par_note": 0.4660489000295166,
+              "score_combine_par_note": 13.883239404477122,
+              "compositeurs": [
+                "Baldassare Galuppi",
+                "Domenico Scarlatti",
+                "Girolamo Frescobaldi",
+                "Johann Jakob Froberger"
+              ],
+              "pieces": 89
+            }
+          }
+        },
+        "regularite": {
+          "moyenne": {
+            "distance_moyenne_demi_ton_pas": 2.896972242599875,
+            "part_demi_ton_voisin": 0.2217741935483871,
+            "distance_moyenne_ton_pas": 3.2185150542733094,
+            "part_ton_voisin": 0.2121212121212121,
+            "part_vecteur_dominant_demi_ton": 0.07913306451612903,
+            "part_vecteur_dominant_ton": 0.07575757575757576
+          },
+          "par_main": {
+            "G": {
+              "distance_moyenne_demi_ton_pas": 2.744751788321214,
+              "part_demi_ton_voisin": 0.25,
+              "distance_moyenne_ton_pas": 2.755121675092521,
+              "part_ton_voisin": 0.3333333333333333,
+              "part_vecteur_dominant_demi_ton": 0.09375,
+              "part_vecteur_dominant_ton": 0.09090909090909091
+            },
+            "D": {
+              "distance_moyenne_demi_ton_pas": 3.049192696878536,
+              "part_demi_ton_voisin": 0.1935483870967742,
+              "distance_moyenne_ton_pas": 3.681908433454098,
+              "part_ton_voisin": 0.09090909090909091,
+              "part_vecteur_dominant_demi_ton": 0.06451612903225806,
+              "part_vecteur_dominant_ton": 0.06060606060606061
+            }
+          }
+        },
+        "sensibilite": {
+          "tempo_60_repetition_5": {
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "cout_ergo_par_note": 11.62993884984337
+          },
+          "tempo_60_repetition_10": {
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "cout_ergo_par_note": 12.878623718744736
+          },
+          "tempo_90_repetition_0": {
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "cout_ergo_par_note": 10.391797947112716
+          },
+          "tempo_90_repetition_5": {
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "cout_ergo_par_note": 11.684710434528442
+          },
+          "tempo_90_repetition_10": {
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "cout_ergo_par_note": 12.97762292194419
+          },
+          "tempo_120_repetition_0": {
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "cout_ergo_par_note": 10.655332695870653
+          },
+          "tempo_120_repetition_5": {
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "cout_ergo_par_note": 12.423489310417404
+          },
+          "tempo_120_repetition_10": {
+            "conflits_pour_1000_notes": 11.880119718798843,
+            "cout_ergo_par_note": 14.191645924964153
+          }
+        }
+      }
+    }
+  ],
+  "lignes_train": [
+    {
+      "nom": "45_intermediaires_sans_armure",
+      "jeu": "train",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 9.9649,
+      "conflits_accord_pour_1000_notes": 2.7656,
+      "conflits_tenue_pour_1000_notes": 7.1993,
+      "cout_ergo_par_note": 10.8639,
+      "cout_effort_par_note": 4.0994,
+      "cout_distance_par_note": 1.3876,
+      "cout_enchainement_par_note": 4.8429,
+      "cout_paires_doigts_par_note": 0.5341,
+      "changements_main_pour_1000_notes": 12.2659,
+      "score_combine_par_note": 10.9635,
+      "conflits_pour_1000_notes_pondere": 9.9649,
+      "cout_ergo_par_note_pondere": 10.8639,
+      "part_demi_ton_voisin": 0.25,
+      "distance_moyenne_demi_ton_pas": 3.3375
+    },
+    {
+      "nom": "reference_lineaire_intermediaires_sans_armure",
+      "jeu": "train",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 73.5448,
+      "conflits_accord_pour_1000_notes": 31.0223,
+      "conflits_tenue_pour_1000_notes": 42.5225,
+      "cout_ergo_par_note": 19.6389,
+      "cout_effort_par_note": 8.9814,
+      "cout_distance_par_note": 3.2107,
+      "cout_enchainement_par_note": 6.9143,
+      "cout_paires_doigts_par_note": 0.5325,
+      "changements_main_pour_1000_notes": 42.5863,
+      "score_combine_par_note": 20.3743,
+      "conflits_pour_1000_notes_pondere": 73.5448,
+      "cout_ergo_par_note_pondere": 19.6389
+    },
+    {
+      "nom": "45_pertinents_sans_armure",
+      "jeu": "train",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 8.973,
+      "conflits_accord_pour_1000_notes": 2.4311,
+      "conflits_tenue_pour_1000_notes": 6.5418,
+      "cout_ergo_par_note": 11.001,
+      "cout_effort_par_note": 4.1544,
+      "cout_distance_par_note": 1.3257,
+      "cout_enchainement_par_note": 5.0608,
+      "cout_paires_doigts_par_note": 0.46,
+      "changements_main_pour_1000_notes": 14.5834,
+      "score_combine_par_note": 11.0907,
+      "conflits_pour_1000_notes_pondere": 8.973,
+      "cout_ergo_par_note_pondere": 11.001,
+      "part_demi_ton_voisin": 0.2077,
+      "distance_moyenne_demi_ton_pas": 3.0043
+    },
+    {
+      "nom": "reference_lineaire_pertinents_sans_armure",
+      "jeu": "train",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 65.3369,
+      "conflits_accord_pour_1000_notes": 29.4919,
+      "conflits_tenue_pour_1000_notes": 35.845,
+      "cout_ergo_par_note": 19.3487,
+      "cout_effort_par_note": 8.7766,
+      "cout_distance_par_note": 3.126,
+      "cout_enchainement_par_note": 6.9061,
+      "cout_paires_doigts_par_note": 0.54,
+      "changements_main_pour_1000_notes": 45.6027,
+      "score_combine_par_note": 20.0021,
+      "conflits_pour_1000_notes_pondere": 65.3369,
+      "cout_ergo_par_note_pondere": 19.3487
+    },
+    {
+      "nom": "45_intermediaires_avec_armure",
+      "jeu": "train",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 10.3397,
+      "conflits_accord_pour_1000_notes": 2.4932,
+      "conflits_tenue_pour_1000_notes": 7.8465,
+      "cout_ergo_par_note": 9.8518,
+      "cout_effort_par_note": 3.9252,
+      "cout_distance_par_note": 1.2279,
+      "cout_enchainement_par_note": 4.1644,
+      "cout_paires_doigts_par_note": 0.5343,
+      "changements_main_pour_1000_notes": 19.5342,
+      "score_combine_par_note": 9.9552,
+      "conflits_pour_1000_notes_pondere": 10.3397,
+      "cout_ergo_par_note_pondere": 9.8518,
+      "part_demi_ton_voisin": 0.1389,
+      "distance_moyenne_demi_ton_pas": 3.3039
+    },
+    {
+      "nom": "reference_lineaire_intermediaires_avec_armure",
+      "jeu": "train",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 72.8005,
+      "conflits_accord_pour_1000_notes": 31.5159,
+      "conflits_tenue_pour_1000_notes": 41.2846,
+      "cout_ergo_par_note": 19.766,
+      "cout_effort_par_note": 9.1681,
+      "cout_distance_par_note": 3.197,
+      "cout_enchainement_par_note": 6.8716,
+      "cout_paires_doigts_par_note": 0.5293,
+      "changements_main_pour_1000_notes": 40.2943,
+      "score_combine_par_note": 20.4941,
+      "conflits_pour_1000_notes_pondere": 72.8005,
+      "cout_ergo_par_note_pondere": 19.766
+    },
+    {
+      "nom": "45_pertinents_avec_armure",
+      "jeu": "train",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 10.662,
+      "conflits_accord_pour_1000_notes": 3.3533,
+      "conflits_tenue_pour_1000_notes": 7.3087,
+      "cout_ergo_par_note": 10.12,
+      "cout_effort_par_note": 3.9072,
+      "cout_distance_par_note": 1.243,
+      "cout_enchainement_par_note": 4.4221,
+      "cout_paires_doigts_par_note": 0.5476,
+      "changements_main_pour_1000_notes": 17.9078,
+      "score_combine_par_note": 10.2266,
+      "conflits_pour_1000_notes_pondere": 10.662,
+      "cout_ergo_par_note_pondere": 10.12,
+      "part_demi_ton_voisin": 0.2218,
+      "distance_moyenne_demi_ton_pas": 2.897
+    },
+    {
+      "nom": "reference_lineaire_pertinents_avec_armure",
+      "jeu": "train",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 59.213,
+      "conflits_accord_pour_1000_notes": 27.0588,
+      "conflits_tenue_pour_1000_notes": 32.1542,
+      "cout_ergo_par_note": 19.291,
+      "cout_effort_par_note": 8.8952,
+      "cout_distance_par_note": 3.0957,
+      "cout_enchainement_par_note": 6.781,
+      "cout_paires_doigts_par_note": 0.5192,
+      "changements_main_pour_1000_notes": 49.4693,
+      "score_combine_par_note": 19.8832,
+      "conflits_pour_1000_notes_pondere": 59.213,
+      "cout_ergo_par_note_pondere": 19.291
+    }
+  ],
+  "lignes_validation": [
+    {
+      "nom": "45_intermediaires_sans_armure",
+      "jeu": "validation",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 11.5771,
+      "conflits_accord_pour_1000_notes": 3.598,
+      "conflits_tenue_pour_1000_notes": 7.9792,
+      "cout_ergo_par_note": 11.1793,
+      "cout_effort_par_note": 4.4024,
+      "cout_distance_par_note": 1.5585,
+      "cout_enchainement_par_note": 4.7502,
+      "cout_paires_doigts_par_note": 0.4683,
+      "changements_main_pour_1000_notes": 19.1576,
+      "score_combine_par_note": 11.2951,
+      "conflits_pour_1000_notes_pondere": 11.5771,
+      "cout_ergo_par_note_pondere": 11.1793,
+      "part_demi_ton_voisin": 0.25,
+      "distance_moyenne_demi_ton_pas": 3.3375
+    },
+    {
+      "nom": "reference_lineaire_intermediaires_sans_armure",
+      "jeu": "validation",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 48.5855,
+      "conflits_accord_pour_1000_notes": 24.9271,
+      "conflits_tenue_pour_1000_notes": 23.6585,
+      "cout_ergo_par_note": 19.0447,
+      "cout_effort_par_note": 8.8424,
+      "cout_distance_par_note": 3.0406,
+      "cout_enchainement_par_note": 6.635,
+      "cout_paires_doigts_par_note": 0.5267,
+      "changements_main_pour_1000_notes": 36.6431,
+      "score_combine_par_note": 19.5305,
+      "conflits_pour_1000_notes_pondere": 48.5855,
+      "cout_ergo_par_note_pondere": 19.0447
+    },
+    {
+      "nom": "45_pertinents_sans_armure",
+      "jeu": "validation",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 7.4821,
+      "conflits_accord_pour_1000_notes": 2.2544,
+      "conflits_tenue_pour_1000_notes": 5.2277,
+      "cout_ergo_par_note": 11.6795,
+      "cout_effort_par_note": 4.544,
+      "cout_distance_par_note": 1.5624,
+      "cout_enchainement_par_note": 5.151,
+      "cout_paires_doigts_par_note": 0.422,
+      "changements_main_pour_1000_notes": 18.3862,
+      "score_combine_par_note": 11.7543,
+      "conflits_pour_1000_notes_pondere": 7.4821,
+      "cout_ergo_par_note_pondere": 11.6795,
+      "part_demi_ton_voisin": 0.2077,
+      "distance_moyenne_demi_ton_pas": 3.0043
+    },
+    {
+      "nom": "reference_lineaire_pertinents_sans_armure",
+      "jeu": "validation",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 46.7702,
+      "conflits_accord_pour_1000_notes": 22.9859,
+      "conflits_tenue_pour_1000_notes": 23.7843,
+      "cout_ergo_par_note": 18.7414,
+      "cout_effort_par_note": 8.666,
+      "cout_distance_par_note": 2.9151,
+      "cout_enchainement_par_note": 6.6512,
+      "cout_paires_doigts_par_note": 0.509,
+      "changements_main_pour_1000_notes": 39.412,
+      "score_combine_par_note": 19.2091,
+      "conflits_pour_1000_notes_pondere": 46.7702,
+      "cout_ergo_par_note_pondere": 18.7414
+    },
+    {
+      "nom": "45_intermediaires_avec_armure",
+      "jeu": "validation",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 10.247,
+      "conflits_accord_pour_1000_notes": 3.5102,
+      "conflits_tenue_pour_1000_notes": 6.7368,
+      "cout_ergo_par_note": 10.1454,
+      "cout_effort_par_note": 4.1271,
+      "cout_distance_par_note": 1.2765,
+      "cout_enchainement_par_note": 4.2635,
+      "cout_paires_doigts_par_note": 0.4784,
+      "changements_main_pour_1000_notes": 22.0143,
+      "score_combine_par_note": 10.2479,
+      "conflits_pour_1000_notes_pondere": 10.247,
+      "cout_ergo_par_note_pondere": 10.1454,
+      "part_demi_ton_voisin": 0.1389,
+      "distance_moyenne_demi_ton_pas": 3.3039
+    },
+    {
+      "nom": "reference_lineaire_intermediaires_avec_armure",
+      "jeu": "validation",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 48.6039,
+      "conflits_accord_pour_1000_notes": 25.0012,
+      "conflits_tenue_pour_1000_notes": 23.6027,
+      "cout_ergo_par_note": 19.1858,
+      "cout_effort_par_note": 8.9583,
+      "cout_distance_par_note": 3.1032,
+      "cout_enchainement_par_note": 6.6205,
+      "cout_paires_doigts_par_note": 0.5037,
+      "changements_main_pour_1000_notes": 36.9488,
+      "score_combine_par_note": 19.6718,
+      "conflits_pour_1000_notes_pondere": 48.6039,
+      "cout_ergo_par_note_pondere": 19.1858
+    },
+    {
+      "nom": "45_pertinents_avec_armure",
+      "jeu": "validation",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 11.8801,
+      "conflits_accord_pour_1000_notes": 4.3925,
+      "conflits_tenue_pour_1000_notes": 7.4876,
+      "cout_ergo_par_note": 10.3813,
+      "cout_effort_par_note": 4.1206,
+      "cout_distance_par_note": 1.3328,
+      "cout_enchainement_par_note": 4.4664,
+      "cout_paires_doigts_par_note": 0.4614,
+      "changements_main_pour_1000_notes": 22.4953,
+      "score_combine_par_note": 10.5001,
+      "conflits_pour_1000_notes_pondere": 11.8801,
+      "cout_ergo_par_note_pondere": 10.3813,
+      "part_demi_ton_voisin": 0.2218,
+      "distance_moyenne_demi_ton_pas": 2.897
+    },
+    {
+      "nom": "reference_lineaire_pertinents_avec_armure",
+      "jeu": "validation",
+      "budget": "avec_redistribution",
+      "conflits_pour_1000_notes": 43.7243,
+      "conflits_accord_pour_1000_notes": 22.13,
+      "conflits_tenue_pour_1000_notes": 21.5943,
+      "cout_ergo_par_note": 18.704,
+      "cout_effort_par_note": 8.6834,
+      "cout_distance_par_note": 2.9545,
+      "cout_enchainement_par_note": 6.5869,
+      "cout_paires_doigts_par_note": 0.4792,
+      "changements_main_pour_1000_notes": 40.2473,
+      "score_combine_par_note": 19.1412,
+      "conflits_pour_1000_notes_pondere": 43.7243,
+      "cout_ergo_par_note_pondere": 18.704
+    }
+  ]
+}

@@ -38,6 +38,10 @@ from geometrie import (  # noqa: E402
     positions,
     touche_repos_doigt,
 )
+from regles_lilycore import (  # noqa: E402
+    charger_geometrie_pont,
+    generer_regles_lilycore,
+)
 
 MIDI_MIN = 36
 MIDI_MAX = 84
@@ -1330,6 +1334,43 @@ def ecrire_keymap_firmware(
     return diagnostic
 
 
+def ecrire_regles_lilycore(
+    chemin: str | Path,
+    diagnostic_keymap: dict[str, Any],
+    bridge_geometry: str | Path,
+    modele_regles: str | Path | None = None,
+) -> tuple[Path, dict[str, Any]]:
+    """Écrit le fichier ``regles.txt`` LilyCore d'une disposition.
+
+    ``diagnostic_keymap`` est celui de ``generer_bloc_keymap_firmware`` (ou de
+    ``ecrire_keymap_firmware``) : il contient la note MIDI de chaque position
+    physique du keymap firmware.
+    """
+    cles_pont = charger_geometrie_pont(bridge_geometry)
+    texte, diagnostic = generer_regles_lilycore(
+        diagnostic_keymap["midi_par_position"],
+        cles_pont,
+        modele_regles,
+        source_geometrie=str(bridge_geometry),
+    )
+    sortie = Path(chemin)
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.write_text(texte, encoding="utf-8")
+    diagnostic["fichier_regles"] = str(sortie)
+    return sortie, diagnostic
+
+
+def _chemin_regles_voisin(chemin_keymap: str | Path) -> Path:
+    """Déduit ``<nom>.regles.txt`` d'un fichier ``<nom>.keymap.txt``."""
+    chemin = Path(chemin_keymap)
+    nom = chemin.name
+    if nom.endswith(".keymap.txt"):
+        base = nom[: -len(".keymap.txt")]
+    else:
+        base = chemin.stem
+    return chemin.with_name(f"{base}.regles.txt")
+
+
 def description_keymap_utilisateur(mappings: dict[str, list[int]], ctx: ContexteMain,
                                    diagnostic: dict[str, Any]) -> str:
     """Description lisible et reproductible de l'adaptation du keymap."""
@@ -1784,8 +1825,10 @@ def ecrire_disposition(
     mappings: dict[str, list[int]],
     ctx: ContexteMain,
     ecrire_keymap: bool = True,
+    bridge_geometry: str | Path | None = None,
+    modele_regles: str | Path | None = None,
 ) -> Path | None:
-    """Écrit une disposition JSON et, par défaut, son bloc keymap firmware."""
+    """Écrit une disposition JSON, son keymap et, si demandé, ses règles LilyCore."""
     chemin = Path(chemin)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     donnees = mapping_vers_disposition(nom, description, statut, date, mappings, ctx)
@@ -1795,7 +1838,14 @@ def ecrire_disposition(
     if not ecrire_keymap:
         return None
     chemin_keymap = chemin.with_suffix(".keymap.txt")
-    ecrire_keymap_firmware(chemin_keymap, mappings, ctx)
+    diagnostic = ecrire_keymap_firmware(chemin_keymap, mappings, ctx)
+    if bridge_geometry is not None:
+        ecrire_regles_lilycore(
+            chemin.with_suffix(".regles.txt"),
+            diagnostic,
+            bridge_geometry,
+            modele_regles=modele_regles,
+        )
     return chemin_keymap
 
 
@@ -1893,6 +1943,18 @@ def _arguments_communs(parser: argparse.ArgumentParser) -> None:
         help="Appliquer la permutation position naturelle/altérée selon l'armure "
         "écrite (ex. en ré mineur, si♭ prend la place de si♮ et réciproquement).",
     )
+    parser.add_argument(
+        "--bridge-geometry",
+        default=None,
+        help="Table config/geometry.yaml du pont bridge- ; si fournie, un fichier "
+        ".regles.txt LilyCore est écrit à côté du keymap.",
+    )
+    parser.add_argument(
+        "--modele-regles",
+        default=None,
+        help="regles.txt LilyCore existant dont reprendre les lignes fixes "
+        "(paramètres de présentation et ornements).",
+    )
 
 
 def _contexte_depuis_args(args: argparse.Namespace) -> ContexteMain:
@@ -1967,8 +2029,10 @@ def ecrire_disposition_generation(
     geometry: str | Path,
     titre: str | None = None,
     ecrire_keymap: bool = True,
+    bridge_geometry: str | Path | None = None,
+    modele_regles: str | Path | None = None,
 ) -> tuple[Path, Path]:
-    """Écrit JSON, keymap et schéma HTML dans ``disposition/`` d'une génération.
+    """Écrit JSON, keymap, règles LilyCore et schéma HTML dans ``disposition/``.
 
     Renvoie le chemin du JSON et le dossier ``resultats/`` créé.
     """
@@ -1983,6 +2047,8 @@ def ecrire_disposition_generation(
         mappings=mappings,
         ctx=ctx,
         ecrire_keymap=ecrire_keymap,
+        bridge_geometry=bridge_geometry,
+        modele_regles=modele_regles,
     )
     ecrire_schema_html(
         geometry,
@@ -2025,6 +2091,14 @@ def _evaluer_et_resumer(
         mappings, ctx, evaluation["brut"]["doigts_notes"]
     )
     return {"evaluation": evaluation, "regularite": regularite}
+
+
+def _options_regles(args: argparse.Namespace) -> dict[str, Any]:
+    """Options de génération des règles LilyCore communes aux commandes."""
+    return {
+        "bridge_geometry": getattr(args, "bridge_geometry", None),
+        "modele_regles": getattr(args, "modele_regles", None),
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -2116,6 +2190,28 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--geometry", default="config/geometry/_modele.yaml")
     p.add_argument("--ergonomie", default="config/ergonomie.yaml")
     p.add_argument("--colonnes-accessibles", default="2-7")
+    p.add_argument("--sortie", default=None,
+                   help="Fichier texte de sortie ; sans cette option, affichage standard")
+    p.add_argument("--sortie-diagnostic", default=None)
+    p.add_argument("--bridge-geometry", default=None,
+                   help="Table config/geometry.yaml du pont ; si fournie, écrire aussi regles.txt")
+    p.add_argument("--modele-regles", default=None,
+                   help="regles.txt LilyCore existant pour les lignes fixes")
+    p.add_argument("--sortie-regles", default=None,
+                   help="Fichier regles.txt LilyCore (défaut : voisin du keymap)")
+
+    p = sub.add_parser(
+        "regles-lilycore",
+        help="Générer le fichier regles.txt LilyCore d'une disposition JSON",
+    )
+    p.add_argument("--disposition", required=True)
+    p.add_argument("--geometry", default="config/geometry/_modele.yaml")
+    p.add_argument("--ergonomie", default="config/ergonomie.yaml")
+    p.add_argument("--colonnes-accessibles", default="2-7")
+    p.add_argument("--bridge-geometry", required=True,
+                   help="Table config/geometry.yaml du pont bridge-")
+    p.add_argument("--modele-regles", default=None,
+                   help="regles.txt LilyCore existant dont reprendre les lignes fixes")
     p.add_argument("--sortie", default=None,
                    help="Fichier texte de sortie ; sans cette option, affichage standard")
     p.add_argument("--sortie-diagnostic", default=None)
@@ -2212,6 +2308,7 @@ def _commande_baselines(args: argparse.Namespace) -> int:
             mappings=mappings,
             ctx=ctx,
             geometry=args.geometry,
+            **_options_regles(args),
         )
         print(f"écrit {chemin}")
     return 0
@@ -2282,6 +2379,7 @@ def _commande_optimiser(args: argparse.Namespace) -> int:
         mappings=mappings,
         ctx=ctx,
         geometry=args.geometry,
+        **_options_regles(args),
     )
     print(f"écrit {chemin}")
     chemin_journal = (
@@ -2360,6 +2458,7 @@ def _commande_poc(args: argparse.Namespace) -> int:
             mappings=mappings,
             ctx=ctx,
             geometry=args.geometry,
+            **_options_regles(args),
         )
 
     # 1. Optimisation libre (poids de régularité nul : borne supérieure technique).
@@ -2394,6 +2493,7 @@ def _commande_poc(args: argparse.Namespace) -> int:
         mappings=mappings_libre,
         ctx=ctx,
         geometry=args.geometry,
+        **_options_regles(args),
     )
 
     # 2. Optimisation avec terme de régularité explicite (disposition proposée).
@@ -2430,6 +2530,7 @@ def _commande_poc(args: argparse.Namespace) -> int:
         mappings=mappings_regulier,
         ctx=ctx,
         geometry=args.geometry,
+        **_options_regles(args),
     )
 
     # 3. Variante solidaire : même doigté relatif sur les deux mains.
@@ -2453,6 +2554,7 @@ def _commande_poc(args: argparse.Namespace) -> int:
         mappings=mappings_solidaire,
         ctx=ctx,
         geometry=args.geometry,
+        **_options_regles(args),
     )
 
     resultats: dict[str, Any] = {
@@ -2514,6 +2616,7 @@ def _commande_baseline_utilisateur(args: argparse.Namespace) -> int:
         ctx=ctx,
         geometry=args.geometry,
         titre=args.titre or f"ErgoCore — {args.nom}",
+        **_options_regles(args),
     )
     print(f"écrit {chemin}")
     diagnostic["mapping_lisible"] = resume_mapping_lisible(mappings, ctx)
@@ -2582,6 +2685,53 @@ def _commande_keymap_firmware(args: argparse.Namespace) -> int:
         print(f"écrit {sortie}")
     else:
         sys.stdout.write(bloc)
+    if args.sortie_regles and not args.bridge_geometry:
+        raise SystemExit("--sortie-regles exige --bridge-geometry")
+    if args.bridge_geometry:
+        if args.sortie_regles:
+            sortie_regles = Path(args.sortie_regles)
+        elif args.sortie:
+            sortie_regles = _chemin_regles_voisin(args.sortie)
+        else:
+            raise SystemExit(
+                "--bridge-geometry exige --sortie ou --sortie-regles pour écrire les règles"
+            )
+        _, diagnostic_regles = ecrire_regles_lilycore(
+            sortie_regles,
+            diagnostic,
+            args.bridge_geometry,
+            modele_regles=args.modele_regles,
+        )
+        diagnostic["regles_lilycore"] = diagnostic_regles
+        print(f"écrit {sortie_regles}")
+    if args.sortie_diagnostic:
+        _sortie_json(args.sortie_diagnostic, diagnostic)
+        print(f"écrit {args.sortie_diagnostic}")
+    return 0
+
+
+def _commande_regles_lilycore(args: argparse.Namespace) -> int:
+    ctx = _contexte_pour_export_keymap(args)
+    mappings = charger_mapping_disposition(args.disposition, ctx)
+    _, diagnostic_keymap = generer_bloc_keymap_firmware(mappings, ctx)
+    texte, diagnostic = generer_regles_lilycore(
+        diagnostic_keymap["midi_par_position"],
+        charger_geometrie_pont(args.bridge_geometry),
+        args.modele_regles,
+        source_geometrie=str(args.bridge_geometry),
+    )
+    diagnostic["disposition"] = str(args.disposition)
+    diagnostic["bridge_geometry"] = str(args.bridge_geometry)
+    diagnostic["geometry"] = args.geometry
+    diagnostic["colonnes_accessibles"] = args.colonnes_accessibles
+    if args.sortie:
+        sortie = Path(args.sortie)
+        sortie.parent.mkdir(parents=True, exist_ok=True)
+        sortie.write_text(texte, encoding="utf-8")
+        diagnostic["fichier_regles"] = str(sortie)
+        print(f"écrit {sortie}")
+    else:
+        sys.stdout.write(texte)
     if args.sortie_diagnostic:
         _sortie_json(args.sortie_diagnostic, diagnostic)
         print(f"écrit {args.sortie_diagnostic}")
@@ -2716,6 +2866,8 @@ def main(argv: list[str] | None = None) -> int:
         return _commande_baseline_utilisateur(args)
     if args.commande == "keymap-firmware":
         return _commande_keymap_firmware(args)
+    if args.commande == "regles-lilycore":
+        return _commande_regles_lilycore(args)
     return 2
 
 

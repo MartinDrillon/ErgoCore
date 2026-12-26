@@ -1,0 +1,9 @@
+nom,jeu,budget,conflits_pour_1000_notes,conflits_accord_pour_1000_notes,conflits_tenue_pour_1000_notes,cout_ergo_par_note,cout_effort_par_note,cout_distance_par_note,cout_enchainement_par_note,cout_paires_doigts_par_note,changements_main_pour_1000_notes,score_combine_par_note,conflits_pour_1000_notes_pondere,cout_ergo_par_note_pondere,part_demi_ton_voisin,distance_moyenne_demi_ton_pas
+45_intermediaires_sans_armure,train,avec_redistribution,9.9649,2.7656,7.1993,10.8639,4.0994,1.3876,4.8429,0.5341,12.2659,10.9635,9.9649,10.8639,0.25,3.3375
+reference_lineaire_intermediaires_sans_armure,train,avec_redistribution,73.5448,31.0223,42.5225,19.6389,8.9814,3.2107,6.9143,0.5325,42.5863,20.3743,73.5448,19.6389,,
+45_pertinents_sans_armure,train,avec_redistribution,8.973,2.4311,6.5418,11.001,4.1544,1.3257,5.0608,0.46,14.5834,11.0907,8.973,11.001,0.2077,3.0043
+reference_lineaire_pertinents_sans_armure,train,avec_redistribution,65.3369,29.4919,35.845,19.3487,8.7766,3.126,6.9061,0.54,45.6027,20.0021,65.3369,19.3487,,
+45_intermediaires_avec_armure,train,avec_redistribution,10.3397,2.4932,7.8465,9.8518,3.9252,1.2279,4.1644,0.5343,19.5342,9.9552,10.3397,9.8518,0.1389,3.3039
+reference_lineaire_intermediaires_avec_armure,train,avec_redistribution,72.8005,31.5159,41.2846,19.766,9.1681,3.197,6.8716,0.5293,40.2943,20.4941,72.8005,19.766,,
+45_pertinents_avec_armure,train,avec_redistribution,10.662,3.3533,7.3087,10.12,3.9072,1.243,4.4221,0.5476,17.9078,10.2266,10.662,10.12,0.2218,2.897
+reference_lineaire_pertinents_avec_armure,train,avec_redistribution,59.213,27.0588,32.1542,19.291,8.8952,3.0957,6.781,0.5192,49.4693,19.8832,59.213,19.291,,

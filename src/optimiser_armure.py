@@ -303,6 +303,8 @@ def mode_optimisation(args: argparse.Namespace) -> int:
         date=args.date,
         mappings=mappings,
         ctx=ctx,
+        bridge_geometry=args.bridge_geometry,
+        modele_regles=args.modele_regles,
     )
     schema_html = disposition_dir / f"{args.nom}.html"
     d.ecrire_schema_html(

@@ -1,0 +1,67 @@
+# Fichier regles.txt pour LilyCore — généré par ErgoCore.
+# Convention d'octave : do4 = MIDI 60 (même convention que le keymap firmware).
+# Les notes sans touche atteignable depuis le clavier bureautique sont absentes :
+# LilyCore utilise son symbole de repli.
+
+groupe_debut = (
+groupe_fin   = )
+ordre_groupe = grave_aigu
+repli        = ✕
+ornement.trill = +1 | 0 +1 0
+ornement.prall = +1 | 0 +1 0
+
+# Notes (règle générique ; main gauche par défaut si la note est sur les deux mains).
+do2      = ↹
+sol2     = ⥒
+la2      = y
+la#2     = ⥢
+si2      = à
+do3      = .
+do#3     = ?
+ré3      = u
+ré#3     = ❟
+mi3      = o
+fa3      = é
+fa#3     = è
+sol3     = a
+sol#3    = p
+la3      = e
+la#3     = ⥣
+si3      = i
+do4      = ⥘
+do#4     = ê
+ré4      = j
+ré#4     = ❜
+mi4      = b
+fa4      = q
+fa#4     = w
+sol4     = n
+sol#4    = m
+la4      = r
+la#4     = z
+si4      = s
+do5      = l
+ré5      = ⥎
+ré#5     = ⥤
+mi5      = ⥓
+fa5      = k
+sol5     = v
+la5      = c
+la#5     = Ϟ
+si5      = f
+
+# Règles par clef : ClefFa = main gauche, ClefSol = main droite.
+ClefFa la3      = e
+ClefSol la3      = x
+ClefFa si3      = i
+ClefSol si3      = h
+ClefFa do4      = ⥘
+ClefSol do4      = ⥥
+ClefFa ré4      = j
+ClefSol ré4      = ⥕
+ClefFa mi4      = b
+ClefSol mi4      = t
+ClefFa fa4      = q
+ClefSol fa4      = g
+ClefFa fa#4     = w
+ClefSol fa#4     = d

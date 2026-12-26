@@ -347,7 +347,11 @@ def main():
     description = (f'Priorité aux conflits ×{args.priorite}, régularité {args.poids_regularite}, '
                    f'graines G/D {args.graine}/{args.graine+1}, {ctx.tempo_bpm} BPM, '
                    f'répétition {ctx.repetition_penalite} (sensibilité).')
-    d.ecrire_disposition(cible, nom, description, 'a_tester', args.date, m, ctx)
+    d.ecrire_disposition(
+        cible, nom, description, 'a_tester', args.date, m, ctx,
+        bridge_geometry=args.bridge_geometry,
+        modele_regles=args.modele_regles,
+    )
     d.ecrire_schema_html(args.geometry, cible, disposition_dir / 'duo.html')
 
 
